@@ -7,6 +7,7 @@
 - Document official USB recovery
 - Back up device-specific calibration data
 - Demonstrate an unbrick procedure
+- Capture the live OTA entrypoint scripts and boot environment read-only
 
 ## Phase 1: Reproducible analysis
 
