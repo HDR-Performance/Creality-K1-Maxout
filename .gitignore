@@ -1,0 +1,39 @@
+# Vendor and extracted firmware
+*.ingenic
+*.img
+*.bin
+*.squashfs
+*.ubi
+*.ubifs
+firmware/
+extracted/
+dumps/
+
+# Device/user data
+printer_data/
+userdata/
+*.gcode
+*.mp4
+*.log
+wpa_supplicant.conf
+moonraker-obico.cfg
+secrets/
+
+# Reverse-engineering databases and generated output
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.ghidra
+analysis-output/
+
+# Language/editor artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
