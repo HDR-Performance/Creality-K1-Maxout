@@ -36,6 +36,18 @@ Static printable strings from the `1.3.3.46` `/usr/bin/upgrade-server` identify:
 
 The service logs an `upgradeCmd` string and invokes the local OTA shell entrypoint for system upgrades. The shell script and its helpers are therefore the next high-value artifacts to capture from the live root filesystem.
 
+### Community-confirmed stock entrypoint
+
+The [Creality Helper Script Wiki rollback guide](https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/restore-previous-firmware-k1/) documents invoking the stock updater directly as:
+
+```sh
+/etc/ota_bin/local_ota_update.sh /tmp/udisk/sda1/*.img
+```
+
+The guide reports progress in the SSH console followed by a power cycle. This independently corroborates the entrypoint recovered from `upgrade-server` strings. It does not yet establish the script's validation, decryption, partition-write, or rollback behavior; Maxout must inspect the script itself before invoking it.
+
+The wiki also documents that normal UI installation discovers a single `.img` placed at the root of a FAT32 or exFAT USB drive. That behavior is useful for compatibility testing but is not a substitute for understanding the package trust boundary.
+
 ## Evidence boundaries
 
 Static strings establish that names and command templates exist in a binary. They do not establish which code paths are active, whether a cryptographic check is security-critical, or whether a field is trusted. Those questions require controlled tracing or code-level analysis.

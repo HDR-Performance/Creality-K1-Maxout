@@ -22,3 +22,14 @@ Raw backups can contain Wi-Fi credentials, cloud tokens, serial numbers, print h
 ## Current state
 
 Read-only SSH inventory is complete for one K1 Max running firmware `1.3.3.46`. No partition has been read as a raw image and no write or reboot has been performed.
+
+## Community-documented hard recovery
+
+The [Creality Helper Script Wiki recovery guide](https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/firmware-recovery-k1/) documents an out-of-band recovery route for a partially bricked K1-series motherboard:
+
+- Connect a Windows computer to the motherboard's data-capable micro-USB port.
+- Enter Ingenic USB boot mode using the motherboard `BOOT` and `RESET` buttons.
+- Confirm that Windows detects `Ingenic USB BOOT DEVICE`.
+- Load a matching `.ingenic` recovery image with Ingenic USB Cloner Tool.
+
+This is strong evidence that recovery does not require the installed Linux root filesystem. Before Maxout performs any partition write, this procedure still needs to be reproduced on the exact K1 Max board revision with the correct cable, driver, recovery image hash, and physical access plan.
