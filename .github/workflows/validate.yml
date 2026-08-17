@@ -1,0 +1,25 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python tools
+        run: python -m compileall -q tools
+      - name: Verify shell syntax
+        run: sh -n tools/printer_inventory.sh
+      - name: Reject accidentally committed firmware
+        shell: bash
+        run: |
+          if find . -type f \( -name '*.ingenic' -o -name '*.img' -o -name '*.squashfs' -o -name '*.gcode' \) -print -quit | grep -q .; then
+            echo 'Firmware or printer data was committed.' >&2
+            exit 1
+          fi
