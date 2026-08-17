@@ -14,7 +14,22 @@
 | Moonraker | `/usr/data/moonraker` |
 | AI/LiDAR | Creality middleware and proprietary user-space components |
 
-The observed kernel command line selects `/dev/mmcblk0p8` as the active SquashFS root. The eMMC exposes ten normal partitions plus boot and RPMB devices. Partition roles must be verified from GPT data before any write operation.
+The observed kernel command line selects `/dev/mmcblk0p8` as the active SquashFS root. The live GPT and boot selector were captured read-only:
+
+| Partition | GPT name | Size | Role |
+| --- | --- | ---: | --- |
+| `mmcblk0p1` | `ota` | 1 MiB | Boot-slot selector (`ota:kernel2` when observed) |
+| `mmcblk0p2` | `sn_mac` | 1 MiB | Device identity/calibration data; never redistribute |
+| `mmcblk0p3` | `rtos` | 4 MiB | RTOS slot A |
+| `mmcblk0p4` | `rtos2` | 4 MiB | RTOS slot B |
+| `mmcblk0p5` | `kernel` | 8 MiB | Linux kernel slot A |
+| `mmcblk0p6` | `kernel2` | 8 MiB | Linux kernel slot B, active when observed |
+| `mmcblk0p7` | `rootfs` | 300 MiB | SquashFS slot A |
+| `mmcblk0p8` | `rootfs2` | 300 MiB | SquashFS slot B, active when observed |
+| `mmcblk0p9` | `rootfs_data` | 100 MiB | Writable overlay |
+| `mmcblk0p10` | `userdata` | 6729 MiB | `/usr/data` |
+
+The stock updater chooses the slot opposite the value stored in `ota`. After all requested images pass their chunk checks and are written, it changes that selector for the next boot. This is A/B installation, but automatic health-checked rollback has not yet been demonstrated.
 
 ## Service topology
 
@@ -48,9 +63,9 @@ The included root filesystem is SquashFS. The separate OTA `.img` begins with a 
 
 ## Unknowns
 
-- Exact GPT partition names and A/B selection behavior on 1.3.3.46
 - Bootloader verification or signing requirements
-- OTA archive password/key derivation and signature checks
+- OTA archive password/key derivation and whether `ota_file` performs any authenticity check
+- Whether the bootloader automatically rolls back after a failed boot
 - MCU firmware provenance and update path
 - LiDAR transport, calibration data format, and stable IPC contract
 - Differences between the 1.3.3.5 root filesystem and 1.3.3.46
