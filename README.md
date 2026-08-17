@@ -48,3 +48,5 @@ Creality and K1 Max are trademarks of their respective owner. This independent p
 ## License
 
 Original project code and documentation are licensed under GPL-3.0-or-later. Third-party components retain their own licenses.
+
+Current OTA findings and the planned independent update architecture are documented in [docs/OTA.md](docs/OTA.md).
