@@ -28,6 +28,7 @@ secrets/
 *.til
 *.ghidra
 analysis-output/
+output/
 
 # Language/editor artifacts
 __pycache__/

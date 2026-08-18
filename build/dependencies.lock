@@ -1,0 +1,5 @@
+# Reproducible source inputs for Maxout Developer Image 0.1
+CREALITY_HELPER_REPOSITORY=https://github.com/Guilouz/Creality-Helper-Script.git
+CREALITY_HELPER_COMMIT=b46787a61b3ce2f04ec04d115a73a46c26814057
+KAMP_REPOSITORY=https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
+KAMP_COMMIT=b0dad8ec9ee31cb644b94e39d4b8a8fb9d6c9ba0
