@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "scope": "offline public model board boot image; no installed-device equivalence",
+  "published_version": "1.3.3.5",
+  "installed_firmware_version_context": "1.3.3.46",
+  "installed_bootloader_identity": null,
+  "device_contact": "paused; none performed",
+  "target": {
+    "archive": "../work/firmware_1.3.3.5/CR4CU220812S11_1.3.3.5.ingenic",
+    "archive_sha256": "b43382d5ef47c457d67caab83b185720b41f738f4653f4f6a0aa758cb9c39546",
+    "member": "images/u-boot-with-spl-mbr-gpt.bin",
+    "size": 212296,
+    "sha256": "1ccac1a13a8c3c96b718731403c6555a0d127881c7ec5923d35f7476088399eb",
+    "extraction_directory": "../work/public_bootloader_20261015_board",
+    "generic_flash_tool_images_used_as_substitute": false
+  },
+  "evidence_root": "evidence/public-bootloader",
+  "report": "docs/audit-2026-10-15/public-bootloader-review.md",
+  "gates": {
+    "exact_member_acquired_and_hashed": "passed",
+    "primary_container_parsed": "passed_with_geometry_caveat",
+    "architecture_and_mapping": "instruction_and_data_reference_backed",
+    "selector_and_rootfs_semantics": "statically_traced",
+    "selected_spl_linux_path_checks": "statically_traced_bounded",
+    "all_executable_and_indirect_code": "incomplete",
+    "installed_hash_binding": "not_acquired",
+    "runtime_observation": "not_performed",
+    "rebuild": "not_performed",
+    "hardware_verification": "not_performed"
+  },
+  "findings": [
+    {
+      "id": "PB01",
+      "status": "answered_for_public_artifact",
+      "claim": "Exact board member contains protective MBR/primary GPT, Ingenic SPL and raw main U-Boot; prior extracted-tree absence does not cover full ZIP.",
+      "evidence": ["evidence/public-bootloader/artifact.json", "evidence/public-bootloader/layout.json", "evidence/public-bootloader/validation.json"]
+    },
+    {
+      "id": "PB02",
+      "status": "answered_for_public_artifact",
+      "claim": "SPL static 11-row name/start/count table consists of xboot plus ten used GPT entries; all ten match. Bundled writer kernel/rootfs offsets disagree and are not authoritative for this image.",
+      "evidence": ["evidence/public-bootloader/spl-partition-table.json", "evidence/public-bootloader/layout.json", "evidence/public-bootloader/spl/decompiled.c"],
+      "functions": ["0xb2403fd4"]
+    },
+    {
+      "id": "PB03",
+      "status": "answered_for_public_artifact",
+      "claim": "SPL reads one ota sector and compares the ota:kernel2 prefix twice, selecting rtos2/kernel2 and rootfs p8 on match, rtos/kernel and rootfs p7 otherwise. Lookup is compiled-table-based, not current-GPT lookup.",
+      "functions": ["0xb24038fc", "0xb2404668", "0xb2403fd4", "0xb24043c0"],
+      "evidence": ["evidence/public-bootloader/spl/decompiled.c", "evidence/public-bootloader/spl/instructions.tsv"]
+    },
+    {
+      "id": "PB04",
+      "status": "answered_for_traced_path_only",
+      "claim": "Legacy kernel header yields load/entry/size and OS. Linux OS=5 branch supports direct SPL-to-kernel handoff, bypassing main U-Boot bootm checks on that branch. Runtime flag controls header-inclusive versus header-excluding load.",
+      "functions": ["0xb2402fec", "0xb24030b8", "0xb2402f84"],
+      "evidence": ["evidence/public-bootloader/spl/decompiled.c", "evidence/public-bootloader/spl/instructions.tsv"]
+    },
+    {
+      "id": "PB05",
+      "status": "bounded_negative_control_flow_evidence",
+      "claim": "No CRC/signature/version-floor/retry-counter/alternate-slot retry was recovered in traced SPL selector-to-Linux-entry path. Does not establish ROM, fuse, RTOS, recovery or installed-device policy.",
+      "evidence": ["evidence/public-bootloader/spl/decompiled.c", "evidence/public-bootloader/spl/instructions.tsv"]
+    },
+    {
+      "id": "PB06",
+      "status": "answered_for_separate_legacy_command_path",
+      "claim": "Main U-Boot legacy handler checks header CRC and conditionally checks data CRC under verify environment interpretation; CRC is not publisher authenticity, and this is separate from SPL direct boot.",
+      "functions": ["0x801022dc", "0x8010a75c", "0x8010a7dc", "0x80109568"],
+      "evidence": ["evidence/public-bootloader/uboot/decompiled.c", "evidence/public-bootloader/uboot/instructions.tsv"]
+    },
+    {
+      "id": "PB07",
+      "status": "static_failure_handling_observed_runtime_effect_unknown",
+      "claim": "Selector read results and full kernel read result are discarded. Initial kernel header read checks negative status, allowing zero completed sectors. No successful-read or durable-boot guarantee follows.",
+      "functions": ["0xb2403724", "0xb24038fc"],
+      "evidence": ["evidence/public-bootloader/spl/decompiled.c", "evidence/public-bootloader/spl/instructions.tsv"]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "PBG01",
+      "question": "Does the installed 1.3.3.46 device use these bootloader bytes?",
+      "status": "unresolved",
+      "blocker": "No installed bootloader hash or acquisition; printer communication paused.",
+      "next_gate": "Only after renewed explicit owner authorization, acquire permitted code-region identity without keys, calibration, identity or protected storage. No contact scheduled."
+    },
+    {
+      "id": "PBG02",
+      "question": "What authenticates the boot trust chain and enforces downgrade floors?",
+      "status": "partially_answered_for_selected_public_spl_path",
+      "blocker": "ROM/fuse/provisioning state and RTOS/recovery paths outside recovered path. Writer security_enable=0 is not installed secure-boot evidence.",
+      "next_gate": "Additional explicit public ROM/RTOS/security-format evidence, or newly authorized non-sensitive identity evidence. Never read security key members."
+    },
+    {
+      "id": "PBG03",
+      "question": "Is there automatic failed-boot rollback across all boot/recovery/userspace paths?",
+      "status": "unresolved_globally",
+      "blocker": "Traced selector path lacks recovered retry state machine, but RTOS, userspace success handling, selector writer durability and recovery dispatch are not exhaustively traced.",
+      "next_gate": "Follow explicitly selected offline RTOS/userspace code and selector writer; keep A/B selection distinct from verified rollback."
+    },
+    {
+      "id": "PBG04",
+      "question": "Is native recovery exhaustive and are section/header boundaries exact?",
+      "status": "partial",
+      "blocker": "Raw imports lack linker map/vendor header specification and complete indirect coverage. Main candidate 0x80128238 has p-code error at 0x8012989c despite completed flag; data tail may be misclassified.",
+      "next_gate": "Recover linked section/relocation and dispatcher layouts, separate data from code, resolve indirect targets and runtime flag 0xb240570c initialization.",
+      "evidence": ["evidence/public-bootloader/validation.json", "evidence/public-bootloader/uboot/headless.log"]
+    },
+    {
+      "id": "PBG05",
+      "question": "Does the exact published kernel header take the recovered SPL direct Linux branch?",
+      "status": "not_bound",
+      "blocker": "Separate kernel bytes were not selected/parsed in this bootloader-only pass; no runtime boot.",
+      "next_gate": "Independently select/hash/parse the matching public kernel header offline; do not infer installed equivalence."
+    },
+    {
+      "id": "PBG06",
+      "question": "Is the published GPT a fully valid installed disk layout?",
+      "status": "not_established",
+      "blocker": "Primary CRCs match but alternate_lba and last_usable_lba overlap at 15269887; no backup GPT present/validated and no installed GPT accessed.",
+      "next_gate": "Treat as published primary metadata only. No GPT-backup acquisition is authorized in this task."
+    },
+    {
+      "id": "PBG07",
+      "question": "What happens on actual read, power or boot failure?",
+      "status": "not_observed",
+      "blocker": "Offline static trace cannot establish leftover buffers, hardware errors, power-loss atomicity or successful handoff.",
+      "next_gate": "No hardware tests while contact is paused; any later test requires separate explicit safety/recovery scope."
+    }
+  ],
+  "exclusions": [
+    "all printer SSH/API/network/serial/hardware contact",
+    "vendor utility or firmware execution",
+    "security/*/key.bin and all key contents",
+    "raw device identity/calibration/p2/p9",
+    "GPT backups",
+    "installed bootloader identity inference from public model artifact"
+  ],
+  "verification": {
+    "script": "evidence/public-bootloader/verify_analysis.py",
+    "result": "evidence/public-bootloader/validation.json",
+    "checks_passed": true,
+    "exported_spl_function_candidates": 71,
+    "exported_uboot_function_candidates": 454,
+    "complete_function_flags_are_not_semantic_completeness": true
+  }
+}

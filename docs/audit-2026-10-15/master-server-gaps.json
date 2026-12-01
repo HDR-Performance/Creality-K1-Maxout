@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "status": "partial_offline_semantics",
+  "artifact": {
+    "path": "dumps/active-1.3.3.46/rootfs/usr/bin/master-server",
+    "sha256": "d5cc231a4cf945886fa95dd70c37e52c2414b637b27742732815c4f2604a8d66",
+    "bytes": 828472,
+    "format": "ELF32 little-endian MIPS"
+  },
+  "constraints": {
+    "offline_only": true,
+    "printer_contact": false,
+    "target_execution": false,
+    "shared_rea_session_changed": false,
+    "source_modified": false,
+    "device_secret_identity_calibration_values_reproduced": false
+  },
+  "evidence": {
+    "C": "evidence/native/master-server-decompiled.c",
+    "T": "evidence/native/master-server-functions.tsv",
+    "P": "evidence/native/extended-analysis-manifest.json",
+    "B": "artifact above; locations are virtual addresses and file offsets",
+    "R": "native-ai-review.md",
+    "classes": ["recovered_call_semantics", "parsed_metadata", "inferred_names", "unknown_paths"],
+    "line_anchor_convention": "1-based physical export lines, not embedded source log line numbers"
+  },
+  "coverage": {
+    "auto_discovered_exported_functions": 859,
+    "export_warning_comments": 184,
+    "aligned_message_descriptor_candidates_decoded": 51,
+    "complete_function_coverage": false,
+    "complete_semantic_coverage": false,
+    "runtime_observed": false,
+    "hardware_verified": false,
+    "parent_supplied_pdr_context": {
+      "independently_verified_in_this_review": false,
+      "record_bytes": 32,
+      "entry_word": "first little-endian uint32",
+      "entries": 1197,
+      "entries_absent_from_existing_export": 358,
+      "existing_export_also_contains_extra_runtime_functions": true,
+      "new_export_expected_at": "evidence/native-pdr/",
+      "new_export_semantics_used_here": false
+    }
+  },
+  "protobuf_metadata": {
+    "method": "Read-only aligned scan of local ELF for message-descriptor magic; decode 32-bit descriptor and field records",
+    "descriptor_magic": "0x28aaeef9",
+    "field_descriptor_stride": 48,
+    "limits": ["Not all protobuf entity kinds", "No original proto source recovered", "ABI offsets are not wire offsets", "No default pointer or device-value decoding", "type 15 is bytes, not string"],
+    "selected_descriptors": [
+      {"name": "ManagerTest", "va": "004b2840", "file_offset": "0xb2840", "field_array_va": "004b2890", "field_count": 1, "schema": "required string dialogue = 1", "wrapper_anchor": "C:L48893-L48914"},
+      {"name": "GcodeCmd", "va": "004b27c0", "file_offset": "0xb27c0", "field_array_va": "004b2810", "field_count": 1, "schema": "optional bytes cmdStr = 1", "wrapper_anchor": "C:L48920-L48957"},
+      {"name": "GcodeCmdRes", "va": "004b270c", "file_offset": "0xb270c", "field_array_va": "004b2760", "field_count": 2, "schema": "required uint32 result = 1; optional bytes resStr = 2", "wrapper_anchor": "C:L48963-L49000"},
+      {"name": "AxisPara", "va": "004b25f0", "file_offset": "0xb25f0", "field_array_va": "004b264c", "field_count": 4, "schema": "optional int32 X = 1; Y = 2; Z = 3; E = 4"},
+      {"name": "WebControlPrint", "va": "004b9bf4", "file_offset": "0xb9bf4", "field_array_va": "004b9d04", "field_count": 49, "selected_fields_only": true, "fields": [{"tag": 14, "name": "gcodeCmd", "type": "bytes"}, {"tag": 17, "name": "heatersOff", "type": "int32"}, {"tag": 38, "name": "restartKlipper", "type": "int32"}, {"tag": 45, "name": "aiPre", "type": "message", "nested_descriptor_va": "004be608"}]},
+      {"name": "DisControlPrint", "va": "004bb574", "file_offset": "0xbb574", "field_array_va": "004bb6cc", "field_count": 61, "selected_fields_only": true, "fields": [{"tag": 86, "name": "aiPre", "type": "message", "nested_descriptor_va": "004be608"}, {"tag": 110, "name": "laserCalibration", "type": "int32"}]},
+      {"name": "AppControlPrint", "va": "004bcb24", "file_offset": "0xbcb24", "field_array_va": "004bcbec", "field_count": 29, "selected_fields_only": true, "fields": [{"tag": 18, "name": "aiPre", "type": "message", "nested_descriptor_va": "004be608"}, {"tag": 21, "name": "autoLeveling", "type": "int32"}, {"tag": 22, "name": "withSelfTest", "type": "int32"}, {"tag": 23, "name": "enableSelfTest", "type": "int32"}]},
+      {"name": "AiControlPrefer", "va": "004be608", "file_offset": "0xbe608", "field_array_va": "004be680", "field_count": 11, "all_fields_optional": true, "fields": [{"tag": 1, "name": "sw", "type": "int32"}, {"tag": 2, "name": "detection", "type": "int32"}, {"tag": 3, "name": "pausePrint", "type": "int32"}, {"tag": 4, "name": "firstFloor", "type": "int32"}, {"tag": 5, "name": "pastaTime", "type": "int32"}, {"tag": 6, "name": "pastaTruth", "type": "float"}, {"tag": 7, "name": "dataCollect", "type": "int32"}, {"tag": 8, "name": "sundriesTruth", "type": "float"}, {"tag": 9, "name": "flowDetect", "type": "int32"}, {"tag": 10, "name": "optimalHeight", "type": "int32"}, {"tag": 11, "name": "aiMode", "type": "int32"}]},
+      {"name": "ReportAutoLevelRes", "va": "004bb370", "file_offset": "0xbb370", "field_array_va": "004bb3d0", "field_count": 5, "schema": "optional int32 result = 1; num = 2; pointX = 3; pointY = 4; value = 5", "call_anchor": "C:L44427-L44445"}
+    ]
+  },
+  "gaps": [
+    {"id": "G01", "status": "open", "priority": "high", "topic": "analysis coverage", "addresses": ["00442560", "00442564"], "evidence": "P:L23-L34; parent-supplied .pdr discovery", "unknown": "Missing delay-slot instruction and original entries absent from auto-discovery; no complete function or semantic coverage", "next_offline_step": "Use parent's separately recovered .pdr evidence and inspect affected instructions; retain provenance distinction"},
+    {"id": "G02", "status": "open", "priority": "high", "topic": "thread and callback bodies", "addresses": ["004579bc", "0045eaf8", "00407e90", "00403d20", "004042e4"], "evidence": "C:L29792-L29851; C:L2025-L2082; C:L387-L391", "unknown": "Referenced labels do not have bodies as functions in the existing export", "next_offline_step": "Recover boundaries and code from saved ELF; do not infer implementation from labels"},
+    {"id": "G03", "status": "open", "priority": "high", "topic": "IPC sizing, ingress validation and authorization", "addresses": ["0045b6dc", "00405d98", "00405eec"], "evidence": "C:L30587-L30603; C:L1102; C:L1137-L1153", "unknown": "Queue keys, exact SysV msgsz agreement, all declared-length checks and origin authorization not recovered", "next_offline_step": "Trace queue initialization, producer lengths and every send callback offline"},
+    {"id": "G04", "status": "open", "priority": "high", "topic": "Klippy framing robustness", "addresses": ["00432078", "004079c4", "00407c14"], "evidence": "C:L17713-L17728; C:L17859-L17867; C:L1820-L1889", "unknown": "Potential one-past-end terminator, last-byte-ETX gating and partial-write behavior need instruction confirmation", "next_offline_step": "Inspect instructions and bounds using saved artifacts; no target execution or live fuzzing"},
+    {"id": "G05", "status": "open", "priority": "high", "topic": "AI transport errors and return convention", "addresses": ["0043c098", "0043c110"], "evidence": "C:L20992-L21057; C:L21082-L21094; C:L27447", "unknown": "Void-decompiled sender is tested by callers; oversized tv_usec and zero/negative select/read behavior unresolved", "next_offline_step": "Confirm calling convention and target libc/kernel behavior through static evidence"},
+    {"id": "G06", "status": "open", "priority": "high", "topic": "state machine and concurrency", "addresses": ["00426a30", "00460ce0", "0044d0cc", "0044d234", "0044d3fc"], "evidence": "C:L13005-L13149; C:L25771-L25918", "unknown": "Selected state transitions do not establish full enum ownership, all interlocks or atomic busy guard", "next_offline_step": "Trace shared-state writers and synchronization offline"},
+    {"id": "G07", "status": "open", "priority": "medium", "topic": "registered remote methods", "addresses": ["00462df0", "0042d7ec"], "evidence": "C:L33303-L33379; C:L15891-L15919", "unknown": "Registration of shutdown/reboot/job/timelapse methods does not establish their execution implementations", "next_offline_step": "Recover each notification-to-handler edge or retain as unknown"},
+    {"id": "G08", "status": "open", "priority": "medium", "topic": "legacy versus JSON timeout machinery", "addresses": ["00433018", "0043936c", "0043972c"], "evidence": "C:L18086-L18158; C:L19871-L19890", "unknown": "Separate newline/countdown machinery exists but launch relationship to JSON startup is not proved", "next_offline_step": "Recover all thread creation and caller edges"},
+    {"id": "G09", "status": "open", "priority": "medium", "topic": "protobuf application semantics", "addresses": ["004b2840", "004b27c0", "004b270c", "004be608"], "evidence": "B descriptor/field arrays; C:L48893-L49000", "unknown": "No original proto source syntax, units, valid ranges, intended defaults or exhaustive command-to-schema mappings", "next_offline_step": "Cross-reference pack/unpack call sites and preserve bytes/string distinction"},
+    {"id": "G10", "status": "open", "priority": "high", "topic": "AI/LiDAR physical semantics and indirect callback", "addresses": ["0044c640", "00441368", "00443a6c", "0044ce4c", "0044cf08"], "evidence": "C:L16655-L16782; C:L25741-L25765; R:L5-L7", "unknown": "Numerical algorithms, physical safety, downstream MCU constraints and callback jump table remain partial", "next_offline_step": "Continue saved middleware/engine/MCU artifact tracing only; no hardware actions or calibration value access"}
+  ],
+  "issues_encountered": [
+    "Existing Ghidra export has p-code and bad-instruction/jump-table warnings",
+    "Shell quoting prevented an optional expanded descriptor-ledger generation command; no target execution occurred",
+    "A subsequent optional parsing execution was blocked without consent and was not retried; selected metadata above derives from earlier successful read-only ELF parse output"
+  ]
+}

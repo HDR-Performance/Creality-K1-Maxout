@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-10-15",
+  "report": "upgrade-native-review.md",
+  "scope": "Offline static semantic review of saved PDR-guided exports and narrowly selected public ELF constants; not complete firmware RE, runtime validation or flash approval",
+  "constraints": {
+    "printer_communication": false,
+    "network_access": false,
+    "vendor_code_executed": false,
+    "shared_rea_session_changed": false,
+    "private_key_identity_calibration_config_contents_inspected": false,
+    "existing_evidence_modified": false,
+    "authorized_outputs": ["upgrade-native-review.md", "upgrade-native-gaps.json"]
+  },
+  "path_aliases": {
+    "U": "docs/audit-2026-10-15/evidence/native-pdr/upgrade-server-decompiled.c",
+    "M": "docs/audit-2026-10-15/evidence/native-pdr/master-server-decompiled.c",
+    "A": "docs/audit-2026-10-15/evidence/native-pdr/app-server-decompiled.c",
+    "O": "dumps/active-1.3.3.46/rootfs/etc/ota_bin"
+  },
+  "identity": {
+    "upgrade_server": {
+      "elf_sha256": "b78cb8796ffb5408906c821b5753349001033ee455ee58c2a70ec97ce2a57b15",
+      "export_sha256": "aa45a5723369e115cc51500a649ebe8e047ba83b8fa74c8936074cb42f6f72ff",
+      "exported_function_headers_verified": 661,
+      "manifest_validated_pdr_entries": 459,
+      "manifest_created": 368,
+      "manifest_already_defined": 89,
+      "unresolved_pdr_overlaps": ["0040ce50", "0040ce80"]
+    },
+    "master_server": {
+      "elf_sha256": "d5cc231a4cf945886fa95dd70c37e52c2414b637b27742732815c4f2604a8d66",
+      "export_sha256": "1fbdab389b94acdd26c45c6f9c5849b1b36f136857cd39488de22123f9c0522c",
+      "exported_function_headers_verified": 1656
+    },
+    "app_server": {
+      "elf_sha256": "237369f4246b054f60023c186e6dea98ab0ce5bf2d238d40571ec874cb1ee230",
+      "export_sha256": "0002439d8ce37d2bdb11e71e077afaaaa8d1ec7e95caaa80ddadd9529a0d6571",
+      "exported_function_headers_verified": 3213
+    },
+    "method": "Fresh hashlib over saved ELFs/exports and programmatic count of ADDRESS headers; manifest.json:48-68 supplies PDR recovery provenance. No REA reanalysis."
+  },
+  "evidence": [
+    {"id":"E01","alias":"U","function":"FUN_004034a4","address":"004034a4","lines":[814,910],"claim":"0x642 path-field copies into shared component buffers followed by unguarded coordinator creation"},
+    {"id":"E02","alias":"M","function":"FUN_004732bc","address":"004732bc","lines":[53583,53624],"claim":"Master normal-start eligibility checks busy byte and printing-state member"},
+    {"id":"E03","alias":"M","function":"FUN_00473ebc","address":"00473ebc","lines":[53942,53968],"claim":"Sets busy and state 5, wraps supplied protobuf as command 0x642"},
+    {"id":"E04","alias":"M","function":"FUN_00473f50","address":"00473f50","lines":[53972,53997],"claim":"Normal manager handoff applies eligibility gate"},
+    {"id":"E05","alias":"M","function":"FUN_004734f0","address":"004734f0","lines":[53683,53938],"claim":"Local filename/hardware substring discovery, greatest candidate and newer-or-downgrade-to-floor policy"},
+    {"id":"E06","alias":"M","function":"FUN_0049868c","address":"0049868c","lines":[71442,71490],"claim":"Permissive regex digit-run encoding with eight-bit component shifts"},
+    {"id":"E07","alias":"A","function":"FUN_0045ddd4","address":"0045ddd4","lines":[33690,34007],"claim":"Cloud list selection and optional name/size/url/force/description fields"},
+    {"id":"E08","alias":"A","function":"FUN_0045ee14","address":"0045ee14","lines":[34011,34184],"claim":"Upgrade-info HTTP API and code=0/msg=ok gate; some C++ argument receivers omitted"},
+    {"id":"E09","alias":"A","function":"FUN_00465fa8","address":"00465fa8","lines":[37389,37599],"claim":"URL-driven Linux/MCU starts share global downloader state; 0x45d acknowledges initiation"},
+    {"id":"E10","alias":"A","function":"FUN_0045fe2c","address":"0045fe2c","lines":[34369,34432],"claim":"Downloader allocation/wiring, detached start and post-start target assignment"},
+    {"id":"E11","alias":"A","function":"FUN_00411fc8","address":"00411fc8","lines":[2893,3199],"claim":"Temporary file, curl options/transfer, move, response-header CRC comparison and terminal callback states"},
+    {"id":"E12","alias":"A","function":"FUN_0041166c","address":"0041166c","lines":[2688,2876],"claim":"Response-header filename/CRC extraction; decoded filename, no shown basename allowlist"},
+    {"id":"E13","alias":"A","function":"FUN_00411594","address":"00411594","lines":[2675,2684],"claim":"Registered progress/abort callback has truncated bad-instruction pseudocode"},
+    {"id":"E14","alias":"A","function":"FUN_0046362c","address":"0046362c","lines":[35962,36032],"claim":"Local file hash accumulation feeding CRC helper"},
+    {"id":"E15","alias":"A","function":"FUN_0045f6f0","address":"0045f6f0","lines":[34188,34312],"claim":"Terminal callback maps firmware states and sends path on 0x3ec"},
+    {"id":"E16","alias":"M","function":"FUN_00480d70","address":"00480d70","lines":[61079,61092],"claim":"0x3ec is forwarded as 0x196e toward gated upgrade-manager install"},
+    {"id":"E17","alias":"U","function":"pdr_403e70","address":"00403e70","lines":[1037,1103],"claim":"Reciprocal SysV queues 0x10540ec/0x1054113, startup drain and notification"},
+    {"id":"E18","alias":"U","function":"pdr_404104","address":"00404104","lines":[1107,1435],"claim":"Start component threads; report running 8, joined true=7/otherwise=9 on 0x643"},
+    {"id":"E19","alias":"U","function":"pdr_402b10","address":"00402b10","lines":[519,625],"claim":"Linux shell invocation and stdout substring success; incomplete path/varargs ABI recovery"},
+    {"id":"E20","alias":"U","function":"FUN_00405c2c","address":"00405c2c","lines":[1938,1959],"claim":"popen/fread/pclose helper discards child status and returns pipe-open success"},
+    {"id":"E21","alias":"U","function":"pdr_402364","address":"00402364","lines":[328,515],"claim":"Host file copy, SWD trigger/retry, progress substring 100 gives true"},
+    {"id":"E22","alias":"U","function":"FUN_00402350","address":"00402350","lines":[317,324],"claim":"Nozzle explicit worker immediately returns false"},
+    {"id":"E23","alias":"U","function":"pdr_403054","address":"00403054","lines":[629,636],"claim":"Bed explicit worker immediately returns false"},
+    {"id":"E24","alias":"M","function":"FUN_00474018","address":"00474018","lines":[54603,54926],"claim":"Success-status cleanup/restart record, per-component busy clears, status forwarding and Linux reboot command"},
+    {"id":"E25","alias":"M","function":"FUN_00472988","address":"00472988","lines":[53340,53579],"claim":"Startup restart-record sync and version-conditioned shared-setting migration"},
+    {"id":"E26","alias":"M","function":"FUN_00459bdc","address":"00459bdc","lines":[41085,41117],"claim":"Reboot routine invokes sync && reboot -f; command dispatch at M:42210-42211"}
+  ],
+  "closed_bounded_questions": [
+    {"id":"C01","question":"Which process owns eligibility and download?","answer":"Master normal-start gate and app metadata/downloader precede upgrade-server executor; not all in upgrade-server.","evidence":["E01","E02","E04","E07","E10","E16"]},
+    {"id":"C02","question":"How is Linux child success decided?","answer":"Captured stdout line contains ota update ok; pclose status ignored; coordinator maps true substring to 7 and manager reacts.","evidence":["E18","E19","E20","E24"]},
+    {"id":"C03","question":"Are explicit nozzle/bed handlers missing?","answer":"Recovered bodies immediately pthread_exit(false); this statement is limited to this binary's explicit component workers.","evidence":["E22","E23"]},
+    {"id":"C04","question":"What integrity decision does the normal downloader add?","answer":"Compare local file CRC64 decimal text to response-header value before emitting success/path. Not publisher authenticity.","evidence":["E11","E12","E14","E15"]},
+    {"id":"C05","question":"Is there a native version policy beyond shell integer comparison?","answer":"Yes, permissive digit-run encoding; local newer candidate or older candidate at/above model floor, equality rejected. Does not fix direct shell comparison.","evidence":["E05","E06"]}
+  ],
+  "prior_gap_disposition": [
+    {"prior_id":"ota-gaps.json:G01","status":"partially_answered_not_closed","detail":"Executor and downloader integrity gates recovered; end-to-end publisher authenticity and authenticated model binding remain unestablished.","evidence":["E01","E05","E07","E11","E19"]},
+    {"prior_id":"ota-gaps.json:G02","status":"unchanged_open","detail":"Native handoff is not actual bootloader selector/fallback/verified-boot analysis."},
+    {"prior_id":"ota-gaps.json:G03","status":"native_propagation_closed_runtime_still_open","detail":"Shell false-success risks can propagate through stdout-based native success into cleanup/reboot preparation; no failed flash was executed.","evidence":["E18","E19","E20","E24","E26"]},
+    {"prior_id":"ota-gaps.json:G04","status":"unchanged_open","detail":"No compatible full opposite-slot set is established by component status threads."},
+    {"prior_id":"ota-gaps.json:G05","status":"partially_answered_not_closed","detail":"Native encoding/local downgrade floor recovered; no universal strict fail-closed anti-rollback policy; shell dotted -ge remains separate.","evidence":["E05","E06","E07"]},
+    {"prior_id":"ota-gaps.json:G06","status":"unchanged_open","detail":"CRC download check does not prove exact declared payload/partition bounds or durable destination equality."},
+    {"prior_id":"ota-gaps.json:G07","status":"additional_shared_state_mutations_found_not_closed","detail":"Native reported-success path mutates shared configuration and host SWD is independent of Linux A/B slots.","evidence":["E21","E24","E25"]},
+    {"prior_id":"ota-gaps.json:G08","status":"unchanged_not_closed","detail":"No live USB/UART or restore operation authorized/performed."},
+    {"prior_id":"ota-gaps.json:G09","status":"unchanged_not_closed","detail":"Image build provenance/compression compatibility not resolved by native updater tracing."},
+    {"prior_id":"ota-gaps.json:G10","status":"unchanged_not_closed","detail":"Developer-image/CI acceptance remains separately scoped."},
+    {"prior_id":"ota-gaps.json:G11","status":"normal_master_gate_answered_system_serialization_not_closed","detail":"Busy/printing gate exists, but executor is unguarded, paths shared, busy clears per terminal component and downloader global reused.","evidence":["E01","E02","E03","E09","E18","E24"]},
+    {"prior_id":"ota-gaps.json:G12","status":"unchanged_not_edited","detail":"Historical documentation/evidence preserved; new review only."}
+  ],
+  "gaps": [
+    {"id":"UN01","priority":"P0","status":"open","question":"What authenticates firmware and compatibility metadata end to end?","known":"Response CRC64 and shell MD5/encrypted archive consistency do not prove trusted publisher provenance; traced executor adds no signature gate.","evidence":["E01","E05","E07","E11","E19"],"next_offline_step":"Trace ota_file and separately scoped boot-chain verification and public metadata trust decisions; identify trust anchors and signed ranges if present.","acceptance":"Follow verified provenance/model/version policy and fail-closed error propagation to write/commit boundary; otherwise retain explicit unknowns.","live_authorization_required":false},
+    {"id":"UN02","priority":"P0","status":"open_static_issue_confirmed","question":"Can reported native success exceed actual child/write/selector success?","known":"Yes as a static dataflow risk: pclose return ignored, stdout substring governs Linux result, manager trusts status 7; inherited shell error masking remains.","evidence":["E18","E19","E20","E24"],"shell_evidence":["O/local_ota_update.sh:597-601","O/ota_img_data_provider.sh:135-147","O/ota_local_method.sh:122-134"],"next_offline_step":"Model child nonzero with success text, output truncation, selector failure and late write failure without invoking vendor code.","acceptance":"Separate modeled results from device execution; a replacement transaction requires successful child/writer joins, durable readback and verified selector commit.","live_authorization_required":false},
+    {"id":"UN03","priority":"P0","status":"open_static_risk","question":"Are IPC paths and concurrent updater ownership safe?","known":"Unclamped path copies, shared component buffers, no executor busy check, reused downloader global and per-component busy clear are visible; exploitability not proven.","evidence":["E01","E02","E09","E10","E18","E24"],"next_offline_step":"Decode exact protobuf descriptors and model repeated/direct requests and simultaneous component completions; retain direct shell entrypoint boundary.","acceptance":"A transaction-owned bounded path buffer, authenticated/request-scoped messages and single owner across all allowed entrypoints; no global-lock claim from shared-state semaphores.","live_authorization_required":false},
+    {"id":"UN04","priority":"P1","status":"recovery_gap","question":"What are exact Linux thread argument ABI and capture bounds?","known":"00402b10 prototype omits thread argument and varargs values, uses synthetic large-stack pointer; caller passes path and stdout decision is explicit.","evidence":["E18","E19"],"next_offline_step":"Parent-owned or isolated static instruction/ABI inspection of 00402b10 and callsites; do not mutate shared REA session.","acceptance":"Resolve actual parameter moves, snprintf operands, stack allocation and output termination bounds with instruction addresses.","live_authorization_required":false},
+    {"id":"UN05","priority":"P1","status":"recovery_gap","question":"What are precise download progress and cancellation semantics?","known":"Progress callback 00411594 truncates on bad instruction; cancellation clears run flag and terminal curl failure classifies cleared flag as state 3.","evidence":["E10","E11","E13"],"next_offline_step":"Repair callback function boundary/ABI in isolated static analysis and trace callbacks into global downloader lifecycle.","acceptance":"Recover progress denominator, abort return value, terminal callback ordering and lifetime safety; no time-bound claim without evidence.","live_authorization_required":false},
+    {"id":"UN06","priority":"P1","status":"partial","question":"Does native metadata/version handling fail closed?","known":"Digit-run regex is not strict dotted grammar; optional cloud fields can be absent after success is set; cloud list overwrites eligible candidates; local downgrade-to-floor allowed.","evidence":["E05","E06","E07","E08"],"next_offline_step":"Resolve elided C++ string receivers/HTTP arguments and local filename delimiter; independently model version/missing-field edge cases.","acceptance":"Exact version grammar, required fields, candidate-selection rule and per-entrypoint downgrade policy documented; malformed and shift-width cases kept explicit.","live_authorization_required":false},
+    {"id":"UN07","priority":"P0","status":"open_static_risk","question":"What prevents filename/path injection and incorrect download acceptance?","known":"Decoded header filename reaches shell move; no shown basename allowlist; numeric curl peer/hostname verification options zero; no shown declared-size/HTTP-status check in downloader.","evidence":["E11","E12","E19","E20"],"next_offline_step":"Resolve all command string operands and URL/protocol restrictions; inspect helper return semantics and model unsafe filenames as data, not shell execution.","acceptance":"Enforced safe path ownership/escaping and bounded exact-size/status checks; authenticated transport distinguished from publisher signatures.","live_authorization_required":false},
+    {"id":"UN08","priority":"P0","status":"open","question":"Do A/B rollback, slot compatibility and shared configuration/MCU recovery work?","known":"Manager mutates shared config after reported Linux success; host SWD changes MCU independently; no native compatible-set commit or flash readback shown.","evidence":["E18","E21","E24","E25"],"next_offline_step":"Correlate separately scoped bootloader parser, shared-state migrations, partial-package compatibility and MCU policy using saved nonprivate code.","acceptance":"Explicit boot/trial/promotion/fallback semantics plus complete shared-state/controller recovery plan; hardware validation later requires renewed authorization.","live_authorization_required":false},
+    {"id":"UN09","priority":"P1","status":"open","question":"What does SWD progress 100 actually establish?","known":"Host worker accepts substring 100 and ignores child exit statuses; explicit nozzle/bed workers return false.","evidence":["E20","E21","E22","E23"],"next_offline_step":"Trace saved SWD driver implementation and startup MCU update paths separately, without device queries.","acceptance":"Recover progress/error/readback contracts and all MCU-specific update paths; no successful programming or thermal-safety claim from progress text.","live_authorization_required":false},
+    {"id":"UN10","priority":"P1","status":"coverage_limit","question":"Is semantic recovery exhaustive?","known":"PDR-guided U coverage supersedes old 101-function limitation, but two overlaps and argument/progress callback gaps remain; other processes have their own manifest limitations.","evidence":["E13","E19"],"next_offline_step":"Prioritize the named incomplete functions and indirect edges rather than rerunning unchanged exports or executing firmware.","acceptance":"Explicit function/instruction and indirect-edge coverage; decompile success counts never substituted for semantic/hardware proof.","live_authorization_required":false}
+  ],
+  "inherited_payload_checkpoint": {
+    "source":"docs/audit-2026-10-15/evidence/parent-verification/ota-independent-summary.json:4-8",
+    "verified_images":6,
+    "verified_chunks":261,
+    "all_independent_references_match":true,
+    "rerun_in_this_pass":false,
+    "publisher_authenticity":"not established"
+  },
+  "completion": {
+    "executor_dispatch_and_status":"recovered_static",
+    "normal_manager_eligibility":"recovered_static_bounded",
+    "download_and_integrity_handoff":"recovered_static_with_callback_and_cpp_abi_gaps",
+    "shell_failure_comparison":"documented",
+    "publisher_authenticity":"unresolved_end_to_end",
+    "live_runtime_hardware_recovery":"not_authorized_not_tested",
+    "full_native_semantic_recovery":"not_claimed"
+  }
+}

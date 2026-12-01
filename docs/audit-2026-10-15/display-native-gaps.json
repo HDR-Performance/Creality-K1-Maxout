@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "audit": "display-server offline semantic audit",
+  "report": "display-native-review.md",
+  "scope": {
+    "offline_only": true,
+    "printer_contact_renewed": false,
+    "target_executed": false,
+    "network_or_serial_used": false,
+    "private_keys_or_device_identity_calibration_config_read": false,
+    "large_resource_blobs_read": false,
+    "physical_safety_verified": false,
+    "complete_semantic_coverage": false
+  },
+  "evidence": {
+    "pseudocode": "evidence/native-pdr/display-server-decompiled.c",
+    "sanitized_pseudocode_sha256": "8583201301530daf2b4ea6af79cb64ac512453ff896fe775beb8efca69ba6672",
+    "redaction_provenance": "evidence/parent-verification/credential-redaction.json",
+    "binary": "dumps/active-1.3.3.46/rootfs/usr/bin/display-server",
+    "binary_path_base": "repository root",
+    "binary_sha256": "05c5053775012e1af34166d897c9493898c553531d40a1b369edf30b226a703a",
+    "binary_bytes": 18465740,
+    "historical_function_table": "evidence/native-pdr/display-server-functions.tsv",
+    "historical_exported_functions": 4246,
+    "historical_successful_functions": 4242,
+    "historical_failed_functions": ["00494cc8", "004b3aa0", "004bb0f8", "00517d18"],
+    "supplementary_retry_table": "evidence/display-retry/display-retry.tsv",
+    "supplementary_recovered_functions": ["004b3aa0", "004bb0f8", "00517d18"],
+    "still_failed_functions": ["00494cc8"],
+    "retry_semantic_inspection": "Only string-restricted callback-registration extraction; not complete body review",
+    "parent_supplied_validated_pdr_entries": 3864,
+    "unresolved_exact_entry_overlaps": ["00420fc0", "0054c9e4", "0056b210", "0056bb70", "0056bba0", "0056bbd0"],
+    "pseudocode_warning_comments": 1512,
+    "evidence_class": "Static exported pseudocode plus independently parsed code-selected ELF metadata; no runtime evidence"
+  },
+  "selected_recovered_routes": [
+    {
+      "id": "preview-start",
+      "entry": "pdr_4eadcc",
+      "registration": "C:L130842",
+      "gates": ["event == 7", "DAT_01588c14 == 1", "selected ID positive on direct path"],
+      "confirmation": "Sensor state '4' opens two-button dialog, with 004eacd8 continuation override",
+      "command": {"ui_flag": 1, "wire_command": "0x150", "protobuf": "DisControlPrint.print"},
+      "anchors": ["C:L130337-L130424", "C:L130297-L130332", "C:L95024-L95049", "C:L127967-L128035", "C:L129710-L129723"]
+    },
+    {
+      "id": "temperature-commit",
+      "entries": ["pdr_50db30", "pdr_50db84", "0047f150"],
+      "command": {"ui_flag": 3, "wire_command": "0x150", "protobuf": ["DisControlPrint.bedTemp", "DisControlPrint.nozzleTemp"]},
+      "anchors": ["C:L144924-L144967", "C:L145148-L145255", "C:L94784-L94805", "C:L128083-L128122"],
+      "limit": "Numeric-entry bounds are presentation constraints; common selected parser uses atoi without a recovered matching clamp"
+    },
+    {
+      "id": "print-control",
+      "entry": "0050e138",
+      "command": {"ui_flag": "0x0f", "wire_command": "0x150", "protobuf": "DisControlPrint.printCtr", "prefix_mapping": {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5}},
+      "anchors": ["C:L145280-L145394", "C:L95068-L95119", "C:L129083-L129123", "C:L146692-L146749"],
+      "limit": "Full custom confirmation widget and master-side printCtr enum conversion untraced"
+    },
+    {
+      "id": "pid-start",
+      "entries": ["005205cc", "00531078"],
+      "command": {"ui_flag": "0x0d", "wire_command": "0x150", "protobuf": "DisControlPrint.startAutoPid", "prefix_mapping": {"5": 1, "7": 2}},
+      "anchors": ["C:L150944-L150975", "C:L158700-L158752", "C:L128964-L129026", "B:VA 00570578", "B:VA 005d7e48"],
+      "gate_difference": "Hot handler checks cached print state == 1; inspected bed handler does not; universal reachability/enforcement unknown"
+    },
+    {
+      "id": "bed-mesh",
+      "entry": "005016e0",
+      "gates": ["event == 4"],
+      "command": {"ui_flag": 9, "wire_command": "0x150", "data": "21", "protobuf": "DisControlPrint.autoLevel"},
+      "anchors": ["C:L140022-L140057", "C:L128699-L128702", "B:VA 005d5c68"],
+      "limit": "No separate confirmation/state gate in selected body; full caller gating and physical execution unknown"
+    },
+    {
+      "id": "update-start",
+      "entry": "005594c8",
+      "registration": "C:L175775",
+      "gates": ["event == 7", "DAT_01588c14 == 1", "localized current-action-label comparisons", "selected version/language downgrade branch"],
+      "command": {"ui_flag": "0x1a", "wire_command": "0x150", "protobuf": "DisControlPrint.startUpgrade"},
+      "anchors": ["C:L175348-L175489", "C:L129228-L129280", "B:VA 01573934"],
+      "limit": "No second dialog in selected body; not publisher authenticity or durable update success"
+    },
+    {
+      "id": "shared-status",
+      "wire_command": "0x133",
+      "path": ["004dd38c", "004dc438", "shared snapshot", "004d6e08 / 004d7948", "004d1a50", "00476388"],
+      "anchors": ["C:L125022-L125024", "C:L123644-L123805", "C:L120843-L120895", "C:L121384-L121409", "C:L118618-L118647", "C:L85320-L85342"],
+      "limit": "UI cached enum translated from raw state; freshness, threading and atomicity unresolved"
+    },
+    {
+      "id": "control-result",
+      "wire_command": "0x151",
+      "path": ["004dd38c", "004d5fe4", "004d265c", "0047c0c0"],
+      "anchors": ["C:L124143-L124145", "C:L120416-L120618", "C:L118936-L118965"],
+      "limit": "Generic success echoes one last-command cache; multi-request correlation not established"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "display-body-coverage",
+      "status": "partial",
+      "question": "What semantics remain inside still-failed 00494cc8 and supplementary recovered bodies?",
+      "evidence": ["evidence/native-pdr/display-server-functions.tsv", "evidence/display-retry/display-retry.tsv", "evidence/display-retry/display-retry.c:L4451-L6124"],
+      "acceptance": "Parent-owned bounded offline recovery of remaining failure; semantic review of code-selected recovered callbacks; preserve historical failures and retry provenance"
+    },
+    {
+      "id": "display-entry-boundaries",
+      "status": "unresolved",
+      "question": "Which real entry points and ABI argument shims explain repeated set regions and adjacent +8 response callbacks?",
+      "evidence": ["C:L86714-L89304", "C:L94756-L94779", "C:L118618-L118647", "C:L118936-L118965", "C:L127139-L129724", "evidence/display-retry/display-overlap.asm"],
+      "acceptance": "Parent reconciles selected MIPS instructions, saved PDR records and overlapping ranges without destructive splits; repair only proven signatures"
+    },
+    {
+      "id": "display-master-end-to-end",
+      "status": "partial",
+      "question": "How does master consume every selected DisControlPrint field and transform it into internal control/Klippy requests?",
+      "evidence": ["C:L129710-L129723", "B:VA 01573f44", "master-server-review.md sections 1-3"],
+      "acceptance": "Offline trace exact 0x150 receiver, field gates, internal command conversion, result routing and rejected/error paths; do not equate UI flags, origin namespaces or master internal IDs"
+    },
+    {
+      "id": "display-confirmation-completeness",
+      "status": "partial",
+      "question": "Are all print/PID/calibration/update actions registered and gated through their actual custom widgets?",
+      "evidence": ["C:L145280-L145334", "C:L162022-L162043", "C:L164138-L164340", "C:L150944-L150975", "C:L158700-L158752", "C:L175348-L175489"],
+      "acceptance": "Trace 00555e7c and other selected modal owners, every supplied callback and lifecycle; preserve sensor override and bounded hot-vs-bed PID gate difference"
+    },
+    {
+      "id": "display-correlation",
+      "status": "unresolved",
+      "question": "Can overlapping commands associate a generic result with the wrong last-command cache?",
+      "evidence": ["C:L127421-L127440", "C:L120500-L120503"],
+      "acceptance": "Offline recover locks, serialization, pending-command lifetime and any hidden request identifiers before making a race or exploit claim"
+    },
+    {
+      "id": "display-parser-envelope-bounds",
+      "status": "unresolved",
+      "question": "Are local copy capacities, declared protobuf lengths and SysV msgsz convention consistent at machine-instruction level?",
+      "evidence": ["C:L127421-L127440", "C:L129710-L129722", "C:L123469-L123510", "C:L124008-L124065"],
+      "acceptance": "Validate MIPS argument sizes and branches, all selected sender/receiver buffer capacities and null/error paths offline; no malformed messages to printer"
+    },
+    {
+      "id": "display-update-integrity",
+      "status": "unresolved",
+      "question": "Do UI progress and version-label gates correspond to authenticated successful durable updates?",
+      "evidence": ["C:L175348-L175489", "C:L175827-L175906", "C:L124431-L124471", "C:L85937-L85957"],
+      "acceptance": "Cross-link exact upgrade-manager result semantics and offline updater authenticity/write/commit evidence; UI progress alone cannot close this"
+    },
+    {
+      "id": "display-status-freshness-threading",
+      "status": "unresolved",
+      "question": "Which threads own event callbacks, shared snapshots and widget updates, and can cached state become stale during control submission?",
+      "evidence": ["C:L123644-L123805", "C:L124748-L124840", "C:L85320-L85342"],
+      "acceptance": "Recover startup/thread entries, lock coverage and state translation for selected paths; static analysis may leave runtime scheduling unknown"
+    },
+    {
+      "id": "display-physical-safety",
+      "status": "unresolved-not-authorized",
+      "question": "Are thermal, extrusion, motion, laser, interrupted-calibration and update/recovery behaviors physically safe?",
+      "evidence": ["display-native-review.md sections 3-7"],
+      "acceptance": "Separate offline downstream interlock review from any owner-authorized supervised hardware test; no printer contact or actuation without explicit renewed scope",
+      "blocked_by": "Live printer contact and hardware testing not renewed; this audit makes no safety certification"
+    }
+  ]
+}

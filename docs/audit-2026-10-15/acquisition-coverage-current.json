@@ -1,0 +1,104 @@
+{
+  "immutable_entries": 10792,
+  "regular_files": 9318,
+  "hashed_regular_files": 9185,
+  "excluded_regular_files": 133,
+  "read_errors": 0,
+  "effective_hash_comparisons": 5322,
+  "effective_changed_regular_files": 371,
+  "effective_hash_read_errors": 303,
+  "added_effective_code_files": 776,
+  "elf_objects": 700,
+  "native_exports": {
+    "ai_capture": {
+      "functions": 11,
+      "unique_function_entries": 11,
+      "decompiler_completed": 11,
+      "table": "evidence/native-enhanced-v3/ai_capture-functions.tsv",
+      "body_coverage": "unknown; entry/body-size table does not prove all executable ranges or semantics",
+      "semantic_status": "not yet consolidated"
+    },
+    "ai_engine": {
+      "functions": 14,
+      "unique_function_entries": 14,
+      "decompiler_completed": 14,
+      "table": "evidence/native-enhanced-v3/ai_engine-functions.tsv",
+      "body_coverage": "unknown; entry/body-size table does not prove all executable ranges or semantics",
+      "semantic_status": "not yet consolidated"
+    },
+    "app-server": {
+      "functions": 3213,
+      "unique_function_entries": 3213,
+      "decompiler_completed": 3213,
+      "table": "evidence/native-pdr/app-server-functions.tsv",
+      "body_coverage": "unknown; entry/body-size table does not prove all executable ranges or semantics",
+      "semantic_status": "not yet consolidated"
+    },
+    "cx_ai_crypto": {
+      "functions": 52,
+      "unique_function_entries": 52,
+      "decompiler_completed": 52,
+      "table": "evidence/native-enhanced-v3/cx_ai_crypto-functions.tsv",
+      "body_coverage": "unknown; entry/body-size table does not prove all executable ranges or semantics",
+      "semantic_status": "not yet consolidated"
+    },
+    "cx_ai_middleware": {
+      "functions": 627,
+      "unique_function_entries": 627,
+      "decompiler_completed": 627,
+      "table": "evidence/native-pdr/cx_ai_middleware-functions.tsv",
+      "body_coverage": "unknown; entry/body-size table does not prove all executable ranges or semantics",
+      "semantic_status": "partially reviewed"
+    },
+    "lidarCalib": {
+      "functions": 103,
+      "unique_function_entries": 103,
+      "decompiler_completed": 103,
+      "table": "evidence/native/lidarCalib-functions.tsv",
+      "body_coverage": "unknown; entry/body-size table does not prove all executable ranges or semantics",
+      "semantic_status": "partially reviewed"
+    },
+    "master-server": {
+      "functions": 1656,
+      "unique_function_entries": 1656,
+      "decompiler_completed": 1656,
+      "table": "evidence/native-pdr/master-server-functions.tsv",
+      "body_coverage": "unknown; entry/body-size table does not prove all executable ranges or semantics",
+      "semantic_status": "not yet consolidated"
+    },
+    "ota_file": {
+      "functions": 12,
+      "unique_function_entries": 12,
+      "decompiler_completed": 12,
+      "table": "evidence/native/ota_file-functions.tsv",
+      "body_coverage": "unknown; entry/body-size table does not prove all executable ranges or semantics",
+      "semantic_status": "partially reviewed"
+    },
+    "upgrade-server": {
+      "functions": 661,
+      "unique_function_entries": 661,
+      "decompiler_completed": 661,
+      "table": "evidence/native-pdr/upgrade-server-functions.tsv",
+      "body_coverage": "unknown; entry/body-size table does not prove all executable ranges or semantics",
+      "semantic_status": "not yet consolidated"
+    },
+    "web-server": {
+      "functions": 5029,
+      "unique_function_entries": 5029,
+      "decompiler_completed": 5029,
+      "table": "evidence/native-pdr/web-server-functions.tsv",
+      "body_coverage": "unknown; entry/body-size table does not prove all executable ranges or semantics",
+      "semantic_status": "not yet consolidated"
+    },
+    "display-server": {
+      "functions": 4246,
+      "unique_function_entries": 4246,
+      "decompiler_completed": 4242,
+      "table": "evidence/native-pdr/display-server-functions.tsv",
+      "body_coverage": "unknown; entry/body-size table does not prove all executable ranges or semantics",
+      "semantic_status": "not yet consolidated"
+    }
+  },
+  "verified_selected_block_backups": 9,
+  "all_selected_block_backups_match": true
+}

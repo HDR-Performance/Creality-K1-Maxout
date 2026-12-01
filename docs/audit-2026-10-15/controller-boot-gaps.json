@@ -1,0 +1,165 @@
+{
+  "audit": "controller-boot",
+  "date": "2026-10-15",
+  "status": "partial-static-recovery-not-flash-approval",
+  "scope": {
+    "offline_only": true,
+    "printer_communications_paused": true,
+    "vendor_execution": false,
+    "shared_rea_session_modified": false,
+    "backup_read_allowlist": ["mmcblk0p3.img.gz", "mmcblk0p4.img.gz", "mmcblk0p5.img.gz", "mmcblk0p6.img.gz", "mmcblk0boot0.img.gz", "mmcblk0boot1.img.gz"],
+    "excluded": ["p2", "p9", "GPT dumps", "device IDs", "keys", "calibration", "p1 backup contents"]
+  },
+  "evidence_directory": "evidence/controller-boot",
+  "verification": {
+    "manifest": "evidence/controller-boot/verification.json",
+    "artifact_parse": "evidence/controller-boot/artifact-parse.json",
+    "saved_block_hashes_matched": 6,
+    "mcu_exported_functions": 15,
+    "mcu_decompiled_functions": 15,
+    "laser_exported_functions": 53,
+    "laser_decompiled_functions": 53,
+    "laser_frame_arithmetic_tests_passed": 5,
+    "mcu_command_complement_checks_passed": 4,
+    "kernel_uimage_header_and_payload_crc_pairs_valid": 2,
+    "laser_packaged_payload_md5_valid": true,
+    "all_code_coverage_claimed": false,
+    "runtime_verified": false,
+    "hardware_verified": false
+  },
+  "recovered": [
+    {
+      "id": "CB-R01",
+      "claim": "MCU host boot/update protocol recovered from main and send/receive thread control flow, not usage strings",
+      "evidence": ["mcu_util-decompiled.c:0x00400a50", "mcu_util-decompiled.c:0x00400f20", "mcu_util-decompiled.c:0x00400f50", "mcu_util-decompiled.c:0x00401518"],
+      "protocol": {
+        "checksum": "(~sum(bytes)) & 255",
+        "handshake": "75",
+        "get_version": "00ff",
+        "get_sector_size": "03fc",
+        "update_request": "01fe",
+        "image_length": "uint32_le(file_length) followed by checksum",
+        "data": "raw file chunk of sector_size_byte * 1024 maximum, followed by checksum",
+        "startup": "02fd",
+        "response_ok": "758a",
+        "data_statuses": {"0x20": "complete", "0x1f": "retry update sequence and rewind entire file, bounded counter", "0x21": "flash failure", "other_checksum_valid": "next data read"},
+        "explicit_erase_or_address_opcode_recovered": false
+      }
+    },
+    {
+      "id": "CB-R02",
+      "claim": "Laser host frame and OTA image/chunk semantics recovered",
+      "evidence": ["laser_ota_util-decompiled.c:0x00401edc", "laser_ota_util-decompiled.c:0x004019f0", "laser_ota_util-decompiled.c:0x004033f8", "artifact-parse.json"],
+      "protocol": {
+        "frame": "af ff | uint16_le(payload_length+2) | source_u8 | command_u8 | payload | uint16_le(-sum(preceding_bytes)&65535)",
+        "source_host": 1,
+        "source_reply": 2,
+        "ota_enter": "0x10 empty payload",
+        "ota_info": "0x19 three-byte little-endian payload length",
+        "ota_data": "0x1a uint16_le(block_index) + up to 1000 file bytes",
+        "data_statuses": {"0": "advance", "1": "seek back and resend same block", "2": "transfer finished; host returns success", "3": "failure", "4": "writing flash; host returns success", "5": "flash finished/restarting; host returns success"},
+        "container": "LE16 magic 0xaaaa, LE16 header length 24, type byte at 7 = 1, MD5 at 8..23 over payload at 24..EOF"
+      }
+    },
+    {
+      "id": "CB-R03",
+      "claim": "Both kernel slots have valid legacy uImage CRCs and same Linux version label but different payloads; V1.3.5.19 kernel equals p5 prefix with zero tail",
+      "evidence": ["artifact-parse.json:images", "artifact-parse.json:pair_comparisons", "artifact-parse.json:package_comparisons"]
+    },
+    {
+      "id": "CB-R04",
+      "claim": "V1.3.5.19 RTOS image equals p3 prefix, but p3 has a nonzero trailing region; p3 and p4 differ",
+      "evidence": ["artifact-parse.json:package_comparisons", "artifact-parse.json:rtos_headers"]
+    },
+    {
+      "id": "CB-R05",
+      "claim": "Saved eMMC boot0/boot1 images are identical and entirely zero; they contain no bootloader code to trace",
+      "evidence": ["artifact-parse.json:pair_comparisons"]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "CB-G01",
+      "priority": "critical",
+      "status": "unresolved",
+      "boundary": "SoC ROM/SPL/U-Boot",
+      "unknown": "Actual boot source, bootloader selector parsing, RTOS/kernel load sequence, signature enforcement, rollback/recovery and fuse policy",
+      "reason": "boot0/boot1 are zero; p1 not allowlisted for content reads; GPT/fuses excluded",
+      "closure_evidence": "Explicitly authorized identity-free bootloader/SPL build or code-region artifact and offline instruction-level trace of load/verify/selection/recovery paths",
+      "live_test_authorized": false
+    },
+    {
+      "id": "CB-G02",
+      "priority": "critical",
+      "status": "partially-answered-host-only",
+      "boundary": "motion/bed/nozzle board bootloader",
+      "unknown": "Erase timing/ranges, destination flash base, bootloader protection, write alignment, max length, whole-image validation, authenticity and power-loss recovery",
+      "reason": "Host sends request/length/raw chunks without flash addresses; board bootloader bytes not acquired",
+      "closure_evidence": "Authorized board-bootloader artifact with erase/program/verify/control-transfer handlers tied to recovered command states; hardware tests require later explicit authorization"
+    },
+    {
+      "id": "CB-G03",
+      "priority": "high",
+      "status": "partially-answered-host-only",
+      "boundary": "LiDAR module OTA",
+      "unknown": "Module image decoding, destination regions, erase/write implementation and publisher authenticity",
+      "reason": "Host validates payload MD5 and transmits indexed chunks; module implementation unavailable; authentication helper not called in traced main/OTA route",
+      "closure_evidence": "Offline module updater/bootloader code proving container interpretation, memory bounds and authentication decision; no device challenges or keys needed"
+    },
+    {
+      "id": "CB-G04",
+      "priority": "high",
+      "status": "static-risk-established-runtime-unverified",
+      "boundary": "LiDAR durable completion",
+      "unknown": "Whether transfer-finished/writing-flash statuses guarantee eventual durable programming, and restart success",
+      "evidence": ["laser_ota_util-decompiled.c:0x004033f8"],
+      "finding": "Statuses 2, 4 and 5 all return host success=1; no final readback/version check on this route",
+      "closure_evidence": "Module-side status state machine plus later explicitly authorized power-failure/restart/readback testing"
+    },
+    {
+      "id": "CB-G05",
+      "priority": "high",
+      "status": "static-risk-established-runtime-unverified",
+      "boundary": "MCU host transport robustness",
+      "unknown": "Behavior under fragmented/short replies, oversized negotiated sector sizes, short writes and malformed responses",
+      "finding": "Fixed-offset parsing without minimum read length; unbounded sector-size-derived read; write result ignored; no universal framed accumulator",
+      "evidence": ["mcu_util-decompiled.c:0x00400f50", "mcu_util-decompiled.c:0x00401518"],
+      "closure_evidence": "Offline instruction-backed boundedness review and independently written fault-model tests; do not execute vendor utility against hardware"
+    },
+    {
+      "id": "CB-G06",
+      "priority": "high",
+      "status": "partially-parsed",
+      "boundary": "SoC RTOS",
+      "unknown": "Header field semantics, ISA/load ABI, task/driver behavior, Linux shared-memory interface and trailing-byte consumption",
+      "finding": "RTOS marker and MIPS-compatible entry branch parsed; package/p3 prefix match does not include nonzero p3 tail",
+      "closure_evidence": "Offline RTOS disassembly and bootloader loader trace resolving fields and exact loaded length, with source/build correspondence if available"
+    },
+    {
+      "id": "CB-G07",
+      "priority": "high",
+      "status": "partially-parsed",
+      "boundary": "Linux kernel",
+      "unknown": "Internal payload decoding, kernel configuration, driver semantics, rootfs compression support and reproducible source provenance",
+      "finding": "Valid uImage CRCs and version labels do not establish identical kernels, authenticity or bootability",
+      "closure_evidence": "Offline inner-kernel/config extraction, selected driver/load-path trace and matching source/build evidence"
+    },
+    {
+      "id": "CB-G08",
+      "priority": "high",
+      "status": "unresolved",
+      "boundary": "installed peripheral firmware identity",
+      "unknown": "Which image actually resides on each serial board/module and whether a root-slot rollback restores peripheral compatibility",
+      "reason": "Packaged image hashes/dictionaries and historical Linux partition hashes are not controller flash readback",
+      "closure_evidence": "Later explicitly authorized minimally scoped readback/version evidence without identity/calibration exposure; keep communications paused now"
+    }
+  ],
+  "limitations": [
+    "Static analysis only; no runtime or hardware conclusions",
+    "Ghidra external imports unresolved; runtime-copy relocation unsupported",
+    "Inferred C types and array dimensions are not original source",
+    "Function export/decompile totals do not establish all-code coverage",
+    "No global absence-of-authentication claim",
+    "No recovery readiness or safe flashing claim"
+  ]
+}

@@ -1,0 +1,5 @@
+NAME="Creality K1 Maxout Developer Image"
+VERSION="0.1-dev"
+BASE_VERSION="1.3.3.46"
+BOARD="CR4CU220812S11"
+CHANNEL="developer"

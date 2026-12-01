@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-10-15",
+  "scope": "Offline static native pressure-probe/Cython boundary audit of immutable active-1.3.3.46 root",
+  "report": "prtouch-native-review.md",
+  "evidence_directory": "evidence/native-prtouch",
+  "constraints": {
+    "printer_contact": "forbidden; none performed",
+    "target_execution_or_import": "forbidden; none performed",
+    "private_configuration_calibration_identity": "excluded",
+    "saved_p2_p9_dumps": "excluded",
+    "shared_rea_session": "not used or changed",
+    "hardware_safety_verified": false,
+    "rebuild_verified": false
+  },
+  "artifacts": [
+    {
+      "path": "usr/share/klipper/klippy/extras/prtouch_v1_wrapper.cpython-38-mipsel-linux-gnu.so",
+      "bytes": 1207016,
+      "sha256": "ac2b3bf16d9005462eaa69d6fe73c27fde0ebdd0d0afed1aa690691debc058d7",
+      "public_tree_binary_identical": true,
+      "contiguous_function_definition_records": 71,
+      "module_exec_factory_calls_matched": 71,
+      "separate_reduce_record": true
+    },
+    {
+      "path": "usr/share/klipper/klippy/extras/prtouch_v2_wrapper.cpython-38-mipsel-linux-gnu.so",
+      "bytes": 1175124,
+      "sha256": "2cbcbfed9b7e3d95a7b4956b5c94c3dc1fad59dcdb83381ddd1fc9283c0a16a6",
+      "public_tree_binary_identical": true,
+      "contiguous_function_definition_records": 73,
+      "module_exec_factory_calls_matched": 71,
+      "nested_definitions_not_in_module_exec_calls": ["_correct_check", "_correct_bed_mesh_one_data"],
+      "separate_reduce_record": true
+    }
+  ],
+  "address_convention": {
+    "elf": "unrelocated virtual address",
+    "ghidra": "ELF VA + 0x10000",
+    "file_offsets": "separately labeled; not virtual addresses"
+  },
+  "coverage": [
+    {"question": "Native function-definition records and module initialization", "status": "answered_statically", "evidence": ["registration-proof.json", "v1-init-focused.c", "v2-init-focused.c", "v1-elf.json", "v2-elf.json"], "limitation": "Registration paths were not executed; nested helper closure policies not fully traced."},
+    {"question": "Source/native loader selection", "status": "answered_from_source", "evidence": ["source-provenance.json", "K/klippy/extras/prtouch_v2.py:6-17"], "limitation": "Actual selected private pr_version not inspected."},
+    {"question": "Public source/binary correspondence", "status": "binary_identity_only", "evidence": ["verification.json"], "limitation": "Public tree supplies identical proprietary binaries, not verified original wrapper implementation source or reproducible builds."},
+    {"question": "Host sample/result assembly", "status": "partially_answered", "evidence": ["v1-annotated.c", "v2-annotated.c", "v1-selected-index.json", "v2-selected-index.json"]},
+    {"question": "Trigger-coordinate and filter computation", "status": "partially_answered", "evidence": ["v1-focused.c", "v2-focused.c", "v1-instructions.tsv", "v2-instructions.tsv"], "functions_ghidra": {"v1_cal_tri_data_body": "0x11be80", "v2_cal_tri_data_body": "0x796c8"}},
+    {"question": "Shutdown and error handling", "status": "selected_paths_only", "evidence": ["v1-annotated.c", "v2-annotated.c"], "functions_ghidra": {"v1_delay_s": "0x67e60", "v2_delay_s": "0x55698", "v1_ck_and_raise_error": "0x68fbc", "v2_ck_and_raise_error": "0x567f4"}}
+  ],
+  "gaps": [
+    {
+      "id": "PRN-001",
+      "priority": "critical",
+      "topic": "Complete physical abort/stop contract",
+      "status": "open",
+      "observed": "Facade probe_finish has a normal None-return path; delay_s skips waiting when printer.is_shutdown() is true; ck_and_raise_error true path enables steps and constructs step-command sending.",
+      "unknown": "Whether every failure cancels pending motion, stops MCU stepping, respects retraction limits, disables heaters when required, and terminates within a bounded deadline.",
+      "closure_evidence": "Complete host call/data-flow from each guard to MCU command and exception state; corresponding MCU handler implementation and independent timeout behavior. Hardware validation remains separately prohibited unless later expressly authorized."
+    },
+    {
+      "id": "PRN-002",
+      "priority": "high",
+      "topic": "Full filter and trigger selection semantics",
+      "status": "partial",
+      "observed": "cal_tri_data body recovered in both versions; use_adc split, channel selection, cal_hftr_cut/tri_acq_ms coefficient arithmetic, trigonometric processing and step-to-distance/coordinate arithmetic identified.",
+      "unknown": "Normalized recurrence/constants, initialization, threshold polarity/units, sample alignment, interpolation degeneracies, NaN/overflow behavior, channel voting, calibration corrections and equivalence of ADC/non-ADC paths.",
+      "closure_evidence": "Instruction-backed annotated data-flow or reconstructed pure offline mathematical implementation with differential vectors bound to original behavior; static guard review for all degenerate inputs. No generated outputs may be represented as original runtime results."
+    },
+    {
+      "id": "PRN-003",
+      "priority": "high",
+      "topic": "Self-check, retry and sampling loss deadlines",
+      "status": "open",
+      "observed": "Host handlers and manual result-retrieval logic recovered. Large implementation regions at v1 GVA 0xf5468 and v2 0x84f70 timed out at 48 seconds.",
+      "unknown": "Enforced thresholds for noise, constant/stale data and missing triggers; all retry ceilings; response loss/out-of-order/duplicate behavior; maximum latency and failure cleanup.",
+      "closure_evidence": "Bounded static basic-block/region analysis of retained native instructions and indirect call targets. Diagnostic strings, including timing wording, are not acceptable substitute evidence."
+    },
+    {
+      "id": "PRN-004",
+      "priority": "critical",
+      "topic": "Proprietary MCU implementation",
+      "status": "open",
+      "observed": "Host configuration/result boundary exists; prior public prtouch_v2_compile.c contains declaration/response-format scaffolding. Architecture-specific object filenames are present in P.",
+      "unknown": "Actual acquisition/filter/trigger/cutoff/abort handler code; instruction-level correspondence of public objects, packaged MCU images and installed controller contents.",
+      "closure_evidence": "Separate offline static analysis of explicitly selected MCU objects and packaged images, exact hashes and relocation/symbol correspondence. Handler declarations and dictionaries do not provide proprietary implementations."
+    },
+    {
+      "id": "PRN-005",
+      "priority": "high",
+      "topic": "Reproducible build and source provenance",
+      "status": "open",
+      "observed": "Public-tree wrapper binaries match immutable root SHA-256 values; embedded source paths and CPython ABI imports recovered.",
+      "unknown": "Original wrapper source revision, Cython/compiler versions, flags, dependency/toolchain closure and reproducible native/MCU builds.",
+      "closure_evidence": "Corresponding complete implementation source and build inputs, offline rebuild, exported ABI comparison and deterministic artifact/differential behavior evidence."
+    },
+    {
+      "id": "PRN-006",
+      "priority": "medium",
+      "topic": "Decompiler completeness and Python binding corner cases",
+      "status": "partial",
+      "observed": "71 module-exec registration call sites per module map to exact records; v2 has two additional nested helper definitions. Broad exports include failures and unresolved switches.",
+      "unknown": "All keyword/default argument paths, complete nested closure behavior, exhaustive function discovery and all indirect Python call targets.",
+      "closure_evidence": "Resolve switch tables and module/class/nested binding uses directly from native instructions and raw data; retain per-function decompile warnings and unparsed regions."
+    },
+    {
+      "id": "PRN-007",
+      "priority": "high",
+      "topic": "v2 bed mesh correction",
+      "status": "partial",
+      "observed": "correct_bed_mesh_data and nested helper definitions recovered; focused bed_mesh_post_proc body accesses correct_tri_hold and calls correction/probing methods.",
+      "unknown": "All correction acceptance criteria, reprobe bounds, motion interactions and safe fallback on inconsistent meshes.",
+      "closure_evidence": "Instruction-backed branch/loop and numerical-flow review of parent and both nested helpers, plus offline edge-case vectors without vendor execution."
+    }
+  ],
+  "analysis_limitations": {
+    "ghidra_version": "12.1.4 PUBLIC",
+    "language": "MIPS:LE:32:default",
+    "max_cpu_per_process": 2,
+    "analysis_timeout_seconds": 240,
+    "outer_process_timeout_seconds": 420,
+    "focused_decompile_timeout_seconds": 48,
+    "broad_v1": {"functions": 168, "decompiled_true": 158, "decompiled_false": 10},
+    "broad_v2": {"functions": 169, "decompiled_true": 161, "decompiled_false": 8},
+    "warnings": ["MIPS fsD p-code errors retained in logs", "Keyword argument switches unresolved with switch analysis disabled", "Function discovery missed v2 module exec until seeded from parsed PyModuleDef slot", "Successful decompilation does not prove correctness or exhaustive code coverage"],
+    "superseded_evidence": "Initial unqualified v1/v2 decompiled and function outputs from run_ghidra.py assigned bindings without image-base adjustment. Use corrected/focused/init exports only.",
+    "script_provenance": "verification.json hashes describe final scripts. Earlier retained exploratory runs preceded subsequent script improvements; rerun discovery counts can differ."
+  }
+}

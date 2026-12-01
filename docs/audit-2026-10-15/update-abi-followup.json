@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "report": "update-abi-followup.md",
+  "scope": "Offline selected MIPS instruction/ABI recovery; not runtime or full native semantic recovery",
+  "constraints": {"printer_contact": false, "network_access": false, "vendor_execution": false, "shared_rea_used": false, "historical_artifacts_modified": false, "credential_identity_calibration_values_copied": false},
+  "source_identity": {"upgrade-server": "b78cb8796ffb5408906c821b5753349001033ee455ee58c2a70ec97ce2a57b15", "app-server": "237369f4246b054f60023c186e6dea98ab0ce5bf2d238d40571ec874cb1ee230"},
+  "evidence_directory": "evidence/update-abi",
+  "evidence": [
+    {"id":"UI","file":"upgrade-server-instructions.txt","kind":"Ghidra disassembly with raw bytes"},
+    {"id":"US","file":"upgrade-server-supplement-instructions.txt","kind":"Ghidra disassembly with raw bytes"},
+    {"id":"AI","file":"app-server-instructions.txt","kind":"Ghidra disassembly with explicit undecoded instructions"},
+    {"id":"AS","file":"app-server-supplement-instructions.txt","kind":"Ghidra disassembly with raw bytes"},
+    {"id":"UP","file":"upgrade-server-pdr.json","kind":"linked ELF32 LE procedure descriptors"},
+    {"id":"AP","file":"app-server-pdr.json","kind":"linked ELF32 LE procedure descriptors"},
+    {"id":"OD","file":"operand-decode.json","kind":"raw opcode fields, selected constants, ELF ABI metadata and arithmetic"},
+    {"id":"SY","file":"selected-symbols.json","kind":"exact selected GOT-PLT relocations"}
+  ],
+  "findings": [
+    {"id":"ABI01","status":"recovered_static","claim":"pthread_create passes coordinator incoming base/path pointer in a3 to worker 00402b10; worker saves incoming a0 in s1","evidence":["UI","US","SY"],"addresses":["00404120","004044f4","004044f8","00404500","00402b3c"]},
+    {"id":"ABI02","status":"recovered_static","claim":"snprintf(command,0x200,format,getter(),path); format is %s '%s'; path is fifth o32 argument at sp+0x10 in call delay slot","evidence":["UI","OD","SY"],"addresses":["00402d0c","00402d1c","00402d20","00402d24","00402d28","00402d2c","00402d30","00402d34"]},
+    {"id":"ABI03","status":"recovered_static","claim":"Frame 0x100640; stdout at sp+0x28 has capacity 0x100000; sync buffer sp+0x100028 capacity 0x400; command sp+0x100428 capacity 0x200","evidence":["UI","UP","OD"],"addresses":["00402b10","00402b34","00402dc8","00402dd8","00402de0"]},
+    {"id":"ABI04","status":"recovered_static_issue","claim":"Prezeroing ensures in-buffer NUL only for short reads. fread reads full requested capacity, byte count and pclose status ignored; no explicit terminating byte, last newline replaced only after unbounded string search","evidence":["UI"],"addresses":["00405c5c","00405c68","00405c70","00405c7c","00405c90"]},
+    {"id":"ABI05","status":"recovered_static_inference","claim":"Classic curl progress callback: a0=clientp, aligned a2/a3=dltotal; incoming sp+0x10=dlnow. Denominator is dltotal. FP64 odd-register raw decoding plus constants yields trunc_to_int((dlnow/dltotal)*100.0+0.5) for ordinary finite representable values","evidence":["AI","AS","OD"],"addresses":["004115a4","004115a8","004115ac","004115b8","004115bc","004115c0","004115cc","004115d8","004115dc","00412404"]},
+    {"id":"ABI06","status":"recovered_static","claim":"If new percentage nonnegative and different, calls wrapper with old object+0x5c value before storing new percentage; then nonzero object+0x58 returns 0, zero returns 1. Cancel clears object+0x58","evidence":["AI","AS"],"addresses":["004115ec","00411600","00411614","00411620","00411630","00411638","00411644","00411650","004133dc"]},
+    {"id":"ABI07","status":"recovered_static","claim":"PDR selected entries match true prologues and neighboring boundaries. Worker 00402b10 precedes 00403054; callback 00411594 follows prior return delay slot 00411590 and precedes 0041166c. PLT +8 entries are jr t9 interiors, not grounds for deleting setup","evidence":["UI","US","AI","UP","AP"],"addresses":["00402b10","00403050","00411590","00411594","00411668","00418510","00418518","00418710","00418718"]}
+  ],
+  "gap_disposition": [
+    {"prior_id":"upgrade-native-gaps.json:UN04","status":"closed_bounded_static","closed_requirements":["thread parameter moves","snprintf full operands","stack allocation","stdout capacity and termination contract"],"finding_ids":["ABI01","ABI02","ABI03","ABI04"],"does_not_assert_memory_safety":true},
+    {"prior_id":"upgrade-native-gaps.json:UN05","status":"partially_recovered_not_closed","closed_requirements":["progress denominator","ordinary arithmetic operands","stale-value notification order","abort return convention"],"open_requirements":["complete terminal callback ordering","lifetime safety","exceptional floating behavior"],"finding_ids":["ABI05","ABI06","ABI07"]}
+  ],
+  "unresolved": [
+    {"id":"UF01","kind":"float_runtime_semantics","detail":"No denominator zero guard, finite check or upper clamp; NaN/infinity/out-of-range conversion, FCSR and exception result not established by this static pass"},
+    {"id":"UC01","kind":"indirect_call","address":"00413d90","detail":"std::function-style callable target loaded from wrapper+0xc not resolved here; empty-call throw path visible but exception propagation and concrete callback side effects not exhaustively traced"},
+    {"id":"UL01","kind":"ordering_lifetime","detail":"No proof of safe detached downloader lifetime, global reuse, deletion in terminal callbacks or full error/terminal ordering; cancellation can follow a progress notification"},
+    {"id":"US01","kind":"path_safety","detail":"Recovered quote construction does not establish safe path escaping, bounds on upstream copied strings or exploit reachability"}
+  ],
+  "source_metadata_only": {
+    "original_source_available": false,
+    "pdr_names": "metadata-derived analyst labels, not source symbols",
+    "embedded_source_path_from_prior_export": "CxyManager/CxyDownload.cpp",
+    "embedded_source_line_numbers": "not used as instruction evidence or reconstructed source location",
+    "local_updater_path_binding": "Inherited initializer 00407710 in native-pdr/upgrade-server-decompiled.c, not newly executed or reopened referenced file",
+    "fpu_metadata": "MIPS abiflags: ISA32r2, gpr_size=1, cpr1_size=2, fp_abi=6. Consistent with FP64 odd FPR operations; not observed device CPU mode"
+  },
+  "method_limitations": ["No analysis/decompiler timeout retry: four fresh noanalysis selected-disassembly imports", "Default Ghidra language leaves four odd-FPR instructions undecoded; raw fields and static FP64 metadata retained separately", "Preliminary DT_PLTGOT indexing unsuitable for GOT-PLT slots; rejected, replaced by exact rel.plt relocation resolution", "No hardware, flash, recovery, authenticity, source reconstruction or whole-program completeness claim"],
+  "verification_file": "evidence/update-abi/verification.json"
+}

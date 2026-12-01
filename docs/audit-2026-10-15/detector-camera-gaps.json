@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "review": "detector-camera-review.md",
+  "scope": "offline selected immutable-root AI/camera artifacts",
+  "printer_communication": false,
+  "vendor_execution": false,
+  "overall_status": "partially_semantically_traced_not_runtime_verified",
+  "evidence_directory": "evidence/native-detector",
+  "answered": [
+    "Camera snapshot request is a semaphore-protected one-byte POSIX SHM control object, not an image buffer",
+    "cam_app writes requested frame bytes to main_capture.jpg or sub_capture.jpg and responds through the byte",
+    "Process-local IPC handle layout is 24 bytes with name/fd/capacity/mapping/semaphore/name fields",
+    "Detector branches on ywjc mode and loads the matching param/bin pair",
+    "Selected graph input images and three extraction names output/353/367 agree with code",
+    "Ordinary graph supports three class scores; ywjc supports one; code-selected labels recovered",
+    "320-long-side resize, 64-aligned padding, fill 114, normalization factors approximately 1/255 recovered at call sites",
+    "Stride 8/16/32 anchors, proposal threshold 0.25, class-aware suppression threshold approximately 0.45 recovered",
+    "Results field order and 20-record cap recovered"
+  ],
+  "gaps": [
+    {
+      "id": "DC-01",
+      "status": "partial",
+      "question": "Exact preprocessing channel ordering, interpolation, packing, stride and normalization implementation",
+      "known": "Numeric conversion selector 0x10002, call-site dimensions, padding and normalization factors",
+      "needed_offline": "Trace pixel converter 0003c9f4 and relevant resize/normalization helpers against assembly; reconstruct numerical behavior",
+      "runtime_verified": false
+    },
+    {
+      "id": "DC-02",
+      "status": "partial",
+      "question": "Complete proposal coordinate/logit numerical semantics and all inference error paths",
+      "known": "Logistic helper, score-selection loop, 0.25 comparison sites, anchor/stride inputs, sort and class-aware NMS",
+      "needed_offline": "Correct MIPS floating-register prototypes and independently audit assembly/p-code for proposal helper 000305b0; trace loader/extractor failures",
+      "runtime_verified": false
+    },
+    {
+      "id": "DC-03",
+      "status": "unverified",
+      "question": "Model weights, operator behavior and full tensor numerical semantics",
+      "known": "Selected graphs structurally parsed and weights hashed only",
+      "needed_offline": "Format-aware tensor inventory, operator coverage and independent equivalence fixtures without loading vendor code",
+      "runtime_verified": false
+    },
+    {
+      "id": "DC-04",
+      "status": "unverified",
+      "question": "Capture liveness and PID parsing correctness",
+      "known": "Requester reads one PID-file byte; producer writes decimal PID plus NUL; request buffer termination is not established",
+      "needed_offline": "Audit and design corrected parser/error paths; no printer or vendor execution while offline-only restriction applies",
+      "runtime_verified": false
+    },
+    {
+      "id": "DC-05",
+      "status": "unverified",
+      "question": "SHM concurrency, freshness, cleanup and timeout robustness",
+      "known": "One shared status byte, per-copy semaphore lock, no request identifier, no semaphore wait deadline; possible fd/name lifetime concerns",
+      "needed_offline": "Model concurrent interleavings and error paths; inspect target libc flag/sentinel behavior; test only an independently implemented host protocol model if separately requested",
+      "runtime_verified": false
+    },
+    {
+      "id": "DC-06",
+      "status": "unverified",
+      "question": "Image-file atomicity and full-write guarantees",
+      "known": "Single truncating write, no full-length requirement, fsync/close results not used to gate success",
+      "needed_offline": "Trace all readers, file lifecycle and cancellation; design atomic publication and full-write checks",
+      "runtime_verified": false
+    },
+    {
+      "id": "DC-07",
+      "status": "partial",
+      "question": "Streaming memfd payload ABI and complete camera/codec stack",
+      "known": "cam_app snapshot write is separate from the subsequent streaming-buffer/JPEG decode path",
+      "needed_offline": "Trace memfd library, reader contracts and camera/encoder/decoder libraries with focused functions",
+      "runtime_verified": false
+    },
+    {
+      "id": "DC-08",
+      "status": "unresolved",
+      "question": "Reachability and semantics of best_ll.param outside reviewed detector branch",
+      "known": "Its in0/out0/out1/out2 graph differs from selected images/output/353/367 graphs",
+      "needed_offline": "Find code-level callers/loaders with bounded reference analysis; do not infer usage from filename",
+      "runtime_verified": false
+    },
+    {
+      "id": "DC-09",
+      "status": "unverified",
+      "question": "Accuracy, false-positive/negative behavior, latency, robustness and printer safety integration",
+      "known": "No inference, camera operation, pause/resume behavior or printer state was observed in this pass",
+      "needed": "Separate explicit authorization, reviewed test plan and controlled fixtures/hardware gates; no automatic runtime follow-up",
+      "runtime_verified": false
+    }
+  ],
+  "limitations": [
+    "Static decompilation is not execution or original source",
+    "Ghidra initially falsely marked border-copy helper non-returning; final detector body/flow recovery is documented in K1Detector.java and recovery-manifest.json",
+    "Decompile success can coexist with MIPS register/type artifacts, unresolved indirect calls and misleading exception paths",
+    "No independent live reacquisition; local hashes rely on supplied immutable-root acquisition binding",
+    "No cryptographic constants, identities, credentials, calibration or user image contents inspected"
+  ]
+}
