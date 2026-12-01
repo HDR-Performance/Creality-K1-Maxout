@@ -1,0 +1,3147 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-10-15",
+  "scope": "offline source, scripts, byte-level metadata; no vendor code execution or device access",
+  "roots": {
+    "active": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs",
+    "newer": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/rootfs-V1.3.5.19",
+    "public": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/work/K1_Series_Klipper-1.3.3.5",
+    "snapshot": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/work/printer_1.3.3.46_snapshot"
+  },
+  "excluded": [
+    "dumps/maxout_backup_1_3_3_46",
+    "credentials",
+    "device identities",
+    "saved calibration",
+    "user images",
+    "shared REA session"
+  ],
+  "source_comparison": {
+    "direction": "installed A klippy .py files against counterparts; not pyc verification",
+    "counts": {
+      "different": 5,
+      "identical": 110,
+      "absent": 4
+    },
+    "newer_counts": {
+      "identical": 113,
+      "different": 5,
+      "absent": 1
+    },
+    "files": [
+      {
+        "path": "chelper/__init__.py",
+        "sha256": "72f80c74ccecbc9bd8b4a93c8f4a793cc7d6c96dc07e7542bc2a3deb71a77b67",
+        "public_status": "different",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "clocksync.py",
+        "sha256": "efe1d7ef12cf122320941063c6579001578b9c94c26fa1080fc22348ffa58c0f",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "configfile.py",
+        "sha256": "230f37d5c3d4ccb28daf4d698ac05fd2002d667de46a49daa21ff17dea3084af",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "console.py",
+        "sha256": "fd5e50a5dc589fe8f6cf1bd3404c7fbc8e30f49421bf82d48a6ae6e11b13a6ba",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/__init__.py",
+        "sha256": "eae347ebaaf733905470e1b9cd4f40cdcf770f7d8e25d7db92b1b1945e26b8e3",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/adc_scaled.py",
+        "sha256": "088a28d398fea18c188ff72c40ec9422bc5a02318deb213ef6ab9682bb14372b",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/adc_temperature.py",
+        "sha256": "4eed1305201a240cf44b10bd3d91f763605c2dcb503ef36ba1ab37f245a3c5e5",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/adxl345.py",
+        "sha256": "1f610c18b25642d4a948b396c86778c687fbd2a349af05f7a1e6bb186fa5761c",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/bed_mesh.py",
+        "sha256": "2d5558b098e3f8ab7160a6a11a66d9fd5e9cde8d28636e64682184c18595f52c",
+        "public_status": "identical",
+        "newer_status": "different",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/bl24c16f.py",
+        "sha256": "3314731819318b632294c2cbacbfaa04cc1e8a9e9a33370212ed9417c2686168",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/board_pins.py",
+        "sha256": "755f9b9403eec6fc2a927ed0852c416fb924b00b56bae8cfd4efe4c4e73f2216",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/bus.py",
+        "sha256": "9fd8580ce182b6fd878653f23f155d856f60994941dbef0f10dbc78f34fe62a9",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/buttons.py",
+        "sha256": "ab31fbdf2fa64e6f71894f2155f18a3727e4e67442c3443e75e88976b6c530f2",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/controller_fan.py",
+        "sha256": "d6372f12ac07cfb73b40732b70e550f9cbd19b5b38877c288b7c2f4afdde38e6",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/custom_macro.py",
+        "sha256": "b30722d58af3db0cad8db5248e9565338178cfa43ebe9e8eaddb39b2ed63a676",
+        "public_status": "different",
+        "newer_status": "different",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/delayed_gcode.py",
+        "sha256": "02a0b93f701be6a9e22af88b59dff35d4cb13544bb82fe946da45cb675efeed0",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/delta_calibrate.py",
+        "sha256": "cf7d0ddaa1195adb6748b8b2b1e79111005b09c10701f21d94e6dd9edb116e4d",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/dirzctl.py",
+        "sha256": "d94b1cf4c491078be86a96aea2f6448c2c1bb27b36dee24c6804bba16bb351de",
+        "public_status": "absent",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/display_status.py",
+        "sha256": "335cebf3434b68d7a67b9595cfa33832fcc6a8580078cdbdcabd658275be7c0d",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/dotstar.py",
+        "sha256": "543757280898e921ae29b21c1ac155dee168c70657240fdbbe719d33ca15b22a",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/duplicate_pin_override.py",
+        "sha256": "6e2daaa851e850d4b619246c014079c5dad95383aed599d604adcb3b7ac5113e",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/endstop_phase.py",
+        "sha256": "74f4f8f37f4ccc6579dde043c5df6c8a02f00eb0849fa1da01e4fe34bce5bd2e",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/exclude_object.py",
+        "sha256": "4813867f115541ffca73333f3401f8f49f729ee2dbc4b6db2e05a7d6c73f2834",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/extruder_stepper.py",
+        "sha256": "e3a1891fc1cead7b16074e3d7df68df96701bf77784bf1b44c4f0ca2e7a5d97e",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/fan.py",
+        "sha256": "098d25ba5aebda43f698fcfa69fd06ade29d22d10fff9ada0633e1e610c258d4",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/fan_feedback.py",
+        "sha256": "a4486ac020b4eb12dc9d30b76790bff051c5211490ef11826f0d9ed367483c93",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/fan_generic.py",
+        "sha256": "42e13a5ad82a7f8a48827aa0b3803784b1c0f39f142e2c6dd63e8cccc9c7cd57",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/filament_motion_sensor.py",
+        "sha256": "20fd2d92e3c340caf33358227d436ff257fffb058dc5ecb54baf24bc1b546101",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/filament_switch_sensor.py",
+        "sha256": "caac8dbb96c66e5f5b6d7a38b63f69eac11d8d25db48ba8772952e50d78f41e4",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/filter.py",
+        "sha256": "672960ffd067298f17a730c845aced3101fab98186c0f2ff1d3d3f59ed1998f8",
+        "public_status": "absent",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/firmware_retraction.py",
+        "sha256": "9ae6c66c6556d34856efc785cf1bdde81f991ca3721323d80c27bccbf6ed956e",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/force_move.py",
+        "sha256": "3acab65327e0bbb617376a26a21c86f243dafcfaae71257e3a998cdfd215056e",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/gcode_arcs.py",
+        "sha256": "86a5c0b761c325be8d1a16c3e91a8e2307c53a59913c6bfdae286554022f23b2",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/gcode_button.py",
+        "sha256": "cc40de997dc834f0d963e1a21097aba05f46db1175eb7935b5ddad60bc7d0c0c",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/gcode_macro.py",
+        "sha256": "f8d78529d6ae49ba971545302dba8e81228b99632c79d9411f206868db21b243",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/gcode_move.py",
+        "sha256": "7ec9f468936c22ee906336762b514da2d9aaa3323d3c90072f81ed5258c3ee60",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/hall_filament_width_sensor.py",
+        "sha256": "2cddabf52956b61d65a52c55d2c97e1a270945a60a5fe24eddcad4abe6e970d0",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/heater_bed.py",
+        "sha256": "9ec09e68ef09358125a60e5646823319ff9e3eef8693e33c6e52102f1fcb43c4",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/heater_fan.py",
+        "sha256": "18cb272ce02bc67668a47f1c13d28f3799a78dac4bfbdaa35bbf97b5171d8617",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/heater_generic.py",
+        "sha256": "a08b70da3d0531ba726795cb1755de8b3735fc33fc031facb4cf24fde8e4b9be",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/heaters.py",
+        "sha256": "fa56153e2dc48b88632d1a2f4ba8445f08294bc1b9739d471f1b655cd1883451",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/homing.py",
+        "sha256": "5796eb1aa7f076ce14566b75e8d365d1d528283d0c05b75f012b442b51a8726e",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/homing_heaters.py",
+        "sha256": "05264e75cd4f0d375aec80dbb107d16373ac3c0d22be0c095248ed66817cc192",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/homing_override.py",
+        "sha256": "c8e2017bc074bfdb73bd9dd79ce70953791bd5f19137df0b71a2a80e725d0843",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/hx711s.py",
+        "sha256": "7bebdeefabf6388676bae782a20a148f0bf447592c55224b9912687707126641",
+        "public_status": "absent",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/idle_timeout.py",
+        "sha256": "b74b90816d5a3359123b1746b1b609932afbaaf89dde74e4e4d89e340922ecfa",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/input_shaper.py",
+        "sha256": "3e9bf334ee7e8bd2fad8fb56010df9384232a4d2d95f2f96988ecbc2f94612be",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/manual_probe.py",
+        "sha256": "7431f2629021f92c8ea84e8d078bb4c4cfa760e4b946d5abc519747d318e215e",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/manual_stepper.py",
+        "sha256": "eeed208d3decd157abe544e22e923986660271c501d7f7af8bc1c7177deb6599",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/metadata.py",
+        "sha256": "ccc8341e080e9d301621cc8162d7fb56e5a5285feef153c3be5f38ba43209c5d",
+        "public_status": "different",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/motion_report.py",
+        "sha256": "e184d25c62bb745a85924424c7fffa1e3f27236c1977017e6ab2ab26e4a46d67",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/multi_pin.py",
+        "sha256": "5d4ca433d7c80abb43d9c1a1f9fa38e9a5d8748ae2e076935cef985f1b5aa937",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/neopixel.py",
+        "sha256": "671ff17a7e89221e8fb5249ba944c0917d1a723d47bd2c7d3731d6040d7c642e",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/output_pin.py",
+        "sha256": "42088576b7967ad59553533d5d4df93afb4d9091c59b34df077e71d1c7b52385",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/pause_resume.py",
+        "sha256": "bb70198a6eeb2ed2910f2e075c1f25b8b070457eebeba1eeca017e3b7606e667",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/pid_calibrate.py",
+        "sha256": "282b3cdf0c815a3afaf6a74ba6e94a4b2f24c4c5fec23c6592aa1a7008dc5a5a",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/print_stats.py",
+        "sha256": "cde0edac0217afaa329c47984030637b62fcb95d635d7944f82b62d69bdd10bb",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/probe.py",
+        "sha256": "432633cfd1168c1f4e5f8321a7bf03b95684f26e52a604df01f44e32aa559f5f",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/prtouch.py",
+        "sha256": "a628c5ba6e53377872ee9c7a1ef1d3c7d4f8601d97b220ac4e5861310e0f3d85",
+        "public_status": "absent",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/prtouch_v2.py",
+        "sha256": "99bde96b9c72b564ee259e07d94c24e781409de9eaa7d5d887d7becb6ac12d07",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/pulse_counter.py",
+        "sha256": "4108b3b897cd5ff135ddb0d8bf674a608f29ed2900352c32dca08729d8ee0f23",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/quad_gantry_level.py",
+        "sha256": "0870729fb00585be929a6b465f39c82ed149c23983dd97e8faa7c95b20e21419",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/query_adc.py",
+        "sha256": "fce421159e219de5afb75a1e85d1799dbfa415a32825992727a7bb96c9397c0e",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/query_endstops.py",
+        "sha256": "9d3868c46a1cbab7fa6895a54d469575e6813af86595d99aa8d05de9d8e94130",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/replicape.py",
+        "sha256": "371376d00a2f3f23b8cb23f38e1afc83de0f739e706683fa6e8b44ec393a4cfb",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/resonance_tester.py",
+        "sha256": "bfb2e9f0c267b09368d009cc5a585f3fc1a132cc9c531d92e281d247677940da",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/respond.py",
+        "sha256": "4604d5f6634a921c363da764c7207c029ff30b59bfe5946f42a232cd1f47214d",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/save_variables.py",
+        "sha256": "07ef949d8c8558557513af54e879c542a748d9707b1d2fbcf8d1eb6d577df758",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/sdcard_loop.py",
+        "sha256": "6731aeb48a041844fc2e77f40d3613f1dea8b0a4a6178655519f15a00b2800d9",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/shaper_calibrate.py",
+        "sha256": "fc90981b717d573619c478448c19b3438a0e519753fc1ba4c938fe32eef3fe0b",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/shaper_defs.py",
+        "sha256": "59f04ab16a4fb28bd35851e42cb2e408b349df1e7142fafde3bd10da85092e8c",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/skew_correction.py",
+        "sha256": "1221438f8f9f8440c4e7bce4a230524f3ec94032778ce4fee3bca7610f65c719",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/smart_effector.py",
+        "sha256": "8f481c11b5f031fdbe6947a49bf0ffd11d1b40c7f688d6344f2d4ee629128237",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/static_digital_output.py",
+        "sha256": "ce3920445f2b5334e7f98dcc8ae47f087313e2159d13d1755f2772a0ae246d37",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/statistics.py",
+        "sha256": "61ee952cec301876755bf80aca40d3f49759afc7c2143d08bedad0cae8d84e7b",
+        "public_status": "identical",
+        "newer_status": "absent",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/stepper_enable.py",
+        "sha256": "ff3ea8d896e42bbbfcff619cf6f71c280f9faaabac3c2edd49a8115ef7a02ce9",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/temperature_fan.py",
+        "sha256": "8dd3ee9606d842543ef1057c29c3241e314a1a7f9a833d1c1b7266dc3ea2c6f3",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/temperature_mcu.py",
+        "sha256": "f15486f8bf6c0b9d26a66ff0811413685cb56572a5ef045ec9db31ad9c0ba6af",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/temperature_sensor.py",
+        "sha256": "fd3e0c438b549d3d9baec607308f01c7f7b52704d2c7d95a9b448d968b9081b5",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/thermistor.py",
+        "sha256": "5228dc0978ad09ef1834f4d2cf9736af240579437eb838a8c2c052ee200cbb5c",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/tmc.py",
+        "sha256": "172077f05f962efe36e7818146c52f114601dea07db9bf823cf127569b081bf8",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/tmc2130.py",
+        "sha256": "c123aa9ae99339ba529b5f36b0111906e4d878ed2d6a6c11662c0229d961e7bf",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/tmc2208.py",
+        "sha256": "7c1d830cdd15512c0150a6d422f0b509481f5f94d73e6b4e21cb637f5ead26e2",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/tmc2209.py",
+        "sha256": "7a18b16839a58061d1dc8ab29f05c1beda9407f273833401699ceb06f1072697",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/tmc_uart.py",
+        "sha256": "16656e31a55252455326ebb6fb67dc06db4e93e5576da0e9ad3856472e494bbf",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/tool.py",
+        "sha256": "70e78a5f1be6dffcea3392773e62f19f0e276650c3111763f9869c2084bd68b9",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/tsl1401cl_filament_width_sensor.py",
+        "sha256": "fb2639643331eb472205761d7faf2b9bd21974a55c3a8f7f2f080d59b3858f1a",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/tuning_tower.py",
+        "sha256": "9efe0d4cb8a8e79f2cc6b6f57f9ecc5a4d13a90664f02b7928aab8ed5ad2878e",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/verify_heater.py",
+        "sha256": "268d6713503257f24f8751c261ddbe9bb6ba8294cf31f0f57a3d2932918e6089",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/virtual_sdcard.py",
+        "sha256": "54b27f1ace3554d01d54ad2197f3ae79f5cb1f3d2adcfefef2c18e92f8ffc0aa",
+        "public_status": "different",
+        "newer_status": "different",
+        "snapshot_identical": true
+      },
+      {
+        "path": "extras/z_thermal_adjust.py",
+        "sha256": "9ade6e148a87c6ea7b3e9b962958b788e18630c7da9a8c02120a2f9ad1dca2ab",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "gcode.py",
+        "sha256": "05a27f32c8c6b24752e8a72fbf561f3b61a808345ab547278e045c3d8b281a53",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/__init__.py",
+        "sha256": "4cab58193252749a90008e9d4db4695441ea3ccbf0a8f6d3a62bf0371eea94ad",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/cartesian.py",
+        "sha256": "bcd98e27ce92b7da03b6a2030eb6249353ac34539d0868895646212f039723b3",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/corexy.py",
+        "sha256": "fae4ecc4afef14a49cd81d7af9f0493278a1c9c7ad69d15064e8fe43da14df17",
+        "public_status": "identical",
+        "newer_status": "different",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/corexz.py",
+        "sha256": "b7c37ba4d69f7dfe0b5a16a958c8eb1c756c202aa0852ed3711da665284034ac",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/delta.py",
+        "sha256": "29d52958c8c5c1fadbe80c81e0a14b17d49835a7a437e9b8bbbdd3030f125b4b",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/deltesian.py",
+        "sha256": "0dde8abc8aa04d42cb149338032924fba13e90f9217cf9e8090e3bcc2c1cd768",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/extruder.py",
+        "sha256": "1b8c04affaaa3418d9976e2048c5cde06b6c041839136e6bca05dbfb6c68de7d",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/hybrid_corexy.py",
+        "sha256": "5c394da0a20b1ff58bf4c86a13ddcb77a135640a89f2828012f25beda68fb87c",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/hybrid_corexz.py",
+        "sha256": "9210445e8a94ec05185e03d8e39cb32eebf56e2274c57e1b0e3f45486c99ada0",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/idex_modes.py",
+        "sha256": "f6f5459790a64002ee661a346acf94eb04bfdb60e27ba54678aefaa581e76ab9",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/none.py",
+        "sha256": "8baf9cd259c500ca5b11a048b47d6be141ceacb99fb53e61b612ea55041b598c",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/polar.py",
+        "sha256": "5174d790a0b226b4482614f9480291855cb19890cb224362f95c506b1ea7c52c",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/rotary_delta.py",
+        "sha256": "ab27ab9436156c4209918a02a22b3e6d5e65e1cc76c7b83aae19d8fdd9c386b7",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "kinematics/winch.py",
+        "sha256": "8e4a9bdc09497361510526e8144adba3d817510f986b40c10496b5ea1d9db8cb",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "klippy.py",
+        "sha256": "83623548f538b374e9b858d4348b71fbc03360d0f8c310365e2f81cabc6f710e",
+        "public_status": "different",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "mathutil.py",
+        "sha256": "1f25d3e6e2940999418f488ff3c8655358a826aef276cc5f461ee40602dc56c2",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "mcu.py",
+        "sha256": "904dcd3f0e97d120f8787aa04f62e5ecabc4e9dede1c0691c8fcfe706dccb5fc",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "msgproto.py",
+        "sha256": "16708dbf6ae398a0e894ae6644c29544f052249043fcd389e9564fdc2b4923d5",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "parsedump.py",
+        "sha256": "3add8c1025235f65277a7b2e68d3efa45b048f706a2fa8bd9cdcaa05b9ee9899",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "pins.py",
+        "sha256": "8db63db7cee03a555466bc31389b8f5ad5cd13d37669770d422f9ccfd73e3b4f",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "queuelogger.py",
+        "sha256": "c6c6d711a485b134464ea6b2d6e54b3858ad528ef1a8019ec2021bed55f397df",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "reactor.py",
+        "sha256": "e2ee73b2b19f2c7ce0e3ff1725cf5ce1e43693fc30ed89240ece4ac32c48cc70",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "serialhdl.py",
+        "sha256": "c1cb4ca5b7f61186b38f4ae3a2efe7cdd0c5ab0e50312c2e6d79e97905e47e48",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "stepper.py",
+        "sha256": "33bcd9dd0b2c753bc73417dd9615ab192749e450538d9de9cdff94428dc3270e",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "toolhead.py",
+        "sha256": "524a52da095c26900a70d9199841fbfe098beda1c35de10bb174f3df053789e2",
+        "public_status": "identical",
+        "newer_status": "different",
+        "snapshot_identical": true
+      },
+      {
+        "path": "util.py",
+        "sha256": "9908096ba0773fe2fc738eebf092364450e0a5425720431e84dc47f45c2118d5",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      },
+      {
+        "path": "webhooks.py",
+        "sha256": "e45dd9dc890b19fb5d43f7bac710186447d2f41962cc67542b4786d625cb1b15",
+        "public_status": "identical",
+        "newer_status": "identical",
+        "snapshot_identical": true
+      }
+    ],
+    "public_only_py": [
+      "extras/ad5206.py",
+      "extras/angle.py",
+      "extras/bed_screws.py",
+      "extras/bed_tilt.py",
+      "extras/bltouch.py",
+      "extras/bme280.py",
+      "extras/canbus_ids.py",
+      "extras/dac084S085.py",
+      "extras/display/__init__.py",
+      "extras/display/display.py",
+      "extras/display/font8x14.py",
+      "extras/display/hd44780.py",
+      "extras/display/hd44780_spi.py",
+      "extras/display/menu.py",
+      "extras/display/menu_keys.py",
+      "extras/display/st7920.py",
+      "extras/display/uc1701.py",
+      "extras/ds18b20.py",
+      "extras/htu21d.py",
+      "extras/led.py",
+      "extras/lm75.py",
+      "extras/mcp4018.py",
+      "extras/mcp4451.py",
+      "extras/mcp4728.py",
+      "extras/mpu9250.py",
+      "extras/palette2.py",
+      "extras/pca9533.py",
+      "extras/pca9632.py",
+      "extras/safe_z_home.py",
+      "extras/samd_sercom.py",
+      "extras/screws_tilt_adjust.py",
+      "extras/servo.py",
+      "extras/spi_temperature.py",
+      "extras/sx1509.py",
+      "extras/temperature_host.py",
+      "extras/tmc2660.py",
+      "extras/tmc5160.py",
+      "extras/z_tilt.py"
+    ]
+  },
+  "klippy_endpoints": [
+    {
+      "method": "adxl345/dump_adxl345",
+      "registration": "register_mux_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/adxl345.py",
+      "line": 351,
+      "callback": "self._handle_dump_adxl345",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "breakheater",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/heaters.py",
+      "line": 325,
+      "callback": "self._handle_breakheater",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "emergency_stop",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 309,
+      "callback": "self._handle_estop_request",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "gcode/firmware_restart",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 436,
+      "callback": "self._handle_firmware_restart",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "gcode/help",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 433,
+      "callback": "self._handle_help",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "gcode/restart",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 435,
+      "callback": "self._handle_restart",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "gcode/script",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 434,
+      "callback": "self._handle_script",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "gcode/subscribe_output",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 438,
+      "callback": "self._handle_subscribe_output",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "getAdxl345Status",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/adxl345.py",
+      "line": 185,
+      "callback": "self.get_adxl345_status",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "getBootLoaderVersion",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/pause_resume.py",
+      "line": 42,
+      "callback": "self._getBootLoaderVersion",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "get_cx_fan_status",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/fan_feedback.py",
+      "line": 51,
+      "callback": "self._get_cx_fan_status",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "get_mesh",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/bed_mesh.py",
+      "line": 133,
+      "callback": "self._get_mesh",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "info",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 308,
+      "callback": "self._handle_info_request",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "motion_report/dump_stepper",
+      "registration": "register_mux_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/motion_report.py",
+      "line": 110,
+      "callback": "self._add_api_client",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "motion_report/dump_trapq",
+      "registration": "register_mux_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/motion_report.py",
+      "line": 173,
+      "callback": "self._add_api_client",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "objects/list",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 475,
+      "callback": "self._handle_list",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "objects/query",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 476,
+      "callback": "self._handle_query",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "objects/subscribe",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 477,
+      "callback": "self._handle_subscribe",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "pause_resume/cancel",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/pause_resume.py",
+      "line": 36,
+      "callback": "self._handle_cancel_request",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "pause_resume/cancel_continue_print",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/pause_resume.py",
+      "line": 30,
+      "callback": "self._handle_cancel_continue_print_request",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "pause_resume/check_continue_print_state",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/pause_resume.py",
+      "line": 32,
+      "callback": "self._check_power_loss_state_request",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "pause_resume/pause",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/pause_resume.py",
+      "line": 38,
+      "callback": "self._handle_pause_request",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "pause_resume/resume",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/pause_resume.py",
+      "line": 40,
+      "callback": "self._handle_resume_request",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "pause_resume/set_print_first_layer",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/pause_resume.py",
+      "line": 34,
+      "callback": "self._set_print_first_layer_request",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "query_endstops/status",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/query_endstops.py",
+      "line": 14,
+      "callback": "self._handle_web_request",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "register_remote_method",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 310,
+      "callback": "self._handle_rpc_registration",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "shakehands",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+      "line": 307,
+      "callback": "self._handle_shakehands_request",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    },
+    {
+      "method": "update_mesh",
+      "registration": "register_endpoint",
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/extras/bed_mesh.py",
+      "line": 134,
+      "callback": "self.update_mesh",
+      "activation": "conditional on module/configuration; not observed at runtime"
+    }
+  ],
+  "klippy_transport": {
+    "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/klippy/webhooks.py",
+    "source_lines": [
+      41,
+      102,
+      104,
+      123,
+      225,
+      276
+    ],
+    "socket": "/tmp/klippy_uds",
+    "family": "AF_UNIX",
+    "type": "SOCK_STREAM",
+    "delimiter_hex": "03",
+    "request": {
+      "method": "required string",
+      "params": "object; default {}",
+      "id": "optional; null/missing suppresses reply"
+    },
+    "response": "object containing id and result (default {}) or error {error:WebRequestError,message:string}",
+    "evidence_kind": "source semantics; not executed"
+  },
+  "mcu_images": [
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/fw/K1/bed0_100_G21-bed0_004_000.bin",
+      "size": 42616,
+      "sha256": "7f0a224fab6fe4f22783c6ebfbf718d9afc78d4d8873c502f521aa22822fecdd",
+      "first_16_bytes_hex": "00200020453400084134000841340008",
+      "public_identical": true,
+      "newer_identical": true,
+      "dictionaries": [
+        {
+          "file_offset_hex": "0x94ec",
+          "compressed_size": 2989,
+          "decompressed_size": 8341,
+          "decompressed_sha256": "77de3351648145d6b51814a60cd9a17084cd3268f6115083feab12cefca0f24d",
+          "version": "1.3.0.40-5-g6977eaff-dirty-20230711_095148-ubuntu",
+          "build_versions": "gcc: (15:9-2019-q4-0ubuntu1) 9.2.1 20191025 (release) [ARM/arm-9-branch revision 277599] binutils: (2.34-4ubuntu1+13ubuntu1) 2.34",
+          "config": {
+            "ADC_MAX": 4095,
+            "CLOCK_FREQ": 72000000,
+            "MCU": "gd32e230x8",
+            "RECEIVE_WINDOW": 192,
+            "RESERVE_PINS_serial": "PA9,PA10",
+            "SERIAL_BAUD": 230400,
+            "STATS_SUMSQ_BASE": 256,
+            "STEPPER_BOTH_EDGE": 1
+          },
+          "commands": {
+            "add_dirzctl oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 49,
+            "add_hx711s oid=%c index=%c clk_pin=%u sdo_pin=%u": 46,
+            "add_pres_prtouch oid=%c index=%c clk_pin=%u sda_pin=%u": 38,
+            "add_step_prtouch oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 43,
+            "allocate_oids count=%c": 8,
+            "buttons_ack oid=%c count=%c": 72,
+            "buttons_add oid=%c pos=%c pin=%u pull_up=%c": 74,
+            "buttons_query oid=%c clock=%u rest_ticks=%u retransmit_count=%c invert=%c": 73,
+            "clear_shutdown": 2,
+            "config_adxl345 oid=%c spi_oid=%c": 64,
+            "config_analog_in oid=%c pin=%u": 52,
+            "config_buttons oid=%c button_count=%c": 75,
+            "config_counter oid=%c pin=%u pull_up=%c": 71,
+            "config_digital_out oid=%c pin=%u value=%c default_value=%c max_duration=%u": 19,
+            "config_dirzctl oid=%c z_count=%c": 50,
+            "config_endstop oid=%c pin=%c pull_up=%c": 28,
+            "config_fancheck oid=%c fan_num=%c fan0_pin=%c pull_up0=%c fan1_pin=%c pull_up1=%c fan2_pin=%c pull_up2=%c fan3_pin=%c pull_up3=%c fan4_pin=%c pull_up4=%c": 14,
+            "config_hx711s oid=%c hx711_count=%c": 47,
+            "config_neopixel oid=%c pin=%u data_size=%hu bit_max_ticks=%u reset_min_ticks=%u": 69,
+            "config_pres_prtouch oid=%c use_adc=%c pres_cnt=%c swap_pin=%u sys_time_duty=%u": 39,
+            "config_spi oid=%c pin=%u cs_active_high=%c": 58,
+            "config_spi_shutdown oid=%c spi_oid=%c shutdown_msg=%*s": 53,
+            "config_spi_without_cs oid=%c": 57,
+            "config_step_prtouch oid=%c step_cnt=%c swap_pin=%u sys_time_duty=%u": 44,
+            "config_stepper oid=%c step_pin=%c dir_pin=%c invert_step=%c step_pulse_ticks=%u": 25,
+            "config_thermocouple oid=%c spi_oid=%c thermocouple_type=%c": 60,
+            "config_tmcuart oid=%c rx_pin=%u pull_up=%c tx_pin=%u bit_time=%u": 66,
+            "config_trsync oid=%c": 32,
+            "deal_avgs_prtouch oid=%c base_cnt=%c": 35,
+            "debug_nop": 9,
+            "debug_ping data=%*s": 10,
+            "debug_read order=%c addr=%u": 12,
+            "debug_write order=%c addr=%u val=%u": 11,
+            "emergency_stop": 3,
+            "endstop_home oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u pin_value=%c trsync_oid=%c trigger_reason=%c": 27,
+            "endstop_query_state oid=%c": 26,
+            "finalize_config crc=%u": 6,
+            "get_clock": 5,
+            "get_config": 7,
+            "get_uptime": 4,
+            "identify offset=%u count=%c": 1,
+            "manual_get_pres oid=%c index=%c": 33,
+            "manual_get_steps oid=%c index=%c": 40,
+            "neopixel_send oid=%c": 67,
+            "neopixel_update oid=%c pos=%hu data=%*s": 68,
+            "query_adxl345 oid=%c clock=%u rest_ticks=%u": 63,
+            "query_adxl345_status oid=%c": 62,
+            "query_analog_in oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u min_value=%hu max_value=%hu range_check_count=%c": 51,
+            "query_counter oid=%c clock=%u poll_ticks=%u sample_ticks=%u": 70,
+            "query_fancheck oid=%c which_fan=%c": 13,
+            "query_hx711s oid=%c times_read=%hu": 45,
+            "query_thermocouple oid=%c clock=%u rest_ticks=%u min_value=%u max_value=%u max_invalid_count=%c": 59,
+            "queue_digital_out oid=%c clock=%u on_ticks=%u": 17,
+            "queue_step oid=%c interval=%u count=%hu add=%hi": 24,
+            "read_pres_prtouch oid=%c acq_ms=%u cnt=%u": 36,
+            "read_swap_prtouch oid=%c": 42,
+            "reset": 76,
+            "reset_step_clock oid=%c clock=%u": 22,
+            "run_dirzctl oid=%c direct=%c step_us=%u step_cnt=%u": 48,
+            "set_digital_out pin=%u value=%c": 15,
+            "set_digital_out_pwm_cycle oid=%c cycle_ticks=%u": 18,
+            "set_next_step_dir oid=%c dir=%c": 23,
+            "spi_send oid=%c data=%*s": 54,
+            "spi_set_bus oid=%c spi_bus=%u mode=%u rate=%u": 56,
+            "spi_set_software_bus oid=%c miso_pin=%u mosi_pin=%u sclk_pin=%u mode=%u rate=%u": 61,
+            "spi_transfer oid=%c data=%*s": 55,
+            "start_pres_prtouch oid=%c tri_dir=%c acq_ms=%c send_ms=%c need_cnt=%c tri_hftr_cut=%u tri_lftr_k1=%u min_hold=%u max_hold=%u": 34,
+            "start_step_prtouch oid=%c dir=%c send_ms=%c step_cnt=%u step_us=%u acc_ctl_cnt=%u low_spd_nul=%c send_step_duty=%c auto_rtn=%c": 41,
+            "stepper_get_position oid=%c": 21,
+            "stepper_stop_on_trigger oid=%c trsync_oid=%c": 20,
+            "tmcuart_send oid=%c write=%*s read=%c": 65,
+            "trsync_set_timeout oid=%c clock=%u": 30,
+            "trsync_start oid=%c report_clock=%u report_ticks=%u expire_reason=%c": 31,
+            "trsync_trigger oid=%c reason=%c": 29,
+            "update_digital_out oid=%c value=%c": 16,
+            "write_swap_prtouch oid=%c sta=%c": 37
+          },
+          "responses": {
+            "adxl345_data oid=%c sequence=%hu data=%*s": -19,
+            "adxl345_status oid=%c clock=%u query_ticks=%u next_sequence=%hu buffered=%c fifo=%c limit_count=%hu": -20,
+            "analog_in_state oid=%c next_clock=%u value=%hu": -23,
+            "buttons_state oid=%c ack_count=%c state=%*s": -15,
+            "clock clock=%u": 83,
+            "config is_config=%c crc=%u is_shutdown=%c move_count=%hu": 84,
+            "counter_state oid=%c next_clock=%u count=%u count_clock=%u": -16,
+            "debug_dirzctl oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -24,
+            "debug_hx711s oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u": -27,
+            "debug_prtouch oid=%c version=%u arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -28,
+            "debug_result val=%u": 87,
+            "endstop_state oid=%c homing=%c next_clock=%u pin_value=%c": 90,
+            "fan_status oid=%c fan0_speed=%u fan1_speed=%u fan2_speed=%u fan3_speed=%u fan4_speed=%u": 88,
+            "identify_response offset=%u data=%.*s": 0,
+            "is_shutdown static_string_id=%hu": 78,
+            "neopixel_result oid=%c success=%c": -17,
+            "pong data=%*s": 86,
+            "resault_manual_get_pres oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 94,
+            "resault_write_swap_prtouch oid=%c": -32,
+            "result_deal_avgs_prtouch oid=%c ch0=%i ch1=%i ch2=%i ch3=%i": 95,
+            "result_dirzctl oid=%c step=%u tick=%u": -25,
+            "result_hx711s oid=%c vd=%c it=%c tr=%hu nt=%u v0=%i v1=%i v2=%i v3=%i": -26,
+            "result_manual_get_steps oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -30,
+            "result_read_pres_prtouch oid=%c tick=%u ch0=%i ch1=%i ch2=%i ch3=%i": 93,
+            "result_read_swap_prtouch oid=%c sta=%c": -29,
+            "result_run_pres_prtouch oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 92,
+            "result_run_step_prtouch oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -31,
+            "shutdown clock=%u static_string_id=%hu": 79,
+            "spi_transfer_response oid=%c response=%*s": -22,
+            "starting": 77,
+            "stats count=%u sum=%u sumsq=%u": 81,
+            "stepper_position oid=%c pos=%i": 89,
+            "thermocouple_result oid=%c next_clock=%u value=%u fault=%c": -21,
+            "tmcuart_response oid=%c read=%*s": -18,
+            "trsync_state oid=%c can_trigger=%c trigger_reason=%c clock=%u": 91,
+            "uptime high=%u clock=%u": 82
+          },
+          "enumerations": {
+            "pin": {
+              "ADC_TEMPERATURE": 254,
+              "PA0": [
+                0,
+                16
+              ],
+              "PB0": [
+                16,
+                16
+              ],
+              "PC0": [
+                32,
+                16
+              ],
+              "PF0": [
+                80,
+                16
+              ]
+            },
+            "static_string_id": {
+              "ADC out of range": 31,
+              "Already finalized": 12,
+              "Can not set soft pwm cycle ticks while updates pending": 21,
+              "Can't add signal that is already active": 26,
+              "Can't assign oid": 10,
+              "Can't reset time when stepper active": 23,
+              "Command parser error": 6,
+              "Command request": 7,
+              "Invalid buttons retransmit count": 38,
+              "Invalid command": 4,
+              "Invalid count parameter": 24,
+              "Invalid move request size": 13,
+              "Invalid neopixel data_size": 37,
+              "Invalid neopixel update command": 36,
+              "Invalid oid type": 11,
+              "Invalid spi config": 32,
+              "Invalid thermocouple chip type": 34,
+              "Max of 4 Z AXIS": 30,
+              "Max of 4 hx711": 28,
+              "Max of 8 buttons": 40,
+              "Message encode error": 5,
+              "Missed scheduling of next digital out event": 22,
+              "Move queue overflow": 14,
+              "Not a valid ADC pin": 45,
+              "Not an input pin": 42,
+              "Rescheduled timer in the past": 44,
+              "Scheduled digital out event will exceed max_duration": 20,
+              "Set button past maximum button count": 39,
+              "Set direct z ctl maximum count": 29,
+              "Set hx711 past maximum count": 27,
+              "Shutdown cleared when not shutdown": 2,
+              "Stepper too far in past": 25,
+              "The fan number is more than USR_EXTRAS_FAN_MAX": 18,
+              "Thermocouple reader fault": 33,
+              "alloc_chunk failed": 16,
+              "alloc_chunks failed": 15,
+              "args[1] is invalid": 17,
+              "config_reset only available when shutdown": 8,
+              "not an output pin": 43,
+              "oids already allocated": 9,
+              "sentinel timer called": 3,
+              "tmcuart data too large": 35,
+              "update_digital_out not valid with active queue": 19,
+              "watchdog initialize fail": 41
+            },
+            "thermocouple_type": {
+              "MAX31855": 0,
+              "MAX31856": 1,
+              "MAX31865": 2,
+              "MAX6675": 3
+            }
+          },
+          "output": {
+            "Timer too close": 80,
+            "allocMax=%u usedMax=%u": 85
+          },
+          "evidence_kind": "decoded embedded zlib JSON, not executed firmware",
+          "omitted_fields": [
+            "config.build_machine_uid"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/fw/K1/bed0_110_G21-bed0_004_000.bin",
+      "size": 42616,
+      "sha256": "45c381edf93927ffbd34ea868214b1914603b9906a870d2457602bfde57844fd",
+      "first_16_bytes_hex": "00200020453400084134000841340008",
+      "public_identical": true,
+      "newer_identical": true,
+      "dictionaries": [
+        {
+          "file_offset_hex": "0x94ec",
+          "compressed_size": 2989,
+          "decompressed_size": 8341,
+          "decompressed_sha256": "ce063583be60603362471fb0ce9b87c3dc4e9e786e5fb7061cd94c8a8e1fc486",
+          "version": "1.3.0.40-5-g6977eaff-dirty-20230711_095416-ubuntu",
+          "build_versions": "gcc: (15:9-2019-q4-0ubuntu1) 9.2.1 20191025 (release) [ARM/arm-9-branch revision 277599] binutils: (2.34-4ubuntu1+13ubuntu1) 2.34",
+          "config": {
+            "ADC_MAX": 4095,
+            "CLOCK_FREQ": 72000000,
+            "MCU": "gd32e230x8",
+            "RECEIVE_WINDOW": 192,
+            "RESERVE_PINS_serial": "PA9,PA10",
+            "SERIAL_BAUD": 230400,
+            "STATS_SUMSQ_BASE": 256,
+            "STEPPER_BOTH_EDGE": 1
+          },
+          "commands": {
+            "add_dirzctl oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 49,
+            "add_hx711s oid=%c index=%c clk_pin=%u sdo_pin=%u": 46,
+            "add_pres_prtouch oid=%c index=%c clk_pin=%u sda_pin=%u": 38,
+            "add_step_prtouch oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 43,
+            "allocate_oids count=%c": 8,
+            "buttons_ack oid=%c count=%c": 72,
+            "buttons_add oid=%c pos=%c pin=%u pull_up=%c": 74,
+            "buttons_query oid=%c clock=%u rest_ticks=%u retransmit_count=%c invert=%c": 73,
+            "clear_shutdown": 2,
+            "config_adxl345 oid=%c spi_oid=%c": 64,
+            "config_analog_in oid=%c pin=%u": 52,
+            "config_buttons oid=%c button_count=%c": 75,
+            "config_counter oid=%c pin=%u pull_up=%c": 71,
+            "config_digital_out oid=%c pin=%u value=%c default_value=%c max_duration=%u": 19,
+            "config_dirzctl oid=%c z_count=%c": 50,
+            "config_endstop oid=%c pin=%c pull_up=%c": 28,
+            "config_fancheck oid=%c fan_num=%c fan0_pin=%c pull_up0=%c fan1_pin=%c pull_up1=%c fan2_pin=%c pull_up2=%c fan3_pin=%c pull_up3=%c fan4_pin=%c pull_up4=%c": 14,
+            "config_hx711s oid=%c hx711_count=%c": 47,
+            "config_neopixel oid=%c pin=%u data_size=%hu bit_max_ticks=%u reset_min_ticks=%u": 69,
+            "config_pres_prtouch oid=%c use_adc=%c pres_cnt=%c swap_pin=%u sys_time_duty=%u": 39,
+            "config_spi oid=%c pin=%u cs_active_high=%c": 58,
+            "config_spi_shutdown oid=%c spi_oid=%c shutdown_msg=%*s": 53,
+            "config_spi_without_cs oid=%c": 57,
+            "config_step_prtouch oid=%c step_cnt=%c swap_pin=%u sys_time_duty=%u": 44,
+            "config_stepper oid=%c step_pin=%c dir_pin=%c invert_step=%c step_pulse_ticks=%u": 25,
+            "config_thermocouple oid=%c spi_oid=%c thermocouple_type=%c": 60,
+            "config_tmcuart oid=%c rx_pin=%u pull_up=%c tx_pin=%u bit_time=%u": 66,
+            "config_trsync oid=%c": 32,
+            "deal_avgs_prtouch oid=%c base_cnt=%c": 35,
+            "debug_nop": 9,
+            "debug_ping data=%*s": 10,
+            "debug_read order=%c addr=%u": 12,
+            "debug_write order=%c addr=%u val=%u": 11,
+            "emergency_stop": 3,
+            "endstop_home oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u pin_value=%c trsync_oid=%c trigger_reason=%c": 27,
+            "endstop_query_state oid=%c": 26,
+            "finalize_config crc=%u": 6,
+            "get_clock": 5,
+            "get_config": 7,
+            "get_uptime": 4,
+            "identify offset=%u count=%c": 1,
+            "manual_get_pres oid=%c index=%c": 33,
+            "manual_get_steps oid=%c index=%c": 40,
+            "neopixel_send oid=%c": 67,
+            "neopixel_update oid=%c pos=%hu data=%*s": 68,
+            "query_adxl345 oid=%c clock=%u rest_ticks=%u": 63,
+            "query_adxl345_status oid=%c": 62,
+            "query_analog_in oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u min_value=%hu max_value=%hu range_check_count=%c": 51,
+            "query_counter oid=%c clock=%u poll_ticks=%u sample_ticks=%u": 70,
+            "query_fancheck oid=%c which_fan=%c": 13,
+            "query_hx711s oid=%c times_read=%hu": 45,
+            "query_thermocouple oid=%c clock=%u rest_ticks=%u min_value=%u max_value=%u max_invalid_count=%c": 59,
+            "queue_digital_out oid=%c clock=%u on_ticks=%u": 17,
+            "queue_step oid=%c interval=%u count=%hu add=%hi": 24,
+            "read_pres_prtouch oid=%c acq_ms=%u cnt=%u": 36,
+            "read_swap_prtouch oid=%c": 42,
+            "reset": 76,
+            "reset_step_clock oid=%c clock=%u": 22,
+            "run_dirzctl oid=%c direct=%c step_us=%u step_cnt=%u": 48,
+            "set_digital_out pin=%u value=%c": 15,
+            "set_digital_out_pwm_cycle oid=%c cycle_ticks=%u": 18,
+            "set_next_step_dir oid=%c dir=%c": 23,
+            "spi_send oid=%c data=%*s": 54,
+            "spi_set_bus oid=%c spi_bus=%u mode=%u rate=%u": 56,
+            "spi_set_software_bus oid=%c miso_pin=%u mosi_pin=%u sclk_pin=%u mode=%u rate=%u": 61,
+            "spi_transfer oid=%c data=%*s": 55,
+            "start_pres_prtouch oid=%c tri_dir=%c acq_ms=%c send_ms=%c need_cnt=%c tri_hftr_cut=%u tri_lftr_k1=%u min_hold=%u max_hold=%u": 34,
+            "start_step_prtouch oid=%c dir=%c send_ms=%c step_cnt=%u step_us=%u acc_ctl_cnt=%u low_spd_nul=%c send_step_duty=%c auto_rtn=%c": 41,
+            "stepper_get_position oid=%c": 21,
+            "stepper_stop_on_trigger oid=%c trsync_oid=%c": 20,
+            "tmcuart_send oid=%c write=%*s read=%c": 65,
+            "trsync_set_timeout oid=%c clock=%u": 30,
+            "trsync_start oid=%c report_clock=%u report_ticks=%u expire_reason=%c": 31,
+            "trsync_trigger oid=%c reason=%c": 29,
+            "update_digital_out oid=%c value=%c": 16,
+            "write_swap_prtouch oid=%c sta=%c": 37
+          },
+          "responses": {
+            "adxl345_data oid=%c sequence=%hu data=%*s": -19,
+            "adxl345_status oid=%c clock=%u query_ticks=%u next_sequence=%hu buffered=%c fifo=%c limit_count=%hu": -20,
+            "analog_in_state oid=%c next_clock=%u value=%hu": -23,
+            "buttons_state oid=%c ack_count=%c state=%*s": -15,
+            "clock clock=%u": 83,
+            "config is_config=%c crc=%u is_shutdown=%c move_count=%hu": 84,
+            "counter_state oid=%c next_clock=%u count=%u count_clock=%u": -16,
+            "debug_dirzctl oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -24,
+            "debug_hx711s oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u": -27,
+            "debug_prtouch oid=%c version=%u arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -28,
+            "debug_result val=%u": 87,
+            "endstop_state oid=%c homing=%c next_clock=%u pin_value=%c": 90,
+            "fan_status oid=%c fan0_speed=%u fan1_speed=%u fan2_speed=%u fan3_speed=%u fan4_speed=%u": 88,
+            "identify_response offset=%u data=%.*s": 0,
+            "is_shutdown static_string_id=%hu": 78,
+            "neopixel_result oid=%c success=%c": -17,
+            "pong data=%*s": 86,
+            "resault_manual_get_pres oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 94,
+            "resault_write_swap_prtouch oid=%c": -32,
+            "result_deal_avgs_prtouch oid=%c ch0=%i ch1=%i ch2=%i ch3=%i": 95,
+            "result_dirzctl oid=%c step=%u tick=%u": -25,
+            "result_hx711s oid=%c vd=%c it=%c tr=%hu nt=%u v0=%i v1=%i v2=%i v3=%i": -26,
+            "result_manual_get_steps oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -30,
+            "result_read_pres_prtouch oid=%c tick=%u ch0=%i ch1=%i ch2=%i ch3=%i": 93,
+            "result_read_swap_prtouch oid=%c sta=%c": -29,
+            "result_run_pres_prtouch oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 92,
+            "result_run_step_prtouch oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -31,
+            "shutdown clock=%u static_string_id=%hu": 79,
+            "spi_transfer_response oid=%c response=%*s": -22,
+            "starting": 77,
+            "stats count=%u sum=%u sumsq=%u": 81,
+            "stepper_position oid=%c pos=%i": 89,
+            "thermocouple_result oid=%c next_clock=%u value=%u fault=%c": -21,
+            "tmcuart_response oid=%c read=%*s": -18,
+            "trsync_state oid=%c can_trigger=%c trigger_reason=%c clock=%u": 91,
+            "uptime high=%u clock=%u": 82
+          },
+          "enumerations": {
+            "pin": {
+              "ADC_TEMPERATURE": 254,
+              "PA0": [
+                0,
+                16
+              ],
+              "PB0": [
+                16,
+                16
+              ],
+              "PC0": [
+                32,
+                16
+              ],
+              "PF0": [
+                80,
+                16
+              ]
+            },
+            "static_string_id": {
+              "ADC out of range": 31,
+              "Already finalized": 12,
+              "Can not set soft pwm cycle ticks while updates pending": 21,
+              "Can't add signal that is already active": 26,
+              "Can't assign oid": 10,
+              "Can't reset time when stepper active": 23,
+              "Command parser error": 6,
+              "Command request": 7,
+              "Invalid buttons retransmit count": 38,
+              "Invalid command": 4,
+              "Invalid count parameter": 24,
+              "Invalid move request size": 13,
+              "Invalid neopixel data_size": 37,
+              "Invalid neopixel update command": 36,
+              "Invalid oid type": 11,
+              "Invalid spi config": 32,
+              "Invalid thermocouple chip type": 34,
+              "Max of 4 Z AXIS": 30,
+              "Max of 4 hx711": 28,
+              "Max of 8 buttons": 40,
+              "Message encode error": 5,
+              "Missed scheduling of next digital out event": 22,
+              "Move queue overflow": 14,
+              "Not a valid ADC pin": 45,
+              "Not an input pin": 42,
+              "Rescheduled timer in the past": 44,
+              "Scheduled digital out event will exceed max_duration": 20,
+              "Set button past maximum button count": 39,
+              "Set direct z ctl maximum count": 29,
+              "Set hx711 past maximum count": 27,
+              "Shutdown cleared when not shutdown": 2,
+              "Stepper too far in past": 25,
+              "The fan number is more than USR_EXTRAS_FAN_MAX": 18,
+              "Thermocouple reader fault": 33,
+              "alloc_chunk failed": 16,
+              "alloc_chunks failed": 15,
+              "args[1] is invalid": 17,
+              "config_reset only available when shutdown": 8,
+              "not an output pin": 43,
+              "oids already allocated": 9,
+              "sentinel timer called": 3,
+              "tmcuart data too large": 35,
+              "update_digital_out not valid with active queue": 19,
+              "watchdog initialize fail": 41
+            },
+            "thermocouple_type": {
+              "MAX31855": 0,
+              "MAX31856": 1,
+              "MAX31865": 2,
+              "MAX6675": 3
+            }
+          },
+          "output": {
+            "Timer too close": 80,
+            "allocMax=%u usedMax=%u": 85
+          },
+          "evidence_kind": "decoded embedded zlib JSON, not executed firmware",
+          "omitted_fields": [
+            "config.build_machine_uid"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/fw/K1/mcu0_110_G32-mcu0_004_000.bin",
+      "size": 31424,
+      "sha256": "c43fd55c950407452278da98df6f0ab4d7bd446b62b4682463bded66e3e1b3c6",
+      "first_16_bytes_hex": "00000120e1330008dd330008dd330008",
+      "public_identical": true,
+      "newer_identical": true,
+      "dictionaries": [
+        {
+          "file_offset_hex": "0x6868",
+          "compressed_size": 3013,
+          "decompressed_size": 8392,
+          "decompressed_sha256": "289709dfcf34f048eab711800889ae471f296732fa98cae03dd963295242d730",
+          "version": "1.3.0.40-5-g6977eaff-dirty-20230711_095926-ubuntu",
+          "build_versions": "gcc: (15:9-2019-q4-0ubuntu1) 9.2.1 20191025 (release) [ARM/arm-9-branch revision 277599] binutils: (2.34-4ubuntu1+13ubuntu1) 2.34",
+          "config": {
+            "ADC_MAX": 4095,
+            "CLOCK_FREQ": 120000000,
+            "INITIAL_PINS": "PC7,PB0",
+            "MCU": "gd32f303xe",
+            "RECEIVE_WINDOW": 192,
+            "RESERVE_PINS_serial": "PA2,PA3",
+            "SERIAL_BAUD": 230400,
+            "STATS_SUMSQ_BASE": 256,
+            "STEPPER_BOTH_EDGE": 1
+          },
+          "commands": {
+            "add_dirzctl oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 49,
+            "add_hx711s oid=%c index=%c clk_pin=%u sdo_pin=%u": 46,
+            "add_pres_prtouch oid=%c index=%c clk_pin=%u sda_pin=%u": 38,
+            "add_step_prtouch oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 43,
+            "allocate_oids count=%c": 8,
+            "buttons_ack oid=%c count=%c": 72,
+            "buttons_add oid=%c pos=%c pin=%u pull_up=%c": 74,
+            "buttons_query oid=%c clock=%u rest_ticks=%u retransmit_count=%c invert=%c": 73,
+            "clear_shutdown": 2,
+            "config_adxl345 oid=%c spi_oid=%c": 64,
+            "config_analog_in oid=%c pin=%u": 52,
+            "config_buttons oid=%c button_count=%c": 75,
+            "config_counter oid=%c pin=%u pull_up=%c": 71,
+            "config_digital_out oid=%c pin=%u value=%c default_value=%c max_duration=%u": 19,
+            "config_dirzctl oid=%c z_count=%c": 50,
+            "config_endstop oid=%c pin=%c pull_up=%c": 28,
+            "config_fancheck oid=%c fan_num=%c fan0_pin=%c pull_up0=%c fan1_pin=%c pull_up1=%c fan2_pin=%c pull_up2=%c fan3_pin=%c pull_up3=%c fan4_pin=%c pull_up4=%c": 14,
+            "config_hx711s oid=%c hx711_count=%c": 47,
+            "config_neopixel oid=%c pin=%u data_size=%hu bit_max_ticks=%u reset_min_ticks=%u": 69,
+            "config_pres_prtouch oid=%c use_adc=%c pres_cnt=%c swap_pin=%u sys_time_duty=%u": 39,
+            "config_spi oid=%c pin=%u cs_active_high=%c": 58,
+            "config_spi_shutdown oid=%c spi_oid=%c shutdown_msg=%*s": 53,
+            "config_spi_without_cs oid=%c": 57,
+            "config_step_prtouch oid=%c step_cnt=%c swap_pin=%u sys_time_duty=%u": 44,
+            "config_stepper oid=%c step_pin=%c dir_pin=%c invert_step=%c step_pulse_ticks=%u": 25,
+            "config_thermocouple oid=%c spi_oid=%c thermocouple_type=%c": 60,
+            "config_tmcuart oid=%c rx_pin=%u pull_up=%c tx_pin=%u bit_time=%u": 66,
+            "config_trsync oid=%c": 32,
+            "deal_avgs_prtouch oid=%c base_cnt=%c": 35,
+            "debug_nop": 9,
+            "debug_ping data=%*s": 10,
+            "debug_read order=%c addr=%u": 12,
+            "debug_write order=%c addr=%u val=%u": 11,
+            "emergency_stop": 3,
+            "endstop_home oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u pin_value=%c trsync_oid=%c trigger_reason=%c": 27,
+            "endstop_query_state oid=%c": 26,
+            "finalize_config crc=%u": 6,
+            "get_clock": 5,
+            "get_config": 7,
+            "get_uptime": 4,
+            "identify offset=%u count=%c": 1,
+            "manual_get_pres oid=%c index=%c": 33,
+            "manual_get_steps oid=%c index=%c": 40,
+            "neopixel_send oid=%c": 67,
+            "neopixel_update oid=%c pos=%hu data=%*s": 68,
+            "query_adxl345 oid=%c clock=%u rest_ticks=%u": 63,
+            "query_adxl345_status oid=%c": 62,
+            "query_analog_in oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u min_value=%hu max_value=%hu range_check_count=%c": 51,
+            "query_counter oid=%c clock=%u poll_ticks=%u sample_ticks=%u": 70,
+            "query_fancheck oid=%c which_fan=%c": 13,
+            "query_hx711s oid=%c times_read=%hu": 45,
+            "query_thermocouple oid=%c clock=%u rest_ticks=%u min_value=%u max_value=%u max_invalid_count=%c": 59,
+            "queue_digital_out oid=%c clock=%u on_ticks=%u": 17,
+            "queue_step oid=%c interval=%u count=%hu add=%hi": 24,
+            "read_pres_prtouch oid=%c acq_ms=%u cnt=%u": 36,
+            "read_swap_prtouch oid=%c": 42,
+            "reset": 76,
+            "reset_step_clock oid=%c clock=%u": 22,
+            "run_dirzctl oid=%c direct=%c step_us=%u step_cnt=%u": 48,
+            "set_digital_out pin=%u value=%c": 15,
+            "set_digital_out_pwm_cycle oid=%c cycle_ticks=%u": 18,
+            "set_next_step_dir oid=%c dir=%c": 23,
+            "spi_send oid=%c data=%*s": 54,
+            "spi_set_bus oid=%c spi_bus=%u mode=%u rate=%u": 56,
+            "spi_set_software_bus oid=%c miso_pin=%u mosi_pin=%u sclk_pin=%u mode=%u rate=%u": 61,
+            "spi_transfer oid=%c data=%*s": 55,
+            "start_pres_prtouch oid=%c tri_dir=%c acq_ms=%c send_ms=%c need_cnt=%c tri_hftr_cut=%u tri_lftr_k1=%u min_hold=%u max_hold=%u": 34,
+            "start_step_prtouch oid=%c dir=%c send_ms=%c step_cnt=%u step_us=%u acc_ctl_cnt=%u low_spd_nul=%c send_step_duty=%c auto_rtn=%c": 41,
+            "stepper_get_position oid=%c": 21,
+            "stepper_stop_on_trigger oid=%c trsync_oid=%c": 20,
+            "tmcuart_send oid=%c write=%*s read=%c": 65,
+            "trsync_set_timeout oid=%c clock=%u": 30,
+            "trsync_start oid=%c report_clock=%u report_ticks=%u expire_reason=%c": 31,
+            "trsync_trigger oid=%c reason=%c": 29,
+            "update_digital_out oid=%c value=%c": 16,
+            "write_swap_prtouch oid=%c sta=%c": 37
+          },
+          "responses": {
+            "adxl345_data oid=%c sequence=%hu data=%*s": -19,
+            "adxl345_status oid=%c clock=%u query_ticks=%u next_sequence=%hu buffered=%c fifo=%c limit_count=%hu": -20,
+            "analog_in_state oid=%c next_clock=%u value=%hu": -23,
+            "buttons_state oid=%c ack_count=%c state=%*s": -15,
+            "clock clock=%u": 83,
+            "config is_config=%c crc=%u is_shutdown=%c move_count=%hu": 84,
+            "counter_state oid=%c next_clock=%u count=%u count_clock=%u": -16,
+            "debug_dirzctl oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -24,
+            "debug_hx711s oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u": -27,
+            "debug_prtouch oid=%c version=%u arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -28,
+            "debug_result val=%u": 87,
+            "endstop_state oid=%c homing=%c next_clock=%u pin_value=%c": 90,
+            "fan_status oid=%c fan0_speed=%u fan1_speed=%u fan2_speed=%u fan3_speed=%u fan4_speed=%u": 88,
+            "identify_response offset=%u data=%.*s": 0,
+            "is_shutdown static_string_id=%hu": 78,
+            "neopixel_result oid=%c success=%c": -17,
+            "pong data=%*s": 86,
+            "resault_manual_get_pres oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 94,
+            "resault_write_swap_prtouch oid=%c": -32,
+            "result_deal_avgs_prtouch oid=%c ch0=%i ch1=%i ch2=%i ch3=%i": 95,
+            "result_dirzctl oid=%c step=%u tick=%u": -25,
+            "result_hx711s oid=%c vd=%c it=%c tr=%hu nt=%u v0=%i v1=%i v2=%i v3=%i": -26,
+            "result_manual_get_steps oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -30,
+            "result_read_pres_prtouch oid=%c tick=%u ch0=%i ch1=%i ch2=%i ch3=%i": 93,
+            "result_read_swap_prtouch oid=%c sta=%c": -29,
+            "result_run_pres_prtouch oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 92,
+            "result_run_step_prtouch oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -31,
+            "shutdown clock=%u static_string_id=%hu": 79,
+            "spi_transfer_response oid=%c response=%*s": -22,
+            "starting": 77,
+            "stats count=%u sum=%u sumsq=%u": 81,
+            "stepper_position oid=%c pos=%i": 89,
+            "thermocouple_result oid=%c next_clock=%u value=%u fault=%c": -21,
+            "tmcuart_response oid=%c read=%*s": -18,
+            "trsync_state oid=%c can_trigger=%c trigger_reason=%c clock=%u": 91,
+            "uptime high=%u clock=%u": 82
+          },
+          "enumerations": {
+            "pin": {
+              "ADC_TEMPERATURE": 254,
+              "PA0": [
+                0,
+                16
+              ],
+              "PB0": [
+                16,
+                16
+              ],
+              "PC0": [
+                32,
+                16
+              ],
+              "PD0": [
+                48,
+                16
+              ]
+            },
+            "static_string_id": {
+              "ADC out of range": 31,
+              "Already finalized": 12,
+              "Can not set soft pwm cycle ticks while updates pending": 21,
+              "Can't add signal that is already active": 26,
+              "Can't assign oid": 10,
+              "Can't reset time when stepper active": 23,
+              "Command parser error": 6,
+              "Command request": 7,
+              "Invalid buttons retransmit count": 38,
+              "Invalid command": 4,
+              "Invalid count parameter": 24,
+              "Invalid move request size": 13,
+              "Invalid neopixel data_size": 37,
+              "Invalid neopixel update command": 36,
+              "Invalid oid type": 11,
+              "Invalid spi config": 32,
+              "Invalid thermocouple chip type": 34,
+              "Max of 4 Z AXIS": 30,
+              "Max of 4 hx711": 28,
+              "Max of 8 buttons": 40,
+              "Message encode error": 5,
+              "Missed scheduling of next digital out event": 22,
+              "Move queue overflow": 14,
+              "Not a valid ADC pin": 46,
+              "Not an input pin": 42,
+              "Rescheduled timer in the past": 45,
+              "Scheduled digital out event will exceed max_duration": 20,
+              "Set button past maximum button count": 39,
+              "Set direct z ctl maximum count": 29,
+              "Set hx711 past maximum count": 27,
+              "Shutdown cleared when not shutdown": 2,
+              "Stepper too far in past": 25,
+              "The fan number is more than USR_EXTRAS_FAN_MAX": 18,
+              "Thermocouple reader fault": 33,
+              "alloc_chunk failed": 16,
+              "alloc_chunks failed": 15,
+              "args[1] is invalid": 17,
+              "config_reset only available when shutdown": 8,
+              "gpio initialize fail": 44,
+              "not an output pin": 43,
+              "oids already allocated": 9,
+              "sentinel timer called": 3,
+              "tmcuart data too large": 35,
+              "update_digital_out not valid with active queue": 19,
+              "watchdog initialize fail": 41
+            },
+            "thermocouple_type": {
+              "MAX31855": 0,
+              "MAX31856": 1,
+              "MAX31865": 2,
+              "MAX6675": 3
+            }
+          },
+          "output": {
+            "Timer too close": 80,
+            "allocMax=%u usedMax=%u": 85
+          },
+          "evidence_kind": "decoded embedded zlib JSON, not executed firmware",
+          "omitted_fields": [
+            "config.build_machine_uid"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/fw/K1/mcu0_120_G32-mcu0_004_000.bin",
+      "size": 31424,
+      "sha256": "dd6c8dde8e8112765f765f102a0c4916c825ddfa0a4f337a1c29c86e9a1bab22",
+      "first_16_bytes_hex": "00000120e1330008dd330008dd330008",
+      "public_identical": true,
+      "newer_identical": true,
+      "dictionaries": [
+        {
+          "file_offset_hex": "0x6868",
+          "compressed_size": 3014,
+          "decompressed_size": 8392,
+          "decompressed_sha256": "ce3a10dc19e2f0e40bab885e08321c6c9fd6c908d0b523dc1dbab08320c4e1b7",
+          "version": "1.3.0.40-5-g6977eaff-dirty-20230711_100121-ubuntu",
+          "build_versions": "gcc: (15:9-2019-q4-0ubuntu1) 9.2.1 20191025 (release) [ARM/arm-9-branch revision 277599] binutils: (2.34-4ubuntu1+13ubuntu1) 2.34",
+          "config": {
+            "ADC_MAX": 4095,
+            "CLOCK_FREQ": 120000000,
+            "INITIAL_PINS": "PC7,PB0",
+            "MCU": "gd32f303xe",
+            "RECEIVE_WINDOW": 192,
+            "RESERVE_PINS_serial": "PA2,PA3",
+            "SERIAL_BAUD": 230400,
+            "STATS_SUMSQ_BASE": 256,
+            "STEPPER_BOTH_EDGE": 1
+          },
+          "commands": {
+            "add_dirzctl oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 49,
+            "add_hx711s oid=%c index=%c clk_pin=%u sdo_pin=%u": 46,
+            "add_pres_prtouch oid=%c index=%c clk_pin=%u sda_pin=%u": 38,
+            "add_step_prtouch oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 43,
+            "allocate_oids count=%c": 8,
+            "buttons_ack oid=%c count=%c": 72,
+            "buttons_add oid=%c pos=%c pin=%u pull_up=%c": 74,
+            "buttons_query oid=%c clock=%u rest_ticks=%u retransmit_count=%c invert=%c": 73,
+            "clear_shutdown": 2,
+            "config_adxl345 oid=%c spi_oid=%c": 64,
+            "config_analog_in oid=%c pin=%u": 52,
+            "config_buttons oid=%c button_count=%c": 75,
+            "config_counter oid=%c pin=%u pull_up=%c": 71,
+            "config_digital_out oid=%c pin=%u value=%c default_value=%c max_duration=%u": 19,
+            "config_dirzctl oid=%c z_count=%c": 50,
+            "config_endstop oid=%c pin=%c pull_up=%c": 28,
+            "config_fancheck oid=%c fan_num=%c fan0_pin=%c pull_up0=%c fan1_pin=%c pull_up1=%c fan2_pin=%c pull_up2=%c fan3_pin=%c pull_up3=%c fan4_pin=%c pull_up4=%c": 14,
+            "config_hx711s oid=%c hx711_count=%c": 47,
+            "config_neopixel oid=%c pin=%u data_size=%hu bit_max_ticks=%u reset_min_ticks=%u": 69,
+            "config_pres_prtouch oid=%c use_adc=%c pres_cnt=%c swap_pin=%u sys_time_duty=%u": 39,
+            "config_spi oid=%c pin=%u cs_active_high=%c": 58,
+            "config_spi_shutdown oid=%c spi_oid=%c shutdown_msg=%*s": 53,
+            "config_spi_without_cs oid=%c": 57,
+            "config_step_prtouch oid=%c step_cnt=%c swap_pin=%u sys_time_duty=%u": 44,
+            "config_stepper oid=%c step_pin=%c dir_pin=%c invert_step=%c step_pulse_ticks=%u": 25,
+            "config_thermocouple oid=%c spi_oid=%c thermocouple_type=%c": 60,
+            "config_tmcuart oid=%c rx_pin=%u pull_up=%c tx_pin=%u bit_time=%u": 66,
+            "config_trsync oid=%c": 32,
+            "deal_avgs_prtouch oid=%c base_cnt=%c": 35,
+            "debug_nop": 9,
+            "debug_ping data=%*s": 10,
+            "debug_read order=%c addr=%u": 12,
+            "debug_write order=%c addr=%u val=%u": 11,
+            "emergency_stop": 3,
+            "endstop_home oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u pin_value=%c trsync_oid=%c trigger_reason=%c": 27,
+            "endstop_query_state oid=%c": 26,
+            "finalize_config crc=%u": 6,
+            "get_clock": 5,
+            "get_config": 7,
+            "get_uptime": 4,
+            "identify offset=%u count=%c": 1,
+            "manual_get_pres oid=%c index=%c": 33,
+            "manual_get_steps oid=%c index=%c": 40,
+            "neopixel_send oid=%c": 67,
+            "neopixel_update oid=%c pos=%hu data=%*s": 68,
+            "query_adxl345 oid=%c clock=%u rest_ticks=%u": 63,
+            "query_adxl345_status oid=%c": 62,
+            "query_analog_in oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u min_value=%hu max_value=%hu range_check_count=%c": 51,
+            "query_counter oid=%c clock=%u poll_ticks=%u sample_ticks=%u": 70,
+            "query_fancheck oid=%c which_fan=%c": 13,
+            "query_hx711s oid=%c times_read=%hu": 45,
+            "query_thermocouple oid=%c clock=%u rest_ticks=%u min_value=%u max_value=%u max_invalid_count=%c": 59,
+            "queue_digital_out oid=%c clock=%u on_ticks=%u": 17,
+            "queue_step oid=%c interval=%u count=%hu add=%hi": 24,
+            "read_pres_prtouch oid=%c acq_ms=%u cnt=%u": 36,
+            "read_swap_prtouch oid=%c": 42,
+            "reset": 76,
+            "reset_step_clock oid=%c clock=%u": 22,
+            "run_dirzctl oid=%c direct=%c step_us=%u step_cnt=%u": 48,
+            "set_digital_out pin=%u value=%c": 15,
+            "set_digital_out_pwm_cycle oid=%c cycle_ticks=%u": 18,
+            "set_next_step_dir oid=%c dir=%c": 23,
+            "spi_send oid=%c data=%*s": 54,
+            "spi_set_bus oid=%c spi_bus=%u mode=%u rate=%u": 56,
+            "spi_set_software_bus oid=%c miso_pin=%u mosi_pin=%u sclk_pin=%u mode=%u rate=%u": 61,
+            "spi_transfer oid=%c data=%*s": 55,
+            "start_pres_prtouch oid=%c tri_dir=%c acq_ms=%c send_ms=%c need_cnt=%c tri_hftr_cut=%u tri_lftr_k1=%u min_hold=%u max_hold=%u": 34,
+            "start_step_prtouch oid=%c dir=%c send_ms=%c step_cnt=%u step_us=%u acc_ctl_cnt=%u low_spd_nul=%c send_step_duty=%c auto_rtn=%c": 41,
+            "stepper_get_position oid=%c": 21,
+            "stepper_stop_on_trigger oid=%c trsync_oid=%c": 20,
+            "tmcuart_send oid=%c write=%*s read=%c": 65,
+            "trsync_set_timeout oid=%c clock=%u": 30,
+            "trsync_start oid=%c report_clock=%u report_ticks=%u expire_reason=%c": 31,
+            "trsync_trigger oid=%c reason=%c": 29,
+            "update_digital_out oid=%c value=%c": 16,
+            "write_swap_prtouch oid=%c sta=%c": 37
+          },
+          "responses": {
+            "adxl345_data oid=%c sequence=%hu data=%*s": -19,
+            "adxl345_status oid=%c clock=%u query_ticks=%u next_sequence=%hu buffered=%c fifo=%c limit_count=%hu": -20,
+            "analog_in_state oid=%c next_clock=%u value=%hu": -23,
+            "buttons_state oid=%c ack_count=%c state=%*s": -15,
+            "clock clock=%u": 83,
+            "config is_config=%c crc=%u is_shutdown=%c move_count=%hu": 84,
+            "counter_state oid=%c next_clock=%u count=%u count_clock=%u": -16,
+            "debug_dirzctl oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -24,
+            "debug_hx711s oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u": -27,
+            "debug_prtouch oid=%c version=%u arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -28,
+            "debug_result val=%u": 87,
+            "endstop_state oid=%c homing=%c next_clock=%u pin_value=%c": 90,
+            "fan_status oid=%c fan0_speed=%u fan1_speed=%u fan2_speed=%u fan3_speed=%u fan4_speed=%u": 88,
+            "identify_response offset=%u data=%.*s": 0,
+            "is_shutdown static_string_id=%hu": 78,
+            "neopixel_result oid=%c success=%c": -17,
+            "pong data=%*s": 86,
+            "resault_manual_get_pres oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 94,
+            "resault_write_swap_prtouch oid=%c": -32,
+            "result_deal_avgs_prtouch oid=%c ch0=%i ch1=%i ch2=%i ch3=%i": 95,
+            "result_dirzctl oid=%c step=%u tick=%u": -25,
+            "result_hx711s oid=%c vd=%c it=%c tr=%hu nt=%u v0=%i v1=%i v2=%i v3=%i": -26,
+            "result_manual_get_steps oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -30,
+            "result_read_pres_prtouch oid=%c tick=%u ch0=%i ch1=%i ch2=%i ch3=%i": 93,
+            "result_read_swap_prtouch oid=%c sta=%c": -29,
+            "result_run_pres_prtouch oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 92,
+            "result_run_step_prtouch oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -31,
+            "shutdown clock=%u static_string_id=%hu": 79,
+            "spi_transfer_response oid=%c response=%*s": -22,
+            "starting": 77,
+            "stats count=%u sum=%u sumsq=%u": 81,
+            "stepper_position oid=%c pos=%i": 89,
+            "thermocouple_result oid=%c next_clock=%u value=%u fault=%c": -21,
+            "tmcuart_response oid=%c read=%*s": -18,
+            "trsync_state oid=%c can_trigger=%c trigger_reason=%c clock=%u": 91,
+            "uptime high=%u clock=%u": 82
+          },
+          "enumerations": {
+            "pin": {
+              "ADC_TEMPERATURE": 254,
+              "PA0": [
+                0,
+                16
+              ],
+              "PB0": [
+                16,
+                16
+              ],
+              "PC0": [
+                32,
+                16
+              ],
+              "PD0": [
+                48,
+                16
+              ]
+            },
+            "static_string_id": {
+              "ADC out of range": 31,
+              "Already finalized": 12,
+              "Can not set soft pwm cycle ticks while updates pending": 21,
+              "Can't add signal that is already active": 26,
+              "Can't assign oid": 10,
+              "Can't reset time when stepper active": 23,
+              "Command parser error": 6,
+              "Command request": 7,
+              "Invalid buttons retransmit count": 38,
+              "Invalid command": 4,
+              "Invalid count parameter": 24,
+              "Invalid move request size": 13,
+              "Invalid neopixel data_size": 37,
+              "Invalid neopixel update command": 36,
+              "Invalid oid type": 11,
+              "Invalid spi config": 32,
+              "Invalid thermocouple chip type": 34,
+              "Max of 4 Z AXIS": 30,
+              "Max of 4 hx711": 28,
+              "Max of 8 buttons": 40,
+              "Message encode error": 5,
+              "Missed scheduling of next digital out event": 22,
+              "Move queue overflow": 14,
+              "Not a valid ADC pin": 46,
+              "Not an input pin": 42,
+              "Rescheduled timer in the past": 45,
+              "Scheduled digital out event will exceed max_duration": 20,
+              "Set button past maximum button count": 39,
+              "Set direct z ctl maximum count": 29,
+              "Set hx711 past maximum count": 27,
+              "Shutdown cleared when not shutdown": 2,
+              "Stepper too far in past": 25,
+              "The fan number is more than USR_EXTRAS_FAN_MAX": 18,
+              "Thermocouple reader fault": 33,
+              "alloc_chunk failed": 16,
+              "alloc_chunks failed": 15,
+              "args[1] is invalid": 17,
+              "config_reset only available when shutdown": 8,
+              "gpio initialize fail": 44,
+              "not an output pin": 43,
+              "oids already allocated": 9,
+              "sentinel timer called": 3,
+              "tmcuart data too large": 35,
+              "update_digital_out not valid with active queue": 19,
+              "watchdog initialize fail": 41
+            },
+            "thermocouple_type": {
+              "MAX31855": 0,
+              "MAX31856": 1,
+              "MAX31865": 2,
+              "MAX6675": 3
+            }
+          },
+          "output": {
+            "Timer too close": 80,
+            "allocMax=%u usedMax=%u": 85
+          },
+          "evidence_kind": "decoded embedded zlib JSON, not executed firmware",
+          "omitted_fields": [
+            "config.build_machine_uid"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/fw/K1/noz0_110_G30-noz0_002_000.bin",
+      "size": 31440,
+      "sha256": "6cc67fc58260d6403d114dfe02bc966102b328ceeabd93655ee698921dae88e4",
+      "first_16_bytes_hex": "00800020e1330008dd330008dd330008",
+      "public_identical": true,
+      "newer_identical": true,
+      "dictionaries": [
+        {
+          "file_offset_hex": "0x6878",
+          "compressed_size": 3013,
+          "decompressed_size": 8384,
+          "decompressed_sha256": "fc43fa0434167b8a85d709e99d40105d60fce8c3ecb28a54110679d57b25db66",
+          "version": "1.3.1.2-4-gf6287322-dirty-20230718_134546-ubuntu",
+          "build_versions": "gcc: (15:9-2019-q4-0ubuntu1) 9.2.1 20191025 (release) [ARM/arm-9-branch revision 277599] binutils: (2.34-4ubuntu1+13ubuntu1) 2.34",
+          "config": {
+            "ADC_MAX": 4095,
+            "CLOCK_FREQ": 120000000,
+            "INITIAL_PINS": "!PB5,!PB6,!PB7",
+            "MCU": "gd32f303xb",
+            "RECEIVE_WINDOW": 192,
+            "RESERVE_PINS_serial": "PA2,PA3",
+            "SERIAL_BAUD": 230400,
+            "STATS_SUMSQ_BASE": 256,
+            "STEPPER_BOTH_EDGE": 1
+          },
+          "commands": {
+            "add_dirzctl oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 49,
+            "add_hx711s oid=%c index=%c clk_pin=%u sdo_pin=%u": 46,
+            "add_pres_prtouch oid=%c index=%c clk_pin=%u sda_pin=%u": 38,
+            "add_step_prtouch oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 43,
+            "allocate_oids count=%c": 8,
+            "buttons_ack oid=%c count=%c": 72,
+            "buttons_add oid=%c pos=%c pin=%u pull_up=%c": 74,
+            "buttons_query oid=%c clock=%u rest_ticks=%u retransmit_count=%c invert=%c": 73,
+            "clear_shutdown": 2,
+            "config_adxl345 oid=%c spi_oid=%c": 64,
+            "config_analog_in oid=%c pin=%u": 52,
+            "config_buttons oid=%c button_count=%c": 75,
+            "config_counter oid=%c pin=%u pull_up=%c": 71,
+            "config_digital_out oid=%c pin=%u value=%c default_value=%c max_duration=%u": 19,
+            "config_dirzctl oid=%c z_count=%c": 50,
+            "config_endstop oid=%c pin=%c pull_up=%c": 28,
+            "config_fancheck oid=%c fan_num=%c fan0_pin=%c pull_up0=%c fan1_pin=%c pull_up1=%c fan2_pin=%c pull_up2=%c fan3_pin=%c pull_up3=%c fan4_pin=%c pull_up4=%c": 14,
+            "config_hx711s oid=%c hx711_count=%c": 47,
+            "config_neopixel oid=%c pin=%u data_size=%hu bit_max_ticks=%u reset_min_ticks=%u": 69,
+            "config_pres_prtouch oid=%c use_adc=%c pres_cnt=%c swap_pin=%u sys_time_duty=%u": 39,
+            "config_spi oid=%c pin=%u cs_active_high=%c": 58,
+            "config_spi_shutdown oid=%c spi_oid=%c shutdown_msg=%*s": 53,
+            "config_spi_without_cs oid=%c": 57,
+            "config_step_prtouch oid=%c step_cnt=%c swap_pin=%u sys_time_duty=%u": 44,
+            "config_stepper oid=%c step_pin=%c dir_pin=%c invert_step=%c step_pulse_ticks=%u": 25,
+            "config_thermocouple oid=%c spi_oid=%c thermocouple_type=%c": 60,
+            "config_tmcuart oid=%c rx_pin=%u pull_up=%c tx_pin=%u bit_time=%u": 66,
+            "config_trsync oid=%c": 32,
+            "deal_avgs_prtouch oid=%c base_cnt=%c": 35,
+            "debug_nop": 9,
+            "debug_ping data=%*s": 10,
+            "debug_read order=%c addr=%u": 12,
+            "debug_write order=%c addr=%u val=%u": 11,
+            "emergency_stop": 3,
+            "endstop_home oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u pin_value=%c trsync_oid=%c trigger_reason=%c": 27,
+            "endstop_query_state oid=%c": 26,
+            "finalize_config crc=%u": 6,
+            "get_clock": 5,
+            "get_config": 7,
+            "get_uptime": 4,
+            "identify offset=%u count=%c": 1,
+            "manual_get_pres oid=%c index=%c": 33,
+            "manual_get_steps oid=%c index=%c": 40,
+            "neopixel_send oid=%c": 67,
+            "neopixel_update oid=%c pos=%hu data=%*s": 68,
+            "query_adxl345 oid=%c clock=%u rest_ticks=%u": 63,
+            "query_adxl345_status oid=%c": 62,
+            "query_analog_in oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u min_value=%hu max_value=%hu range_check_count=%c": 51,
+            "query_counter oid=%c clock=%u poll_ticks=%u sample_ticks=%u": 70,
+            "query_fancheck oid=%c which_fan=%c": 13,
+            "query_hx711s oid=%c times_read=%hu": 45,
+            "query_thermocouple oid=%c clock=%u rest_ticks=%u min_value=%u max_value=%u max_invalid_count=%c": 59,
+            "queue_digital_out oid=%c clock=%u on_ticks=%u": 17,
+            "queue_step oid=%c interval=%u count=%hu add=%hi": 24,
+            "read_pres_prtouch oid=%c acq_ms=%u cnt=%u": 36,
+            "read_swap_prtouch oid=%c": 42,
+            "reset": 76,
+            "reset_step_clock oid=%c clock=%u": 22,
+            "run_dirzctl oid=%c direct=%c step_us=%u step_cnt=%u": 48,
+            "set_digital_out pin=%u value=%c": 15,
+            "set_digital_out_pwm_cycle oid=%c cycle_ticks=%u": 18,
+            "set_next_step_dir oid=%c dir=%c": 23,
+            "spi_send oid=%c data=%*s": 54,
+            "spi_set_bus oid=%c spi_bus=%u mode=%u rate=%u": 56,
+            "spi_set_software_bus oid=%c miso_pin=%u mosi_pin=%u sclk_pin=%u mode=%u rate=%u": 61,
+            "spi_transfer oid=%c data=%*s": 55,
+            "start_pres_prtouch oid=%c tri_dir=%c acq_ms=%c send_ms=%c need_cnt=%c tri_hftr_cut=%u tri_lftr_k1=%u min_hold=%u max_hold=%u": 34,
+            "start_step_prtouch oid=%c dir=%c send_ms=%c step_cnt=%u step_us=%u acc_ctl_cnt=%u low_spd_nul=%c send_step_duty=%c auto_rtn=%c": 41,
+            "stepper_get_position oid=%c": 21,
+            "stepper_stop_on_trigger oid=%c trsync_oid=%c": 20,
+            "tmcuart_send oid=%c write=%*s read=%c": 65,
+            "trsync_set_timeout oid=%c clock=%u": 30,
+            "trsync_start oid=%c report_clock=%u report_ticks=%u expire_reason=%c": 31,
+            "trsync_trigger oid=%c reason=%c": 29,
+            "update_digital_out oid=%c value=%c": 16,
+            "write_swap_prtouch oid=%c sta=%c": 37
+          },
+          "responses": {
+            "adxl345_data oid=%c sequence=%hu data=%*s": -19,
+            "adxl345_status oid=%c clock=%u query_ticks=%u next_sequence=%hu buffered=%c fifo=%c limit_count=%hu": -20,
+            "analog_in_state oid=%c next_clock=%u value=%hu": -23,
+            "buttons_state oid=%c ack_count=%c state=%*s": -15,
+            "clock clock=%u": 83,
+            "config is_config=%c crc=%u is_shutdown=%c move_count=%hu": 84,
+            "counter_state oid=%c next_clock=%u count=%u count_clock=%u": -16,
+            "debug_dirzctl oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -24,
+            "debug_hx711s oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u": -27,
+            "debug_prtouch oid=%c version=%u arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -28,
+            "debug_result val=%u": 87,
+            "endstop_state oid=%c homing=%c next_clock=%u pin_value=%c": 90,
+            "fan_status oid=%c fan0_speed=%u fan1_speed=%u fan2_speed=%u fan3_speed=%u fan4_speed=%u": 88,
+            "identify_response offset=%u data=%.*s": 0,
+            "is_shutdown static_string_id=%hu": 78,
+            "neopixel_result oid=%c success=%c": -17,
+            "pong data=%*s": 86,
+            "resault_manual_get_pres oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 94,
+            "resault_write_swap_prtouch oid=%c": -32,
+            "result_deal_avgs_prtouch oid=%c ch0=%i ch1=%i ch2=%i ch3=%i": 95,
+            "result_dirzctl oid=%c step=%u tick=%u": -25,
+            "result_hx711s oid=%c vd=%c it=%c tr=%hu nt=%u v0=%i v1=%i v2=%i v3=%i": -26,
+            "result_manual_get_steps oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -30,
+            "result_read_pres_prtouch oid=%c tick=%u ch0=%i ch1=%i ch2=%i ch3=%i": 93,
+            "result_read_swap_prtouch oid=%c sta=%c": -29,
+            "result_run_pres_prtouch oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 92,
+            "result_run_step_prtouch oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -31,
+            "shutdown clock=%u static_string_id=%hu": 79,
+            "spi_transfer_response oid=%c response=%*s": -22,
+            "starting": 77,
+            "stats count=%u sum=%u sumsq=%u": 81,
+            "stepper_position oid=%c pos=%i": 89,
+            "thermocouple_result oid=%c next_clock=%u value=%u fault=%c": -21,
+            "tmcuart_response oid=%c read=%*s": -18,
+            "trsync_state oid=%c can_trigger=%c trigger_reason=%c clock=%u": 91,
+            "uptime high=%u clock=%u": 82
+          },
+          "enumerations": {
+            "pin": {
+              "ADC_TEMPERATURE": 254,
+              "PA0": [
+                0,
+                16
+              ],
+              "PB0": [
+                16,
+                16
+              ],
+              "PC0": [
+                32,
+                16
+              ]
+            },
+            "static_string_id": {
+              "ADC out of range": 31,
+              "Already finalized": 12,
+              "Can not set soft pwm cycle ticks while updates pending": 21,
+              "Can't add signal that is already active": 26,
+              "Can't assign oid": 10,
+              "Can't reset time when stepper active": 23,
+              "Command parser error": 6,
+              "Command request": 7,
+              "Invalid buttons retransmit count": 38,
+              "Invalid command": 4,
+              "Invalid count parameter": 24,
+              "Invalid move request size": 13,
+              "Invalid neopixel data_size": 37,
+              "Invalid neopixel update command": 36,
+              "Invalid oid type": 11,
+              "Invalid spi config": 32,
+              "Invalid thermocouple chip type": 34,
+              "Max of 4 Z AXIS": 30,
+              "Max of 4 hx711": 28,
+              "Max of 8 buttons": 40,
+              "Message encode error": 5,
+              "Missed scheduling of next digital out event": 22,
+              "Move queue overflow": 14,
+              "Not a valid ADC pin": 46,
+              "Not an input pin": 42,
+              "Rescheduled timer in the past": 45,
+              "Scheduled digital out event will exceed max_duration": 20,
+              "Set button past maximum button count": 39,
+              "Set direct z ctl maximum count": 29,
+              "Set hx711 past maximum count": 27,
+              "Shutdown cleared when not shutdown": 2,
+              "Stepper too far in past": 25,
+              "The fan number is more than USR_EXTRAS_FAN_MAX": 18,
+              "Thermocouple reader fault": 33,
+              "alloc_chunk failed": 16,
+              "alloc_chunks failed": 15,
+              "args[1] is invalid": 17,
+              "config_reset only available when shutdown": 8,
+              "gpio initialize fail": 44,
+              "not an output pin": 43,
+              "oids already allocated": 9,
+              "sentinel timer called": 3,
+              "tmcuart data too large": 35,
+              "update_digital_out not valid with active queue": 19,
+              "watchdog initialize fail": 41
+            },
+            "thermocouple_type": {
+              "MAX31855": 0,
+              "MAX31856": 1,
+              "MAX31865": 2,
+              "MAX6675": 3
+            }
+          },
+          "output": {
+            "Timer too close": 80,
+            "allocMax=%u usedMax=%u": 85
+          },
+          "evidence_kind": "decoded embedded zlib JSON, not executed firmware",
+          "omitted_fields": [
+            "config.build_machine_uid"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/fw/K1/noz0_110_S06-noz0_000_000.bin",
+      "size": 37636,
+      "sha256": "f060bcea1ec2314c9dba86ef6849cd36e803317dc730b7a531203c939e711055",
+      "first_16_bytes_hex": "009000209d7e0008b17e0008b17e0008",
+      "public_identical": true,
+      "newer_identical": true,
+      "dictionaries": [
+        {
+          "file_offset_hex": "0x7f24",
+          "compressed_size": 3008,
+          "decompressed_size": 8156,
+          "decompressed_sha256": "04b92aa7adb9dea19997b617534548da0c5cf7afb7948ae8a18cce78e420749b",
+          "version": "v0.11.0-194-g0fe53d73",
+          "build_versions": "gcc: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release) binutils: (GNU Arm Embedded Toolchain 10.3-2021.10) 2.36.1.20210621",
+          "config": {
+            "ADC_MAX": 4095,
+            "BUS_PINS_i2c1_PA9_PA10": "PA9,PA10",
+            "BUS_PINS_i2c1_PB6_PB7": "PB6,PB7",
+            "BUS_PINS_i2c1_PB8_PB9": "PB8,PB9",
+            "BUS_PINS_i2c2_PB10_PB11": "PB10,PB11",
+            "BUS_PINS_i2c2_PB13_PB14": "PB13,PB14",
+            "BUS_PINS_i2c3_PB3_PB4": "PB3,PB4",
+            "BUS_PINS_spi1": "PA6,PA7,PA5",
+            "BUS_PINS_spi1a": "PB4,PB5,PB3",
+            "BUS_PINS_spi2": "PB14,PB15,PB13",
+            "BUS_PINS_spi2a": "PC2,PC3,PB10",
+            "CLOCK_FREQ": 64000000,
+            "INITIAL_PINS": "!PB14,!PB15,!PA8",
+            "MCU": "stm32g071xx",
+            "PWM_MAX": 255,
+            "RECEIVE_WINDOW": 192,
+            "RESERVE_PINS_crystal": "PF0,PF1",
+            "RESERVE_PINS_serial": "PA3,PA2",
+            "SERIAL_BAUD": 230400,
+            "STATS_SUMSQ_BASE": 256,
+            "STEPPER_BOTH_EDGE": 1
+          },
+          "commands": {
+            "add_dirzctl oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 37,
+            "add_hx711s oid=%c index=%c clk_pin=%u sdo_pin=%u": 34,
+            "allocate_oids count=%c": 8,
+            "buttons_ack oid=%c count=%c": 70,
+            "buttons_add oid=%c pos=%c pin=%u pull_up=%c": 72,
+            "buttons_query oid=%c clock=%u rest_ticks=%u retransmit_count=%c invert=%c": 71,
+            "clear_shutdown": 2,
+            "config_adxl345 oid=%c spi_oid=%c": 59,
+            "config_analog_in oid=%c pin=%u": 40,
+            "config_buttons oid=%c button_count=%c": 73,
+            "config_counter oid=%c pin=%u pull_up=%c": 69,
+            "config_digital_out oid=%c pin=%u value=%c default_value=%c max_duration=%u": 19,
+            "config_dirzctl oid=%c z_count=%c": 38,
+            "config_endstop oid=%c pin=%c pull_up=%c": 28,
+            "config_fancheck oid=%c fan_num=%c fan0_pin=%c pull_up0=%c fan1_pin=%c pull_up1=%c fan2_pin=%c pull_up2=%c fan3_pin=%c pull_up3=%c fan4_pin=%c pull_up4=%c": 14,
+            "config_hx711s oid=%c hx711_count=%c": 35,
+            "config_i2c oid=%c i2c_bus=%u rate=%u address=%u": 52,
+            "config_mpu9250 oid=%c i2c_oid=%c": 62,
+            "config_neopixel oid=%c pin=%u data_size=%hu bit_max_ticks=%u reset_min_ticks=%u": 67,
+            "config_pwm_out oid=%c pin=%u cycle_ticks=%u value=%hu default_value=%hu max_duration=%u": 55,
+            "config_spi oid=%c pin=%u cs_active_high=%c": 46,
+            "config_spi_shutdown oid=%c spi_oid=%c shutdown_msg=%*s": 41,
+            "config_spi_without_cs oid=%c": 45,
+            "config_stepper oid=%c step_pin=%c dir_pin=%c invert_step=%c step_pulse_ticks=%u": 25,
+            "config_thermocouple oid=%c spi_oid=%c thermocouple_type=%c": 48,
+            "config_tmcuart oid=%c rx_pin=%u pull_up=%c tx_pin=%u bit_time=%u": 64,
+            "config_trsync oid=%c": 32,
+            "debug_nop": 9,
+            "debug_ping data=%*s": 10,
+            "debug_read order=%c addr=%u": 12,
+            "debug_write order=%c addr=%u val=%u": 11,
+            "emergency_stop": 3,
+            "endstop_home oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u pin_value=%c trsync_oid=%c trigger_reason=%c": 27,
+            "endstop_query_state oid=%c": 26,
+            "finalize_config crc=%u": 6,
+            "get_clock": 5,
+            "get_config": 7,
+            "get_uptime": 4,
+            "i2c_modify_bits oid=%c reg=%*s clear_set_bits=%*s": 49,
+            "i2c_read oid=%c reg=%*s read_len=%u": 50,
+            "i2c_write oid=%c data=%*s": 51,
+            "identify offset=%u count=%c": 1,
+            "neopixel_send oid=%c": 65,
+            "neopixel_update oid=%c pos=%hu data=%*s": 66,
+            "query_adxl345 oid=%c clock=%u rest_ticks=%u": 58,
+            "query_adxl345_status oid=%c": 57,
+            "query_analog_in oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u min_value=%hu max_value=%hu range_check_count=%c": 39,
+            "query_counter oid=%c clock=%u poll_ticks=%u sample_ticks=%u": 68,
+            "query_fancheck oid=%c which_fan=%c": 13,
+            "query_hx711s oid=%c times_read=%hu": 33,
+            "query_mpu9250 oid=%c clock=%u rest_ticks=%u": 61,
+            "query_mpu9250_status oid=%c": 60,
+            "query_thermocouple oid=%c clock=%u rest_ticks=%u min_value=%u max_value=%u max_invalid_count=%c": 47,
+            "queue_digital_out oid=%c clock=%u on_ticks=%u": 17,
+            "queue_pwm_out oid=%c clock=%u value=%hu": 54,
+            "queue_step oid=%c interval=%u count=%hu add=%hi": 24,
+            "reset": 74,
+            "reset_step_clock oid=%c clock=%u": 22,
+            "run_dirzctl oid=%c direct=%c step_us=%u step_cnt=%u": 36,
+            "set_digital_out pin=%u value=%c": 15,
+            "set_digital_out_pwm_cycle oid=%c cycle_ticks=%u": 18,
+            "set_next_step_dir oid=%c dir=%c": 23,
+            "set_pwm_out pin=%u cycle_ticks=%u value=%hu": 53,
+            "spi_send oid=%c data=%*s": 42,
+            "spi_set_bus oid=%c spi_bus=%u mode=%u rate=%u": 44,
+            "spi_set_software_bus oid=%c miso_pin=%u mosi_pin=%u sclk_pin=%u mode=%u rate=%u": 56,
+            "spi_transfer oid=%c data=%*s": 43,
+            "stepper_get_position oid=%c": 21,
+            "stepper_stop_on_trigger oid=%c trsync_oid=%c": 20,
+            "tmcuart_send oid=%c write=%*s read=%c": 63,
+            "trsync_set_timeout oid=%c clock=%u": 30,
+            "trsync_start oid=%c report_clock=%u report_ticks=%u expire_reason=%c": 31,
+            "trsync_trigger oid=%c reason=%c": 29,
+            "update_digital_out oid=%c value=%c": 16
+          },
+          "responses": {
+            "adxl345_data oid=%c sequence=%hu data=%*s": -29,
+            "adxl345_status oid=%c clock=%u query_ticks=%u next_sequence=%hu buffered=%c fifo=%c limit_count=%hu": -30,
+            "analog_in_state oid=%c next_clock=%u value=%hu": 94,
+            "buttons_state oid=%c ack_count=%c state=%*s": -23,
+            "clock clock=%u": 81,
+            "config is_config=%c crc=%u is_shutdown=%c move_count=%hu": 82,
+            "counter_state oid=%c next_clock=%u count=%u count_clock=%u": -24,
+            "debug_dirzctl oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": 93,
+            "debug_hx711s oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u": 90,
+            "debug_result val=%u": 85,
+            "endstop_state oid=%c homing=%c next_clock=%u pin_value=%c": 88,
+            "fan_status oid=%c fan0_speed=%u fan1_speed=%u fan2_speed=%u fan3_speed=%u fan4_speed=%u": 86,
+            "i2c_read_response oid=%c response=%*s": -31,
+            "identify_response offset=%u data=%.*s": 0,
+            "is_shutdown static_string_id=%hu": 76,
+            "mpu9250_data oid=%c sequence=%hu data=%*s": -27,
+            "mpu9250_status oid=%c clock=%u query_ticks=%u next_sequence=%hu buffered=%c fifo=%u limit_count=%hu": -28,
+            "neopixel_result oid=%c success=%c": -25,
+            "pong data=%*s": 84,
+            "result_dirzctl oid=%c step=%u tick=%u": 92,
+            "result_hx711s oid=%c vd=%c it=%c tr=%hu nt=%u v0=%i v1=%i v2=%i v3=%i": 91,
+            "shutdown clock=%u static_string_id=%hu": 77,
+            "spi_transfer_response oid=%c response=%*s": 95,
+            "starting": 75,
+            "stats count=%u sum=%u sumsq=%u": 79,
+            "stepper_position oid=%c pos=%i": 87,
+            "thermocouple_result oid=%c next_clock=%u value=%u fault=%c": -32,
+            "tmcuart_response oid=%c read=%*s": -26,
+            "trsync_state oid=%c can_trigger=%c trigger_reason=%c clock=%u": 89,
+            "uptime high=%u clock=%u": 80
+          },
+          "enumerations": {
+            "i2c_bus": {
+              "i2c1_PA9_PA10": 5,
+              "i2c1_PB6_PB7": 0,
+              "i2c1_PB8_PB9": 1,
+              "i2c2_PB10_PB11": 3,
+              "i2c2_PB13_PB14": 4,
+              "i2c3_PB3_PB4": 2
+            },
+            "pin": {
+              "ADC_TEMPERATURE": 254,
+              "PA0": [
+                0,
+                16
+              ],
+              "PB0": [
+                16,
+                16
+              ],
+              "PC0": [
+                32,
+                16
+              ],
+              "PD0": [
+                48,
+                16
+              ],
+              "PF0": [
+                80,
+                16
+              ]
+            },
+            "spi_bus": {
+              "spi1": 1,
+              "spi1a": 2,
+              "spi2": 0,
+              "spi2a": 3
+            },
+            "static_string_id": {
+              "ADC out of range": 31,
+              "Already finalized": 12,
+              "Can not set soft pwm cycle ticks while updates pending": 21,
+              "Can't add signal that is already active": 26,
+              "Can't assign oid": 10,
+              "Can't reset time when stepper active": 23,
+              "Command parser error": 6,
+              "Command request": 7,
+              "Invalid PWM channel": 51,
+              "Invalid buttons retransmit count": 41,
+              "Invalid command": 4,
+              "Invalid count parameter": 24,
+              "Invalid move request size": 13,
+              "Invalid neopixel data_size": 40,
+              "Invalid neopixel update command": 39,
+              "Invalid oid type": 11,
+              "Invalid spi bus": 50,
+              "Invalid spi config": 32,
+              "Invalid thermocouple chip type": 34,
+              "Max of 4 Z AXIS": 30,
+              "Max of 4 hx711": 28,
+              "Max of 8 buttons": 43,
+              "Message encode error": 5,
+              "Missed scheduling of next digital out event": 22,
+              "Missed scheduling of next hard pwm event": 37,
+              "Move queue overflow": 14,
+              "Not a valid ADC pin": 47,
+              "Not a valid PWM pin": 53,
+              "Not a valid input pin": 44,
+              "Not an output pin": 45,
+              "PWM already programmed at different speed": 52,
+              "Rescheduled timer in the past": 46,
+              "Scheduled digital out event will exceed max_duration": 20,
+              "Scheduled pwm event will exceed max_duration": 36,
+              "Set button past maximum button count": 42,
+              "Set direct z ctl maximum count": 29,
+              "Set hx711 past maximum count": 27,
+              "Shutdown cleared when not shutdown": 2,
+              "Stepper too far in past": 25,
+              "The fan number is more than USR_EXTRAS_FAN_MAX": 18,
+              "Thermocouple reader fault": 33,
+              "Unsupported i2c bus": 49,
+              "alloc_chunk failed": 16,
+              "alloc_chunks failed": 15,
+              "args[1] is invalid": 17,
+              "config_reset only available when shutdown": 8,
+              "i2c timeout": 48,
+              "i2c_modify_bits: Odd number of bits!": 35,
+              "oids already allocated": 9,
+              "sentinel timer called": 3,
+              "tmcuart data too large": 38,
+              "update_digital_out not valid with active queue": 19
+            },
+            "thermocouple_type": {
+              "MAX31855": 0,
+              "MAX31856": 1,
+              "MAX31865": 2,
+              "MAX6675": 3
+            }
+          },
+          "output": {
+            "Timer too close": 78,
+            "allocMax=%u usedMax=%u": 83
+          },
+          "evidence_kind": "decoded embedded zlib JSON, not executed firmware",
+          "omitted_fields": [
+            "config.build_machine_uid"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/share/klipper/fw/K1/noz0_120_G30-noz0_003_000.bin",
+      "size": 31440,
+      "sha256": "31f56ce2577e099398875d30c6631ace817655f6f76311534ef0f47eab5657ae",
+      "first_16_bytes_hex": "00800020e1330008dd330008dd330008",
+      "public_identical": true,
+      "newer_identical": true,
+      "dictionaries": [
+        {
+          "file_offset_hex": "0x6878",
+          "compressed_size": 3013,
+          "decompressed_size": 8385,
+          "decompressed_sha256": "9c98aca771eb678a9a8b5cffd21463ec1710767854d1bdaa7301a7625ed5cf54",
+          "version": "1.3.0.40-5-g6977eaff-dirty-20230711_100254-ubuntu",
+          "build_versions": "gcc: (15:9-2019-q4-0ubuntu1) 9.2.1 20191025 (release) [ARM/arm-9-branch revision 277599] binutils: (2.34-4ubuntu1+13ubuntu1) 2.34",
+          "config": {
+            "ADC_MAX": 4095,
+            "CLOCK_FREQ": 120000000,
+            "INITIAL_PINS": "!PB5,!PB6,!PB7",
+            "MCU": "gd32f303xb",
+            "RECEIVE_WINDOW": 192,
+            "RESERVE_PINS_serial": "PA2,PA3",
+            "SERIAL_BAUD": 230400,
+            "STATS_SUMSQ_BASE": 256,
+            "STEPPER_BOTH_EDGE": 1
+          },
+          "commands": {
+            "add_dirzctl oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 49,
+            "add_hx711s oid=%c index=%c clk_pin=%u sdo_pin=%u": 46,
+            "add_pres_prtouch oid=%c index=%c clk_pin=%u sda_pin=%u": 38,
+            "add_step_prtouch oid=%c index=%c dir_pin=%u step_pin=%u dir_invert=%c step_invert=%c": 43,
+            "allocate_oids count=%c": 8,
+            "buttons_ack oid=%c count=%c": 72,
+            "buttons_add oid=%c pos=%c pin=%u pull_up=%c": 74,
+            "buttons_query oid=%c clock=%u rest_ticks=%u retransmit_count=%c invert=%c": 73,
+            "clear_shutdown": 2,
+            "config_adxl345 oid=%c spi_oid=%c": 64,
+            "config_analog_in oid=%c pin=%u": 52,
+            "config_buttons oid=%c button_count=%c": 75,
+            "config_counter oid=%c pin=%u pull_up=%c": 71,
+            "config_digital_out oid=%c pin=%u value=%c default_value=%c max_duration=%u": 19,
+            "config_dirzctl oid=%c z_count=%c": 50,
+            "config_endstop oid=%c pin=%c pull_up=%c": 28,
+            "config_fancheck oid=%c fan_num=%c fan0_pin=%c pull_up0=%c fan1_pin=%c pull_up1=%c fan2_pin=%c pull_up2=%c fan3_pin=%c pull_up3=%c fan4_pin=%c pull_up4=%c": 14,
+            "config_hx711s oid=%c hx711_count=%c": 47,
+            "config_neopixel oid=%c pin=%u data_size=%hu bit_max_ticks=%u reset_min_ticks=%u": 69,
+            "config_pres_prtouch oid=%c use_adc=%c pres_cnt=%c swap_pin=%u sys_time_duty=%u": 39,
+            "config_spi oid=%c pin=%u cs_active_high=%c": 58,
+            "config_spi_shutdown oid=%c spi_oid=%c shutdown_msg=%*s": 53,
+            "config_spi_without_cs oid=%c": 57,
+            "config_step_prtouch oid=%c step_cnt=%c swap_pin=%u sys_time_duty=%u": 44,
+            "config_stepper oid=%c step_pin=%c dir_pin=%c invert_step=%c step_pulse_ticks=%u": 25,
+            "config_thermocouple oid=%c spi_oid=%c thermocouple_type=%c": 60,
+            "config_tmcuart oid=%c rx_pin=%u pull_up=%c tx_pin=%u bit_time=%u": 66,
+            "config_trsync oid=%c": 32,
+            "deal_avgs_prtouch oid=%c base_cnt=%c": 35,
+            "debug_nop": 9,
+            "debug_ping data=%*s": 10,
+            "debug_read order=%c addr=%u": 12,
+            "debug_write order=%c addr=%u val=%u": 11,
+            "emergency_stop": 3,
+            "endstop_home oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u pin_value=%c trsync_oid=%c trigger_reason=%c": 27,
+            "endstop_query_state oid=%c": 26,
+            "finalize_config crc=%u": 6,
+            "get_clock": 5,
+            "get_config": 7,
+            "get_uptime": 4,
+            "identify offset=%u count=%c": 1,
+            "manual_get_pres oid=%c index=%c": 33,
+            "manual_get_steps oid=%c index=%c": 40,
+            "neopixel_send oid=%c": 67,
+            "neopixel_update oid=%c pos=%hu data=%*s": 68,
+            "query_adxl345 oid=%c clock=%u rest_ticks=%u": 63,
+            "query_adxl345_status oid=%c": 62,
+            "query_analog_in oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u min_value=%hu max_value=%hu range_check_count=%c": 51,
+            "query_counter oid=%c clock=%u poll_ticks=%u sample_ticks=%u": 70,
+            "query_fancheck oid=%c which_fan=%c": 13,
+            "query_hx711s oid=%c times_read=%hu": 45,
+            "query_thermocouple oid=%c clock=%u rest_ticks=%u min_value=%u max_value=%u max_invalid_count=%c": 59,
+            "queue_digital_out oid=%c clock=%u on_ticks=%u": 17,
+            "queue_step oid=%c interval=%u count=%hu add=%hi": 24,
+            "read_pres_prtouch oid=%c acq_ms=%u cnt=%u": 36,
+            "read_swap_prtouch oid=%c": 42,
+            "reset": 76,
+            "reset_step_clock oid=%c clock=%u": 22,
+            "run_dirzctl oid=%c direct=%c step_us=%u step_cnt=%u": 48,
+            "set_digital_out pin=%u value=%c": 15,
+            "set_digital_out_pwm_cycle oid=%c cycle_ticks=%u": 18,
+            "set_next_step_dir oid=%c dir=%c": 23,
+            "spi_send oid=%c data=%*s": 54,
+            "spi_set_bus oid=%c spi_bus=%u mode=%u rate=%u": 56,
+            "spi_set_software_bus oid=%c miso_pin=%u mosi_pin=%u sclk_pin=%u mode=%u rate=%u": 61,
+            "spi_transfer oid=%c data=%*s": 55,
+            "start_pres_prtouch oid=%c tri_dir=%c acq_ms=%c send_ms=%c need_cnt=%c tri_hftr_cut=%u tri_lftr_k1=%u min_hold=%u max_hold=%u": 34,
+            "start_step_prtouch oid=%c dir=%c send_ms=%c step_cnt=%u step_us=%u acc_ctl_cnt=%u low_spd_nul=%c send_step_duty=%c auto_rtn=%c": 41,
+            "stepper_get_position oid=%c": 21,
+            "stepper_stop_on_trigger oid=%c trsync_oid=%c": 20,
+            "tmcuart_send oid=%c write=%*s read=%c": 65,
+            "trsync_set_timeout oid=%c clock=%u": 30,
+            "trsync_start oid=%c report_clock=%u report_ticks=%u expire_reason=%c": 31,
+            "trsync_trigger oid=%c reason=%c": 29,
+            "update_digital_out oid=%c value=%c": 16,
+            "write_swap_prtouch oid=%c sta=%c": 37
+          },
+          "responses": {
+            "adxl345_data oid=%c sequence=%hu data=%*s": -19,
+            "adxl345_status oid=%c clock=%u query_ticks=%u next_sequence=%hu buffered=%c fifo=%c limit_count=%hu": -20,
+            "analog_in_state oid=%c next_clock=%u value=%hu": -23,
+            "buttons_state oid=%c ack_count=%c state=%*s": -15,
+            "clock clock=%u": 83,
+            "config is_config=%c crc=%u is_shutdown=%c move_count=%hu": 84,
+            "counter_state oid=%c next_clock=%u count=%u count_clock=%u": -16,
+            "debug_dirzctl oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -24,
+            "debug_hx711s oid=%c arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u": -27,
+            "debug_prtouch oid=%c version=%u arg[0]=%u arg[1]=%u arg[2]=%u arg[3]=%u arg[4]=%u arg[5]=%u": -28,
+            "debug_result val=%u": 87,
+            "endstop_state oid=%c homing=%c next_clock=%u pin_value=%c": 90,
+            "fan_status oid=%c fan0_speed=%u fan1_speed=%u fan2_speed=%u fan3_speed=%u fan4_speed=%u": 88,
+            "identify_response offset=%u data=%.*s": 0,
+            "is_shutdown static_string_id=%hu": 78,
+            "neopixel_result oid=%c success=%c": -17,
+            "pong data=%*s": 86,
+            "resault_manual_get_pres oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 94,
+            "resault_write_swap_prtouch oid=%c": -32,
+            "result_deal_avgs_prtouch oid=%c ch0=%i ch1=%i ch2=%i ch3=%i": 95,
+            "result_dirzctl oid=%c step=%u tick=%u": -25,
+            "result_hx711s oid=%c vd=%c it=%c tr=%hu nt=%u v0=%i v1=%i v2=%i v3=%i": -26,
+            "result_manual_get_steps oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -30,
+            "result_read_pres_prtouch oid=%c tick=%u ch0=%i ch1=%i ch2=%i ch3=%i": 93,
+            "result_read_swap_prtouch oid=%c sta=%c": -29,
+            "result_run_pres_prtouch oid=%c index=%c tri_time=%u tri_chs=%c buf_cnt=%u tick_0=%u ch0_0=%i ch1_0=%i ch2_0=%i ch3_0=%i tick_1=%u ch0_1=%i ch1_1=%i ch2_1=%i ch3_1=%i": 92,
+            "result_run_step_prtouch oid=%c index=%c tri_time=%u tick0=%u tick1=%u tick2=%u tick3=%u step0=%u step1=%u step2=%u step3=%u": -31,
+            "shutdown clock=%u static_string_id=%hu": 79,
+            "spi_transfer_response oid=%c response=%*s": -22,
+            "starting": 77,
+            "stats count=%u sum=%u sumsq=%u": 81,
+            "stepper_position oid=%c pos=%i": 89,
+            "thermocouple_result oid=%c next_clock=%u value=%u fault=%c": -21,
+            "tmcuart_response oid=%c read=%*s": -18,
+            "trsync_state oid=%c can_trigger=%c trigger_reason=%c clock=%u": 91,
+            "uptime high=%u clock=%u": 82
+          },
+          "enumerations": {
+            "pin": {
+              "ADC_TEMPERATURE": 254,
+              "PA0": [
+                0,
+                16
+              ],
+              "PB0": [
+                16,
+                16
+              ],
+              "PC0": [
+                32,
+                16
+              ]
+            },
+            "static_string_id": {
+              "ADC out of range": 31,
+              "Already finalized": 12,
+              "Can not set soft pwm cycle ticks while updates pending": 21,
+              "Can't add signal that is already active": 26,
+              "Can't assign oid": 10,
+              "Can't reset time when stepper active": 23,
+              "Command parser error": 6,
+              "Command request": 7,
+              "Invalid buttons retransmit count": 38,
+              "Invalid command": 4,
+              "Invalid count parameter": 24,
+              "Invalid move request size": 13,
+              "Invalid neopixel data_size": 37,
+              "Invalid neopixel update command": 36,
+              "Invalid oid type": 11,
+              "Invalid spi config": 32,
+              "Invalid thermocouple chip type": 34,
+              "Max of 4 Z AXIS": 30,
+              "Max of 4 hx711": 28,
+              "Max of 8 buttons": 40,
+              "Message encode error": 5,
+              "Missed scheduling of next digital out event": 22,
+              "Move queue overflow": 14,
+              "Not a valid ADC pin": 46,
+              "Not an input pin": 42,
+              "Rescheduled timer in the past": 45,
+              "Scheduled digital out event will exceed max_duration": 20,
+              "Set button past maximum button count": 39,
+              "Set direct z ctl maximum count": 29,
+              "Set hx711 past maximum count": 27,
+              "Shutdown cleared when not shutdown": 2,
+              "Stepper too far in past": 25,
+              "The fan number is more than USR_EXTRAS_FAN_MAX": 18,
+              "Thermocouple reader fault": 33,
+              "alloc_chunk failed": 16,
+              "alloc_chunks failed": 15,
+              "args[1] is invalid": 17,
+              "config_reset only available when shutdown": 8,
+              "gpio initialize fail": 44,
+              "not an output pin": 43,
+              "oids already allocated": 9,
+              "sentinel timer called": 3,
+              "tmcuart data too large": 35,
+              "update_digital_out not valid with active queue": 19,
+              "watchdog initialize fail": 41
+            },
+            "thermocouple_type": {
+              "MAX31855": 0,
+              "MAX31856": 1,
+              "MAX31865": 2,
+              "MAX6675": 3
+            }
+          },
+          "output": {
+            "Timer too close": 80,
+            "allocMax=%u usedMax=%u": 85
+          },
+          "evidence_kind": "decoded embedded zlib JSON, not executed firmware",
+          "omitted_fields": [
+            "config.build_machine_uid"
+          ]
+        }
+      ]
+    }
+  ],
+  "binary_comparison": [
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/bin/mcu_util",
+      "size": 11096,
+      "sha256": "d984f1a51ff9149a8971f9a3d3d0db13f81772c8122dd24b53b4d160f223cd03",
+      "newer_sha256": "d984f1a51ff9149a8971f9a3d3d0db13f81772c8122dd24b53b4d160f223cd03",
+      "newer_identical": true,
+      "elf_class": 1,
+      "elf_endianness": 1,
+      "elf_machine": 8
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/bin/cmd_mcu",
+      "size": 8536,
+      "sha256": "e2f7ae13b93ef00f1ee71a459dbb7bc79c7594b3fe9b0272aa658d755439265b",
+      "newer_sha256": "e2f7ae13b93ef00f1ee71a459dbb7bc79c7594b3fe9b0272aa658d755439265b",
+      "newer_identical": true,
+      "elf_class": 1,
+      "elf_endianness": 1,
+      "elf_machine": 8
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/bin/klipper_mcu",
+      "size": 46792,
+      "sha256": "9f5919b68f3f25353f8388ef2a9f9d16c1dd1288e687b035d4e25088d45e6441",
+      "newer_sha256": "9f5919b68f3f25353f8388ef2a9f9d16c1dd1288e687b035d4e25088d45e6441",
+      "newer_identical": true,
+      "elf_class": 1,
+      "elf_endianness": 1,
+      "elf_machine": 8
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/bin/cx_ai_middleware",
+      "size": 132256,
+      "sha256": "6869c019afe91f83bc4c0e20df575e5f53904ac2be27c893bbe4d08ea1f2129e",
+      "newer_sha256": "6869c019afe91f83bc4c0e20df575e5f53904ac2be27c893bbe4d08ea1f2129e",
+      "newer_identical": true,
+      "elf_class": 1,
+      "elf_endianness": 1,
+      "elf_machine": 8
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/bin/ai_capture",
+      "size": 6480,
+      "sha256": "d97ba2ca53e3e4c4406386ba6ac50cb3ea79868981d8cdca39624da18679d2af",
+      "newer_sha256": "d97ba2ca53e3e4c4406386ba6ac50cb3ea79868981d8cdca39624da18679d2af",
+      "newer_identical": true,
+      "elf_class": 1,
+      "elf_endianness": 1,
+      "elf_machine": 8
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/bin/ai_engine",
+      "size": 9424,
+      "sha256": "f5a5746274fe0669ba71664a64cc9e087112c046ffc44684c7b1deabd25c529f",
+      "newer_sha256": "23f37b501eb7629c0b2a15c7ebfcb63b01578a0094ded2d071203fbb0d4281d8",
+      "newer_identical": false,
+      "elf_class": 1,
+      "elf_endianness": 1,
+      "elf_machine": 8
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/bin/lidarCalib",
+      "size": 48304,
+      "sha256": "c82abd048d64a9e06d12cc3667c589805122917cff500fef776d7b23483c7d9e",
+      "newer_sha256": "a01577ec846f4321d0d6843e3ef1d48d2d8e75256c77dfc30d49a5cefd0f866a",
+      "newer_identical": false,
+      "elf_class": 1,
+      "elf_endianness": 1,
+      "elf_machine": 8
+    },
+    {
+      "path": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/bin/laser_ota_util",
+      "size": 29000,
+      "sha256": "d9e59c3ae903fee511c0debb0dcfbe10a4bdc3ba9e1d1f103f01686defe90c8d",
+      "newer_sha256": "d9e59c3ae903fee511c0debb0dcfbe10a4bdc3ba9e1d1f103f01686defe90c8d",
+      "newer_identical": true,
+      "elf_class": 1,
+      "elf_endianness": 1,
+      "elf_machine": 8
+    }
+  ],
+  "ai_operation_candidates": [
+    {
+      "file_offset_hex": "0x16404",
+      "text": "/dev/serial/by-id/creality-laser",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x166d8",
+      "text": "lidarCalib %s %s",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17728",
+      "text": "open_flow",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17734",
+      "text": "close_flow",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17740",
+      "text": "get_point_cloud",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17750",
+      "text": "get_level_value",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17760",
+      "text": "set_point_cloud_level",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17778",
+      "text": "get_point_cloud_level",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17790",
+      "text": "module_restart",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x177a0",
+      "text": "set_laser_open",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x177b0",
+      "text": "set_laser_close",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x177c0",
+      "text": "set_fill_light_open",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x177d4",
+      "text": "set_fill_light_close",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x177ec",
+      "text": "create_ir_image",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x177fc",
+      "text": "get_an_ir_image",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x1780c",
+      "text": "get_flow_detection",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17820",
+      "text": "get_select_line",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17830",
+      "text": "set_laser_cali_step",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17844",
+      "text": "set_laser_coor",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17854",
+      "text": "get_laser_coor",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17864",
+      "text": "get_first_floor_detect",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x1787c",
+      "text": "get_laser_exposure",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17890",
+      "text": "set_laser_exposure",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x178a4",
+      "text": "get_laser_gain",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x178b4",
+      "text": "set_laser_gain",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x178c4",
+      "text": "set_laser_point_cloud_mode",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x178e0",
+      "text": "set_laser_roi_area",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x178f4",
+      "text": "set_take_over_model",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17908",
+      "text": "get_laser_offset",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x1791c",
+      "text": "get_laser_offset_0.2mm",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17934",
+      "text": "get_flow_detection_new",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x1794c",
+      "text": "get_first_floor_detect_new",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17968",
+      "text": "get_laser_auto_test_result",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17984",
+      "text": "get_laser_version",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17998",
+      "text": "get_laser_offset_two_point",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x179b4",
+      "text": "get_laser_offset_0.2mm_new",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    },
+    {
+      "file_offset_hex": "0x17ae0",
+      "text": "/tmp/ai_server_uds",
+      "evidence_kind": "string-only; dispatch and schemas unverified"
+    }
+  ],
+  "source_proven_ubus_calls": [
+    {
+      "object": "laser",
+      "method": "set_state",
+      "payload": {
+        "laser_plugged": 1
+      },
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/bin/laser_status.sh",
+      "line": 56,
+      "condition": "add event and report branch"
+    },
+    {
+      "object": "laser",
+      "method": "set_state",
+      "payload": {
+        "laser_plugged": 0
+      },
+      "source": "C:/Users/db524/Documents/Codex/2026-08-16/i-w/Creality-K1-Maxout/dumps/active-1.3.3.46/rootfs/usr/bin/laser_status.sh",
+      "line": 84,
+      "condition": "remove event"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "IF-01",
+      "topic": "AI local socket framing, dispatch and request/response schemas",
+      "status": "unresolved",
+      "evidence_boundary": "cx_ai_middleware string /tmp/ai_server_uds at 0x17ae0 and candidate operations are not complete semantic recovery",
+      "next_offline_evidence": "Offline disassembly of localSocket and LaserAiServer read/parse/dispatch/write functions; trace each method table entry and serialization bounds"
+    },
+    {
+      "id": "IF-02",
+      "topic": "Laser UBUS provider full policy",
+      "status": "partial",
+      "evidence_boundary": "laser_status.sh:56,84 proves set_state laser_plugged integer calls only",
+      "next_offline_evidence": "Locate provider registration and blobmsg policy tables in master/app service; distinguish state publisher and subscriber"
+    },
+    {
+      "id": "IF-03",
+      "topic": "LiDAR serial and laser OTA protocol",
+      "status": "partial",
+      "evidence_boundary": "udev rules and laser_status.sh identify serial alias, invocation, startup flag and return convention",
+      "next_offline_evidence": "Recover LaserDrive and laser_ota_util packet layout, checksum, model checks, erase ranges, transfer acknowledgements and signature policy by static analysis"
+    },
+    {
+      "id": "IF-04",
+      "topic": "MCU bootloader flashing protocol and write boundaries",
+      "status": "partial",
+      "evidence_boundary": "S13mcu_update invocation and image selection recovered; application dictionaries are a separate protocol",
+      "next_offline_evidence": "Statically analyze mcu_util handshake/update state machine plus matching bootloaders; recover addresses, alignment, CRC/signature handling, retry and interruption behavior"
+    },
+    {
+      "id": "IF-05",
+      "topic": "Native prtouch wrappers and compiled helpers",
+      "status": "partial",
+      "evidence_boundary": "prtouch_v2.py:6-17 selects native wrappers; adjacent readable source is not sufficient",
+      "next_offline_evidence": "Analyze both MIPS CPython 3.8 wrappers and c_helper exports/call sites, establish ABI and semantic source correspondence"
+    },
+    {
+      "id": "IF-06",
+      "topic": "Exact source revision and reproducible builds",
+      "status": "partial",
+      "evidence_boundary": "110/119 installed .py files identical to public source; all seven same-name MCU payloads byte-identical across public/A/B",
+      "next_offline_evidence": "Resolve recorded dirty revision histories/build flags against authoritative source; reproduce firmware and native modules in isolated build environment, without executing shipped vendor code"
+    },
+    {
+      "id": "IF-07",
+      "topic": "Installed bytecode/source consistency",
+      "status": "unresolved",
+      "evidence_boundary": ".py comparison only; deployed import choice and .pyc bodies not checked",
+      "next_offline_evidence": "Parse Python 3.8 pyc headers and code objects offline with a compatible static parser; compare code/source without vendor imports"
+    },
+    {
+      "id": "IF-08",
+      "topic": "AI detector modes, results and shared-library behavior",
+      "status": "unresolved",
+      "evidence_boundary": "ai_engine changes A/B while middleware and ai_capture do not",
+      "next_offline_evidence": "Trace imported ai_engine_read_write and model/library resources; recover mode/result ABI and decision paths without reading user images or calibration"
+    },
+    {
+      "id": "IF-09",
+      "topic": "Native app/master/web HTTP and WebSocket API schemas",
+      "status": "unresolved",
+      "evidence_boundary": "Not established by Klippy local socket audit; no complete native-service call graph recovered in this pass",
+      "next_offline_evidence": "Offline service/frontend route-to-handler traces and schema extraction; do not claim an HTTP API from bare strings"
+    },
+    {
+      "id": "IF-10",
+      "topic": "Runtime availability, MCU installed state and update safety",
+      "status": "not-tested-by-design",
+      "evidence_boundary": "Offline packaged code cannot prove activation or installed image state",
+      "next_offline_evidence": "Outside this authorization: device execution/hardware testing would require separate scope and safe procedure"
+    },
+    {
+      "id": "IF-11",
+      "topic": "get_cx_fan_status callback compatibility",
+      "status": "static-inconsistency",
+      "evidence_boundary": "fan_feedback.py:51-52,68-69 callback has no request argument and does not send output; dispatcher passes request",
+      "next_offline_evidence": "Static trace alternate registration/adapter paths; isolated source-derived test only if separately authorized"
+    },
+    {
+      "id": "IF-12",
+      "topic": "Report-file consumer and concurrency semantics",
+      "status": "partial",
+      "evidence_boundary": "extras/tool.py:5-31 writes pipe.json regular file under connectivity/emptiness gates",
+      "next_offline_evidence": "Identify native consumer, ownership and atomicity/locking guarantees by static source/disassembly; do not inspect stored device report content"
+    }
+  ],
+  "claim_limits": [
+    "Packaged image identity is not proof of installed MCU contents",
+    "Parsed dictionaries recover declared IDs/types, not electrical or implementation safety",
+    "Binary operation strings are not proven IPC methods",
+    "No live endpoint inventory or HTTP/WebSocket protocol recovery claimed",
+    "No reproducible build claimed"
+  ]
+}

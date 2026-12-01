@@ -1,0 +1,1545 @@
+{
+  "schema_version": 1,
+  "scope": "Offline semantic review of saved web-server and app-server artifacts. Inventories are bounded to selected functions, not exhaustive executable coverage.",
+  "evidence_kind": "Static pseudocode, structured function/classification tables, export logs, selected read-only ELF bytes",
+  "safety": {
+    "printer_communication": false,
+    "vendor_code_execution": false,
+    "rea_session_modified": false,
+    "identity_calibration_private_backups_read": false,
+    "user_configuration_read": false,
+    "credential_values_included": false
+  },
+  "anchor_convention": {
+    "W": "evidence/native/web-server-decompiled.c",
+    "A": "evidence/native/app-server-decompiled.c",
+    "lines": "1-based inclusive; address is native exported function entrypoint"
+  },
+  "classification_source": "evidence/firmware-classification.json",
+  "gaps": [
+    {
+      "id": "NET-01",
+      "boundary": "web-ui-authorization",
+      "status": "candidate",
+      "observation": "No caller or Origin gate shown in reviewed HTTP preprocessor and WS open/message/parser chain. Library/global/proxy enforcement and effective exposure unresolved.",
+      "anchors": [
+        "W:30207-30314@0x00460fdc",
+        "W:57918-58011@0x004932dc/0x004935e8",
+        "W:273-428@0x0040d4e8"
+      ],
+      "next_offline_action": "Recover libhv handshake and global/proxy policy from permitted saved code; do not probe printer.",
+      "validated_vulnerability": false
+    },
+    {
+      "id": "NET-02",
+      "boundary": "fixed-login-result",
+      "status": "static_property_confirmed_security_impact_candidate",
+      "observation": "Login compares against compiled fixed strings and returns a compiled fixed result; values omitted. No recovered enforcement linkage.",
+      "anchors": [
+        "W:30753-30806@0x004626a0",
+        "W:63338-63340@0x0049c640"
+      ],
+      "next_offline_action": "Trace consumers of the result and endpoint policy offline without reproducing credential literals.",
+      "validated_vulnerability": false
+    },
+    {
+      "id": "NET-03",
+      "boundary": "http-upload-framing-path",
+      "status": "candidate",
+      "observation": "Length-delimited chunk searched as C strings; computed write lengths used. State-6 destination initialization missing.",
+      "anchors": [
+        "W:30824-31085@0x00462c40",
+        "W:30887-30944",
+        "W:31022-31023"
+      ],
+      "next_offline_action": "Recover state-6 native continuation, destination checks, chunk limits, and write parameter contracts.",
+      "validated_vulnerability": false
+    },
+    {
+      "id": "NET-04",
+      "boundary": "file-containment-and-operation-results",
+      "status": "candidate",
+      "observation": "Prefix root comparisons precede remove/rename; app rename rejects slash in new name. Canonical containment and result checking incomplete. HTTP download extracts final-slash suffix rather than using unrestricted path.",
+      "anchors": [
+        "W:9413-9424@0x0042dee8",
+        "W:9487-9498@0x0042dee8",
+        "W:31086-31179",
+        "A:11258-11389@0x00424350",
+        "A:11581-11636@0x00424350"
+      ],
+      "next_offline_action": "Recover immutable root construction, decoding/canonicalization policy, links and invalid-type branches; do not inspect user configuration.",
+      "validated_vulnerability": false
+    },
+    {
+      "id": "NET-05",
+      "boundary": "download-and-cloud-http-tls",
+      "status": "static_property_confirmed_security_impact_candidate",
+      "observation": "Downloader passes zero to curl options 0x40 and 0x51, conventionally peer/host verification; HTTPS API branch also disables peer verification. No hostile-peer test performed. Other generic SDK code has conditional verification branches.",
+      "anchors": [
+        "A:2913-2914@0x00411fc8",
+        "A:6037-6042@0x0041939c",
+        "A:59535-59541@0x004913c4"
+      ],
+      "next_offline_action": "Bind deployed curl ABI and path selection offline; do not generalize policy to every SDK.",
+      "validated_vulnerability": false
+    },
+    {
+      "id": "NET-06",
+      "boundary": "download-response-filename-shell",
+      "status": "candidate",
+      "observation": "Response filename is plus/percent-decoded and later participates in mv command construction dispatched through popen. CRC64 comparison follows shell command. Exact operands/escaping unresolved.",
+      "anchors": [
+        "A:2547-2594@0x0041133c",
+        "A:2741-2794@0x0041166c",
+        "A:2981-3016@0x00411fc8",
+        "A:3026-3061@0x00411fc8",
+        "A:40938-40958@0x00470cac"
+      ],
+      "next_offline_action": "Recover native C++ hidden arguments, escaping, filename restrictions and header control. No payload or vendor execution authorized.",
+      "validated_vulnerability": false
+    },
+    {
+      "id": "NET-07",
+      "boundary": "credential-setting-string-copy",
+      "status": "candidate",
+      "observation": "Full token/jwtToken JSON string lengths copied after clearing adjacent 0x100-byte manager regions at +0xd94 and +0xe94; no local clamp shown. Field values excluded.",
+      "anchors": [
+        "A:10182-10206@0x00424350",
+        "A:10208-10232@0x00424350"
+      ],
+      "next_offline_action": "Confirm native memcpy arguments, allocation/layout and upstream MQTT/JSON length limits offline.",
+      "validated_vulnerability": false
+    },
+    {
+      "id": "NET-08",
+      "boundary": "message-header-length-and-stack",
+      "status": "candidate",
+      "observation": "MQTT payload length sizes stack allocation; header parsing derives stack lengths from delimiters including a closing-quote pointer without a shown null check. String-based curl response append also needs callback-contract review.",
+      "anchors": [
+        "A:31193-31197@0x00458210",
+        "A:2690-2714@0x0041166c",
+        "A:2756-2767@0x0041166c",
+        "A:7617-7623@0x0041f088"
+      ],
+      "next_offline_action": "Recover Paho/curl limits, NUL-termination contracts, native integer types and stack bounds.",
+      "validated_vulnerability": false
+    },
+    {
+      "id": "NET-09",
+      "boundary": "cloud-broker-trust",
+      "status": "unresolved",
+      "observation": "Subscriptions and callback dispatch recovered; exact credential/TLS connect-options mapping, selected broker and broker publish ACL unknown. No per-command auth gate shown in reviewed JSON parser.",
+      "anchors": [
+        "A:31221-31285@0x004587b0",
+        "A:31532-31579@0x00459660",
+        "A:31617-31652@0x00459abc",
+        "A:12388-12492@0x0042de74",
+        "A:15961-16050@0x00437b94"
+      ],
+      "next_offline_action": "Recover connect-options layout and immutable profile-selection code; require redacted broker-policy evidence rather than connecting.",
+      "validated_vulnerability": false
+    },
+    {
+      "id": "NET-10",
+      "boundary": "gcode-update-ipc-authority",
+      "status": "partially_recovered",
+      "observation": "App G-code/control and update protobuf packing to SysV msgsnd recovered. Web bodies end early. Receiving authorization, publisher verification and hardware effects not established.",
+      "anchors": [
+        "W:9191-9216@0x0042ce30",
+        "W:10233-10299@0x00432898/0x00432bac",
+        "A:10654-10694@0x00424350",
+        "A:11970-12013@0x00424350",
+        "A:10766-10835@0x00424350",
+        "A:34112-34199@0x0045f6f0",
+        "A:40396-40434@0x0046f5c0"
+      ],
+      "next_offline_action": "Recover selected web continuations and receiving IPC dispatch, authorization and signature verification; keep hardware validation separate.",
+      "validated_vulnerability": false
+    },
+    {
+      "id": "NET-11",
+      "boundary": "sensitive-message-logging",
+      "status": "candidate",
+      "observation": "Compiled logging branches format credential-bearing fields or whole messages. Runtime logs and credential values not inspected; actual leak/access not established.",
+      "anchors": [
+        "A:10189-10225@0x00424350",
+        "W:57990-58003@0x004935e8"
+      ],
+      "next_offline_action": "Recover redaction/default level/storage/access policy from permitted immutable code, not credential-bearing runtime logs.",
+      "validated_vulnerability": false
+    },
+    {
+      "id": "NET-12",
+      "boundary": "native-coverage-and-library-boundary",
+      "status": "coverage_limitation",
+      "observation": "All listed functions report decompiled but selected bodies terminate after setup; exports contain bad-instruction truncation. HTTP upload destination/download stream and some G-code/updater effects unresolved.",
+      "anchors": [
+        "W:30811-30820@0x00462914",
+        "W:31022-31023@0x00462c40",
+        "W:31254-31261@0x0046433c",
+        "A:11707-11712@0x00424350"
+      ],
+      "next_offline_action": "Repair only selected native boundaries offline with saved ELF; preserve warnings and leave parent REA session untouched.",
+      "validated_vulnerability": false
+    }
+  ],
+  "gate_status": {
+    "artifact_identity": "Saved ELF hashes recomputed and matched classification; previous live binding inherited, not refreshed",
+    "parsed": "Selected exports/tables/logs and selected ELF strings",
+    "semantically_traced": "Registration, web JSON dispatch, MQTT callback/JSON dispatch, selected file operations, app print/update IPC",
+    "runtime_observed": "not performed",
+    "vendor_execution": "not performed",
+    "hardware_verified": "not performed"
+  },
+  "limitations": [
+    "Zero export log errors and all decompiled entries do not establish full semantic coverage.",
+    "Auto-discovered function bodies can end before consequential handoffs.",
+    "No runtime exploitability or universal absence of authentication established.",
+    "Recognition of token field names is not evidence of an authorization comparison.",
+    "No unsolicited live follow-up authorized."
+  ],
+  "sources": [
+    {
+      "service": "web-server",
+      "binary": "dumps/active-1.3.3.46/rootfs/usr/bin/web-server",
+      "sha256": "51dc15d25e26c73a8dd109bef2548e17439f45fd4b485c99198ffd45cedae21e",
+      "pseudocode": "evidence/native/web-server-decompiled.c",
+      "pseudocode_sha256": "325130a98dad01de3d62d1242df161d54302a0333983388582fd13b005ff5208",
+      "pseudocode_lines": 78455,
+      "function_table": "evidence/native/web-server-functions.tsv",
+      "function_count": 4061,
+      "decompiled_count": 4061,
+      "log": "evidence/native/web-server-ghidra.log",
+      "log_error_lines": 0,
+      "halt_baddata_occurrences": 8
+    },
+    {
+      "service": "app-server",
+      "binary": "dumps/active-1.3.3.46/rootfs/usr/bin/app-server",
+      "sha256": "237369f4246b054f60023c186e6dea98ab0ce5bf2d238d40571ec874cb1ee230",
+      "pseudocode": "evidence/native/app-server-decompiled.c",
+      "pseudocode_sha256": "631e499f0f09521e81ea8deb237e5141c367f3ec480891e4910d44d680cf3d69",
+      "pseudocode_lines": 71105,
+      "function_table": "evidence/native/app-server-functions.tsv",
+      "function_count": 2044,
+      "decompiled_count": 2044,
+      "log": "evidence/native/app-server-ghidra.log",
+      "log_error_lines": 0,
+      "halt_baddata_occurrences": 10
+    }
+  ],
+  "web_http_routes": [
+    {
+      "method": "GET",
+      "path": "/ping",
+      "registration_line": 63264,
+      "handler_address": null,
+      "handler_status": "closure; exact capture/invoke recovery incomplete",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/data",
+      "registration_line": 63268,
+      "handler_address": null,
+      "handler_status": "closure; exact capture/invoke recovery incomplete",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/html/index.html",
+      "registration_line": 63272,
+      "handler_address": null,
+      "handler_status": "closure; exact capture/invoke recovery incomplete",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/paths",
+      "registration_line": 63276,
+      "handler_address": null,
+      "handler_status": "closure; exact capture/invoke recovery incomplete",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/get",
+      "registration_line": 63280,
+      "handler_address": null,
+      "handler_status": "closure; exact capture/invoke recovery incomplete",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/service",
+      "registration_line": 63284,
+      "handler_address": null,
+      "handler_status": "closure; exact capture/invoke recovery incomplete",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "POST",
+      "path": "/echo",
+      "registration_line": 63288,
+      "handler_address": null,
+      "handler_status": "closure; exact capture/invoke recovery incomplete",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/wildcard*",
+      "registration_line": 63292,
+      "handler_address": null,
+      "handler_status": "closure; exact capture/invoke recovery incomplete",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/async",
+      "registration_line": 63296,
+      "handler_address": null,
+      "handler_status": "closure; exact capture/invoke recovery incomplete",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/www.*",
+      "registration_line": 63300,
+      "handler_address": null,
+      "handler_status": "closure; exact capture/invoke recovery incomplete",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/sleep",
+      "registration_line": 63304,
+      "handler_address": "0x00461648",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/setTimeout",
+      "registration_line": 63308,
+      "handler_address": "0x00461ae0",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/query",
+      "registration_line": 63312,
+      "handler_address": "0x00461d40",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "POST",
+      "path": "/kv",
+      "registration_line": 63316,
+      "handler_address": "0x00461e60",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "POST",
+      "path": "/json",
+      "registration_line": 63320,
+      "handler_address": "0x00461f74",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "POST",
+      "path": "/form",
+      "registration_line": 63324,
+      "handler_address": "0x00462168",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "POST",
+      "path": "/test",
+      "registration_line": 63328,
+      "handler_address": "0x004622f8",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "POST",
+      "path": "/grpc",
+      "registration_line": 63332,
+      "handler_address": "0x0046227c",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/group/:group_name/user/:user_id",
+      "registration_line": 63336,
+      "handler_address": "0x00462524",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "POST",
+      "path": "/login",
+      "registration_line": 63340,
+      "handler_address": "0x004626a0",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "POST",
+      "path": "/upload",
+      "registration_line": 63344,
+      "handler_address": "0x00462914",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "POST",
+      "path": "/upload/{filename}",
+      "registration_line": 63348,
+      "handler_address": "0x00462c40",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": true
+    },
+    {
+      "method": "GET",
+      "path": "/downloads/video/{filename}",
+      "registration_line": 63352,
+      "handler_address": "0x00463e24",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/downloads/gcode/{filename}",
+      "registration_line": 63356,
+      "handler_address": "0x004640b0",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/sse",
+      "registration_line": 63360,
+      "handler_address": "0x00464e40",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    },
+    {
+      "method": "GET",
+      "path": "/info",
+      "registration_line": 63364,
+      "handler_address": "0x00464f20",
+      "handler_status": "direct function reference",
+      "streaming_parser_callback": false
+    }
+  ],
+  "web_commands": [
+    {
+      "property": "fan",
+      "method": "set",
+      "handler_address": "0x0042b818",
+      "registration_line": 1038,
+      "handler_export_lines": [
+        8899,
+        8925
+      ]
+    },
+    {
+      "property": "fanCase",
+      "method": "set",
+      "handler_address": "0x0042bac8",
+      "registration_line": 1051,
+      "handler_export_lines": [
+        8926,
+        8952
+      ]
+    },
+    {
+      "property": "fanAuxiliary",
+      "method": "set",
+      "handler_address": "0x0042bd78",
+      "registration_line": 1064,
+      "handler_export_lines": [
+        8953,
+        8979
+      ]
+    },
+    {
+      "property": "nozzleTempControl",
+      "method": "set",
+      "handler_address": "0x0042c028",
+      "registration_line": 1077,
+      "handler_export_lines": [
+        8980,
+        9006
+      ]
+    },
+    {
+      "property": "bedTempControl",
+      "method": "set",
+      "handler_address": "0x0042c2b0",
+      "registration_line": 1090,
+      "handler_export_lines": [
+        9007,
+        9109
+      ]
+    },
+    {
+      "property": "stop",
+      "method": "set",
+      "handler_address": "0x0042c704",
+      "registration_line": 1103,
+      "handler_export_lines": [
+        9110,
+        9136
+      ]
+    },
+    {
+      "property": "pause",
+      "method": "set",
+      "handler_address": "0x0042c968",
+      "registration_line": 1116,
+      "handler_export_lines": [
+        9137,
+        9163
+      ]
+    },
+    {
+      "property": "repoPlrStatus",
+      "method": "set",
+      "handler_address": "0x0042cbcc",
+      "registration_line": 1129,
+      "handler_export_lines": [
+        9164,
+        9190
+      ]
+    },
+    {
+      "property": "gcodeCmd",
+      "method": "set",
+      "handler_address": "0x0042ce30",
+      "registration_line": 1142,
+      "handler_export_lines": [
+        9191,
+        9220
+      ]
+    },
+    {
+      "property": "setFeedratePct",
+      "method": "set",
+      "handler_address": "0x0042d0f0",
+      "registration_line": 1155,
+      "handler_export_lines": [
+        9221,
+        9234
+      ]
+    },
+    {
+      "property": "setFlowratePct",
+      "method": "set",
+      "handler_address": "0x0042d44c",
+      "registration_line": 1168,
+      "handler_export_lines": [
+        9235,
+        9248
+      ]
+    },
+    {
+      "property": "setPosition",
+      "method": "set",
+      "handler_address": "0x0042d704",
+      "registration_line": 1181,
+      "handler_export_lines": [
+        9249,
+        9278
+      ]
+    },
+    {
+      "property": "autohome",
+      "method": "set",
+      "handler_address": "0x0042d9c4",
+      "registration_line": 1194,
+      "handler_export_lines": [
+        9279,
+        9308
+      ]
+    },
+    {
+      "property": "opGcodeFile",
+      "method": "set",
+      "handler_address": "0x0042dee8",
+      "registration_line": 1207,
+      "handler_export_lines": [
+        9336,
+        9525
+      ]
+    },
+    {
+      "property": "enableSelfTest",
+      "method": "set",
+      "handler_address": "0x0042dc84",
+      "registration_line": 1220,
+      "handler_export_lines": [
+        9309,
+        9335
+      ]
+    },
+    {
+      "property": "setZOffset",
+      "method": "set",
+      "handler_address": "0x0042ea50",
+      "registration_line": 1233,
+      "handler_export_lines": [
+        9526,
+        9555
+      ]
+    },
+    {
+      "property": "motorLock",
+      "method": "set",
+      "handler_address": "0x0042ed10",
+      "registration_line": 1246,
+      "handler_export_lines": [
+        9556,
+        9582
+      ]
+    },
+    {
+      "property": "heatersOff",
+      "method": "set",
+      "handler_address": "0x0042ef74",
+      "registration_line": 1259,
+      "handler_export_lines": [
+        9583,
+        9609
+      ]
+    },
+    {
+      "property": "velocityLimits",
+      "method": "set",
+      "handler_address": "0x0042f1d8",
+      "registration_line": 1272,
+      "handler_export_lines": [
+        9610,
+        9636
+      ]
+    },
+    {
+      "property": "accelerationLimits",
+      "method": "set",
+      "handler_address": "0x0042f488",
+      "registration_line": 1285,
+      "handler_export_lines": [
+        9637,
+        9663
+      ]
+    },
+    {
+      "property": "cornerVelocityLimits",
+      "method": "set",
+      "handler_address": "0x0042f738",
+      "registration_line": 1298,
+      "handler_export_lines": [
+        9664,
+        9690
+      ]
+    },
+    {
+      "property": "accelToDecelLimits",
+      "method": "set",
+      "handler_address": "0x0042f9e8",
+      "registration_line": 1311,
+      "handler_export_lines": [
+        9691,
+        9717
+      ]
+    },
+    {
+      "property": "pressureAdvance",
+      "method": "set",
+      "handler_address": "0x0042fc98",
+      "registration_line": 1324,
+      "handler_export_lines": [
+        9718,
+        9747
+      ]
+    },
+    {
+      "property": "smoothTime",
+      "method": "set",
+      "handler_address": "0x0042ff58",
+      "registration_line": 1337,
+      "handler_export_lines": [
+        9748,
+        9777
+      ]
+    },
+    {
+      "property": "videoElapse",
+      "method": "set",
+      "handler_address": "0x00430218",
+      "registration_line": 1350,
+      "handler_export_lines": [
+        9778,
+        9804
+      ]
+    },
+    {
+      "property": "nozzleMoveSnapshot",
+      "method": "set",
+      "handler_address": "0x0043047c",
+      "registration_line": 1363,
+      "handler_export_lines": [
+        9805,
+        9831
+      ]
+    },
+    {
+      "property": "videoElapseFrame",
+      "method": "set",
+      "handler_address": "0x004306e0",
+      "registration_line": 1376,
+      "handler_export_lines": [
+        9832,
+        9858
+      ]
+    },
+    {
+      "property": "videoElapseInterval",
+      "method": "set",
+      "handler_address": "0x00430944",
+      "registration_line": 1389,
+      "handler_export_lines": [
+        9859,
+        9885
+      ]
+    },
+    {
+      "property": "bedTempAutoPid",
+      "method": "set",
+      "handler_address": "0x00430ba8",
+      "registration_line": 1402,
+      "handler_export_lines": [
+        9886,
+        9912
+      ]
+    },
+    {
+      "property": "nozzleTempAutoPid",
+      "method": "set",
+      "handler_address": "0x00430e0c",
+      "registration_line": 1415,
+      "handler_export_lines": [
+        9913,
+        9939
+      ]
+    },
+    {
+      "property": "startAutoPid",
+      "method": "set",
+      "handler_address": "0x00431070",
+      "registration_line": 1428,
+      "handler_export_lines": [
+        9940,
+        9966
+      ]
+    },
+    {
+      "property": "materialDetect",
+      "method": "set",
+      "handler_address": "0x004312d4",
+      "registration_line": 1441,
+      "handler_export_lines": [
+        9967,
+        9993
+      ]
+    },
+    {
+      "property": "powerLossSw",
+      "method": "set",
+      "handler_address": "0x00431584",
+      "registration_line": 1454,
+      "handler_export_lines": [
+        9994,
+        10020
+      ]
+    },
+    {
+      "property": "resonanceTest",
+      "method": "set",
+      "handler_address": "0x0043177c",
+      "registration_line": 1467,
+      "handler_export_lines": [
+        10021,
+        10050
+      ]
+    },
+    {
+      "property": "manualLevel",
+      "method": "set",
+      "handler_address": "0x00431a3c",
+      "registration_line": 1480,
+      "handler_export_lines": [
+        10051,
+        10080
+      ]
+    },
+    {
+      "property": "autoLevel",
+      "method": "set",
+      "handler_address": "0x00431cfc",
+      "registration_line": 1493,
+      "handler_export_lines": [
+        10081,
+        10107
+      ]
+    },
+    {
+      "property": "restartKlipper",
+      "method": "set",
+      "handler_address": "0x00431f60",
+      "registration_line": 1506,
+      "handler_export_lines": [
+        10108,
+        10134
+      ]
+    },
+    {
+      "property": "restartFirmware",
+      "method": "set",
+      "handler_address": "0x004321c4",
+      "registration_line": 1519,
+      "handler_export_lines": [
+        10135,
+        10161
+      ]
+    },
+    {
+      "property": "resetSystem",
+      "method": "set",
+      "handler_address": "0x00432428",
+      "registration_line": 1532,
+      "handler_export_lines": [
+        10162,
+        10188
+      ]
+    },
+    {
+      "property": "exportLog",
+      "method": "set",
+      "handler_address": "0x0043268c",
+      "registration_line": 1545,
+      "handler_export_lines": [
+        10189,
+        10232
+      ]
+    },
+    {
+      "property": "linuxUpgrade",
+      "method": "set",
+      "handler_address": "0x00432898",
+      "registration_line": 1558,
+      "handler_export_lines": [
+        10233,
+        10273
+      ]
+    },
+    {
+      "property": "mcuUpgrade",
+      "method": "set",
+      "handler_address": "0x00432bac",
+      "registration_line": 1571,
+      "handler_export_lines": [
+        10274,
+        10303
+      ]
+    },
+    {
+      "property": "lightSw",
+      "method": "set",
+      "handler_address": "0x00432ea0",
+      "registration_line": 1584,
+      "handler_export_lines": [
+        10304,
+        10330
+      ]
+    },
+    {
+      "property": "setPrinterCfg",
+      "method": "set",
+      "handler_address": "0x00433104",
+      "registration_line": 1597,
+      "handler_export_lines": [
+        10331,
+        10359
+      ]
+    },
+    {
+      "property": "rmProbedMatrix",
+      "method": "set",
+      "handler_address": "0x00433214",
+      "registration_line": 1610,
+      "handler_export_lines": [
+        10360,
+        10382
+      ]
+    },
+    {
+      "property": "savePara",
+      "method": "set",
+      "handler_address": "0x004332fc",
+      "registration_line": 1623,
+      "handler_export_lines": [
+        10383,
+        10409
+      ]
+    },
+    {
+      "property": "aiSw",
+      "method": "set",
+      "handler_address": "0x00433560",
+      "registration_line": 1636,
+      "handler_export_lines": [
+        10410,
+        10436
+      ]
+    },
+    {
+      "property": "aiDetection",
+      "method": "set",
+      "handler_address": "0x004337f4",
+      "registration_line": 1649,
+      "handler_export_lines": [
+        10437,
+        10463
+      ]
+    },
+    {
+      "property": "aiPausePrint",
+      "method": "set",
+      "handler_address": "0x00433a88",
+      "registration_line": 1662,
+      "handler_export_lines": [
+        10464,
+        10490
+      ]
+    },
+    {
+      "property": "aiFirstFloor",
+      "method": "set",
+      "handler_address": "0x00433d1c",
+      "registration_line": 1675,
+      "handler_export_lines": [
+        10491,
+        10517
+      ]
+    },
+    {
+      "property": "deleteHistory",
+      "method": "set",
+      "handler_address": "0x00433fb0",
+      "registration_line": 1688,
+      "handler_export_lines": [
+        10518,
+        10588
+      ]
+    },
+    {
+      "property": "cleanErr",
+      "method": "set",
+      "handler_address": "0x004342e4",
+      "registration_line": 1701,
+      "handler_export_lines": [
+        10589,
+        10624
+      ]
+    },
+    {
+      "property": "ctrlVideoFiles",
+      "method": "set",
+      "handler_address": "0x0043454c",
+      "registration_line": 1714,
+      "handler_export_lines": [
+        10625,
+        10761
+      ]
+    },
+    {
+      "property": "excludeObjects",
+      "method": "set",
+      "handler_address": "0x00434d80",
+      "registration_line": 1727,
+      "handler_export_lines": [
+        10762,
+        10811
+      ]
+    },
+    {
+      "property": "hostname",
+      "method": "set",
+      "handler_address": "0x00435188",
+      "registration_line": 1740,
+      "handler_export_lines": [
+        10812,
+        10841
+      ]
+    },
+    {
+      "property": "ReqPrinterPara",
+      "method": "get",
+      "handler_address": "0x00435444",
+      "registration_line": 1753,
+      "handler_export_lines": [
+        10842,
+        10886
+      ]
+    },
+    {
+      "property": "reqGcodeFile",
+      "method": "get",
+      "handler_address": "0x00435bf0",
+      "registration_line": 1766,
+      "handler_export_lines": [
+        10887,
+        10931
+      ]
+    },
+    {
+      "property": "reqHistory",
+      "method": "get",
+      "handler_address": "0x00435e20",
+      "registration_line": 1779,
+      "handler_export_lines": [
+        10932,
+        10966
+      ]
+    },
+    {
+      "property": "reqElapseVideoList",
+      "method": "get",
+      "handler_address": "0x00435fb0",
+      "registration_line": 1792,
+      "handler_export_lines": [
+        10967,
+        11001
+      ]
+    },
+    {
+      "property": "reqOtaInfo",
+      "method": "get",
+      "handler_address": "0x00436140",
+      "registration_line": 1805,
+      "handler_export_lines": [
+        11002,
+        11037
+      ]
+    },
+    {
+      "property": "reqPrinterCfg",
+      "method": "get",
+      "handler_address": "0x004363e0",
+      "registration_line": 1818,
+      "handler_export_lines": [
+        11038,
+        11072
+      ]
+    },
+    {
+      "property": "reqProbedMatrix",
+      "method": "get",
+      "handler_address": "0x00436570",
+      "registration_line": 1831,
+      "handler_export_lines": [
+        11073,
+        11107
+      ]
+    },
+    {
+      "property": "reqPrintObjects",
+      "method": "get",
+      "handler_address": "0x00436700",
+      "registration_line": 1844,
+      "handler_export_lines": [
+        11108,
+        11143
+      ]
+    }
+  ],
+  "app_property_lookups": [
+    {
+      "property": "modelFanPct",
+      "method": "set",
+      "lookup_line": 9702,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "caseFanPct",
+      "method": "set",
+      "lookup_line": 9750,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "auxiliaryFanPct",
+      "method": "set",
+      "lookup_line": 9798,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "nozzleTemp2",
+      "method": "set",
+      "lookup_line": 9847,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "bedTemp2",
+      "method": "set",
+      "lookup_line": 9891,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "printId",
+      "method": "set",
+      "lookup_line": 9949,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "print",
+      "method": "set",
+      "lookup_line": 10041,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "enableSelfTest",
+      "method": "set",
+      "lookup_line": 10068,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "token",
+      "method": "set",
+      "lookup_line": 10182,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "jwtToken",
+      "method": "set",
+      "lookup_line": 10208,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "pause",
+      "method": "set",
+      "lookup_line": 10333,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "repoPlrStatus",
+      "method": "set",
+      "lookup_line": 10372,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "setPrinterPowerOff",
+      "method": "set",
+      "lookup_line": 10417,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "times_left_toprint",
+      "method": "set",
+      "lookup_line": 10436,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "ReqPrinterPara",
+      "method": "set",
+      "lookup_line": 10455,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "setFeedratePct",
+      "method": "set",
+      "lookup_line": 10473,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "setFlowratePct",
+      "method": "set",
+      "lookup_line": 10530,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "setPosition",
+      "method": "set",
+      "lookup_line": 10574,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "autohome",
+      "method": "set",
+      "lookup_line": 10615,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "opGcodeFile",
+      "method": "set",
+      "lookup_line": 10654,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "exportLog",
+      "method": "set",
+      "lookup_line": 10696,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "formatTf",
+      "method": "set",
+      "lookup_line": 10748,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "upgrade",
+      "method": "set",
+      "lookup_line": 10766,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "livestream",
+      "method": "set",
+      "lookup_line": 10839,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "videoElapse",
+      "method": "set",
+      "lookup_line": 10921,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "nozzleMoveSnapshot",
+      "method": "set",
+      "lookup_line": 10964,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "enableAITest",
+      "method": "set",
+      "lookup_line": 11008,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "enableFaultStop",
+      "method": "set",
+      "lookup_line": 11054,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "firstFaultReminder",
+      "method": "set",
+      "lookup_line": 11101,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "enableSelfTest",
+      "method": "set",
+      "lookup_line": 11191,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "autoLeveling",
+      "method": "set",
+      "lookup_line": 11235,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "chatteringOpt",
+      "method": "set",
+      "lookup_line": 11236,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "reNameGcode",
+      "method": "set",
+      "lookup_line": 11258,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "ctrlVideoFiles",
+      "method": "set",
+      "lookup_line": 11410,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "deleteLocalFiles",
+      "method": "set",
+      "lookup_line": 11581,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "cleanSpace",
+      "method": "set",
+      "lookup_line": 11661,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "feedStateTemp2",
+      "method": "set",
+      "lookup_line": 11843,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "speedMode",
+      "method": "set",
+      "lookup_line": 11927,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "gcodeCmd",
+      "method": "set",
+      "lookup_line": 11970,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "hostname",
+      "method": "set",
+      "lookup_line": 12015,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "excludeObjects",
+      "method": "set",
+      "lookup_line": 12059,
+      "handler_address": "0x00424350",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "allPrintTime",
+      "method": "get",
+      "lookup_line": 12154,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "pFileList",
+      "method": "get",
+      "lookup_line": 12178,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "uFileList",
+      "method": "get",
+      "lookup_line": 12199,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "getVideoFiles",
+      "method": "get",
+      "lookup_line": 12220,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "getElapseInfor",
+      "method": "get",
+      "lookup_line": 12240,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "pageNo",
+      "method": "get",
+      "lookup_line": 12242,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "getRecDetail",
+      "method": "get",
+      "lookup_line": 12265,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "pageNo",
+      "method": "get",
+      "lookup_line": 12267,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "printId",
+      "method": "get",
+      "lookup_line": 12268,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "getRecOutline",
+      "method": "get",
+      "lookup_line": 12299,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "pageNo",
+      "method": "get",
+      "lookup_line": 12301,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "spaceInfo",
+      "method": "get",
+      "lookup_line": 12324,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    },
+    {
+      "property": "printObjects",
+      "method": "get",
+      "lookup_line": 12352,
+      "handler_address": "0x0042c5fc",
+      "interpretation": "top-level params lookup; may be argument/conditional property, not independently validated action"
+    }
+  ],
+  "counts": {
+    "http_route_registrations": 26,
+    "web_commands": 63,
+    "web_command_methods": {
+      "set": 55,
+      "get": 8
+    },
+    "app_property_lookup_sites": 54,
+    "app_unique_method_property_pairs": 51,
+    "gaps": 12,
+    "validated_vulnerabilities": 0
+  },
+  "selected_elf_constants": [
+    {
+      "service": "web-server",
+      "virtual_address": "0x4c580c",
+      "file_offset": 808972,
+      "value": "GET"
+    },
+    {
+      "service": "web-server",
+      "virtual_address": "0x4c6074",
+      "file_offset": 811124,
+      "value": "GET"
+    },
+    {
+      "service": "web-server",
+      "virtual_address": "0x4c6078",
+      "file_offset": 811128,
+      "value": "POST"
+    },
+    {
+      "service": "web-server",
+      "virtual_address": "0x4c61e4",
+      "file_offset": 811492,
+      "value": "/get"
+    },
+    {
+      "service": "web-server",
+      "virtual_address": "0x4c6238",
+      "file_offset": 811576,
+      "value": "/kv"
+    },
+    {
+      "service": "web-server",
+      "virtual_address": "0x4c62dc",
+      "file_offset": 811740,
+      "value": "/sse"
+    },
+    {
+      "service": "web-server",
+      "virtual_address": "0x4c2390",
+      "file_offset": 795536,
+      "value": "/"
+    },
+    {
+      "service": "web-server",
+      "virtual_address": "0x4c2350",
+      "file_offset": 795472,
+      "value": "\r\n\r\n"
+    },
+    {
+      "service": "web-server",
+      "virtual_address": "0x4c2360",
+      "file_offset": 795488,
+      "value": ".tmp"
+    },
+    {
+      "service": "app-server",
+      "virtual_address": "0x4a9128",
+      "file_offset": 692520,
+      "value": "/"
+    },
+    {
+      "service": "app-server",
+      "virtual_address": "0x4a912c",
+      "file_offset": 692524,
+      "value": "mv "
+    },
+    {
+      "service": "app-server",
+      "virtual_address": "0x4a9130",
+      "file_offset": 692528,
+      "value": " "
+    },
+    {
+      "service": "app-server",
+      "virtual_address": "0x4a9134",
+      "file_offset": 692532,
+      "value": "'"
+    }
+  ]
+}

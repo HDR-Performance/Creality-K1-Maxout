@@ -1,0 +1,2971 @@
+{
+  "format": "observed-native-dispatch-contracts/v1",
+  "scope": "Offline static recovered dispatch bodies; not a validated protocol implementation or safe hardware recipe.",
+  "input_sha256": "6869c019afe91f83bc4c0e20df575e5f53904ac2be27c893bbe4d08ea1f2129e",
+  "export_sha256": "699fa5ece120b480a8f36d7543211b9b3953104736a958ea16f7b2902bbf1b03",
+  "source": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+  "coverage": {
+    "dispatch_entries": 34,
+    "exported_dispatch_bodies": 34,
+    "thread_wrappers": 2,
+    "exported_functions": 296,
+    "previous_dispatch_bodies": 9,
+    "added_handler_bodies": 25,
+    "whole_binary_complete": false,
+    "numerical_algorithms_complete": false,
+    "hardware_verified": false
+  },
+  "supersedes": "native-ai-review.md:7,27-46,97-138,268,277-279 only for missing dispatch bodies and thread-wrapper evidence; original report preserved. Other limitations remain.",
+  "json_c_types": {
+    "2": "double",
+    "3": "integer",
+    "4": "object",
+    "5": "array",
+    "6": "string"
+  },
+  "common_envelope": {
+    "request": "Top-level object with string control; extra fields ignored unless handler reads them; no common root-object type check visible.",
+    "request_delimiter_hex": "03",
+    "response": {
+      "control": "same command string",
+      "result": "handler-owned object described by result_schema"
+    },
+    "response_delimiter_hex": "03",
+    "silent_paths": [
+      "JSON parse failure",
+      "missing/non-string control",
+      "unknown string control"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+        "function_va": "00403ce0",
+        "lines": [
+          407,
+          479
+        ]
+      },
+      {
+        "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+        "function_va": "004046d0",
+        "lines": [
+          648,
+          677
+        ]
+      }
+    ]
+  },
+  "schema_notes": [
+    "result_schema describes nested response.result, not the envelope. Nested result key for get_first_floor_detect_new is response.result.result.",
+    "JSON Schema number includes integers; local_cx/local_cy description adds the stricter actual json-c double-type requirement.",
+    "Request schemas express the intended object and accepted outer gate, not all coercions/library edge cases or safe sizes.",
+    "Conditional field presence and status behavior live in result_presence/outcome_profile; schemas alone do not encode all branches.",
+    "No universal argument ranges, complete minimum reply-length checks, numerical units, or runtime permission assumptions recovered.",
+    "Decompiler char-based status paths may sign-extend device status bytes >=0x80; signedness is not assembly-validated. Numeric 0x65/0x66/0x67/0x68 are JSON integers, not strings e/f/g/h."
+  ],
+  "outcome_profiles": {
+    "status": {
+      "codes": [
+        "0x00",
+        "0x65",
+        "0x66",
+        "device_status"
+      ],
+      "behavior": "Middleware guard first. Nonnegative transaction and zero status -> 0; nonzero status -> that status; negative return with zero status -> 0x66; absent initialization -> 0x65. Bad required field types -> 0x67 where applicable. No minimum response-length test."
+    },
+    "cloud": {
+      "codes": [
+        "0x00",
+        "0x65",
+        "0x66",
+        "device_status"
+      ],
+      "behavior": "As status profile; point_cloud always emitted. Success strips leading status before short-copy helper."
+    },
+    "getter": {
+      "codes": [
+        "0x00",
+        "0x65",
+        "0x66"
+      ],
+      "behavior": "Middleware guard; negative transaction -> 0x66; any nonnegative return -> 0 with success-only data field, even zero-length reply."
+    },
+    "getter_always": {
+      "codes": [
+        "0x00",
+        "0x65",
+        "0x66"
+      ],
+      "behavior": "Middleware guard; negative transaction -> 0x66; nonnegative -> 0. Data field always emitted, zero on failure."
+    },
+    "image": {
+      "codes": [
+        "0x00",
+        "0x65",
+        "0x66",
+        "0x67",
+        "0x68",
+        "device_status"
+      ],
+      "behavior": "Middleware guard; invalid parameters -> 0x67; file open/write/short-write error -> 0x68; negative transport with zero status -> 0x66; nonzero status -> device value; loop completion -> 0."
+    },
+    "flow": {
+      "codes": [
+        "0x66",
+        "0x67"
+      ],
+      "behavior": "Final code=0x67 if converted scalar count<0x65 (also on initialization/transport/status failure); else code=0x66 and point_cloud. Earlier code additions are overwritten."
+    },
+    "constant103": {
+      "codes": [
+        "0x67"
+      ],
+      "behavior": "All visible completed paths return integer code=0x67; no success output. This does not prove arbitrary malformed input terminates safely."
+    },
+    "typed_failure": {
+      "codes": [
+        "0x66",
+        "0x67"
+      ],
+      "behavior": "Missing/wrong required outer types or required nonempty array -> 0x67; accepted outer argument gate -> 0x66. No recovered successful numerical output."
+    },
+    "step": {
+      "codes": [
+        "0x00",
+        "0x66",
+        "0x67",
+        "device_status"
+      ],
+      "behavior": "No middleware guard; missing/wrong type or step not 1/2 -> 0x67. Negative transaction -> 0x66, otherwise device status byte."
+    },
+    "firstnew": {
+      "codes": [
+        "0x00",
+        "0x66",
+        "0x67"
+      ],
+      "behavior": "Invalid string fields -> 0x67; failed access/helper -> 0x66; helper nonnegative -> code=0 plus nested integer result. Helper currently returns zero regardless of stored algorithm result."
+    },
+    "offset": {
+      "codes": [
+        "0x00",
+        "0x66",
+        "0x67"
+      ],
+      "behavior": "Invalid string fields -> 0x67; failed path access/helper -> 0x66; helper success -> 0 and both offsets."
+    }
+  },
+  "commands": [
+    {
+      "table_index": 0,
+      "control": "open_flow",
+      "handler_va": "00409adc",
+      "inferred_export_label": "FUN_00409adc",
+      "table_entry_va": "004179d0",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00409adc",
+          "lines": [
+            3252,
+            3306
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040bfd0",
+          "lines": [
+            4428,
+            4438
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "open_flow"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040bfd0",
+        "command_id": "0x01",
+        "outbound_payload": "none",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bfd0",
+            "lines": [
+              4428,
+              4438
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "table_index": 1,
+      "control": "close_flow",
+      "handler_va": "00409928",
+      "inferred_export_label": "dispatch_handler_1",
+      "table_entry_va": "004179d8",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00409928",
+          "lines": [
+            3197,
+            3251
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040bffc",
+          "lines": [
+            4439,
+            4449
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "close_flow"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040bffc",
+        "command_id": "0x02",
+        "outbound_payload": "none",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bffc",
+            "lines": [
+              4439,
+              4449
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "table_index": 2,
+      "control": "get_point_cloud",
+      "handler_va": "004095f4",
+      "inferred_export_label": "dispatch_handler_2",
+      "table_entry_va": "004179e0",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "004095f4",
+          "lines": [
+            3097,
+            3196
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c054",
+          "lines": [
+            4461,
+            4471
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_point_cloud"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "point_cloud": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -32768,
+                "maximum": 32767
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        "required": [
+          "code",
+          "point_cloud"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {
+        "point_cloud": "always"
+      },
+      "outcome_profile": "cloud",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c054",
+        "command_id": "0x04",
+        "outbound_payload": "none",
+        "reply_capacity": "0x2800",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c054",
+            "lines": [
+              4461,
+              4471
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "point_cloud always present; empty on initialization/transport/status failure. Success interprets payload after status as signed 16-bit triples; helper return/count signature remains inferred."
+      ]
+    },
+    {
+      "table_index": 3,
+      "control": "get_level_value",
+      "handler_va": "00409394",
+      "inferred_export_label": "dispatch_handler_3",
+      "table_entry_va": "004179e8",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00409394",
+          "lines": [
+            3017,
+            3096
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_level_value"
+          },
+          "point_cloud": {
+            "type": "array",
+            "minItems": 1
+          }
+        },
+        "required": [
+          "control",
+          "point_cloud"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "constant103",
+      "middleware_initialized_gate": false,
+      "serial": null,
+      "notes": [
+        "Copies first three integer elements of nested arrays into zero-filled 16-bit records; missing/noninteger elements stay zero, excess elements ignored. Length narrowed to 16 bits. No level result or algorithm call visible.",
+        "Nested arrays/three integer coordinates describe extraction, NOT strict schema validation: nonarrays or missing/noninteger coordinates leave zero slots; extra coordinates ignored."
+      ]
+    },
+    {
+      "table_index": 4,
+      "control": "set_point_cloud_level",
+      "handler_va": "00409204",
+      "inferred_export_label": "FUN_00409204",
+      "table_entry_va": "004179f0",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00409204",
+          "lines": [
+            2962,
+            3016
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c0f8",
+          "lines": [
+            4508,
+            4524
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_point_cloud_level"
+          },
+          "level": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "control",
+          "level"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c0f8",
+        "command_id": "0x08",
+        "outbound_payload": "low8(level)",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c0f8",
+            "lines": [
+              4508,
+              4524
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "No handler range check before byte narrowing.",
+        "Required field validation occurs after initialized gate; uninitialized code wins over type error.",
+        "Type/required-field failures produce integer code=0x67 (after the initialized gate)."
+      ]
+    },
+    {
+      "table_index": 5,
+      "control": "get_point_cloud_level",
+      "handler_va": "0040914c",
+      "inferred_export_label": "FUN_0040914c",
+      "table_entry_va": "004179f8",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040914c",
+          "lines": [
+            2931,
+            2961
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c134",
+          "lines": [
+            4525,
+            4535
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_point_cloud_level"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {
+        "level": "only code=0"
+      },
+      "outcome_profile": "getter",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c134",
+        "command_id": "0x09",
+        "outbound_payload": "none",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c134",
+            "lines": [
+              4525,
+              4535
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "level only on nonnegative transaction return; byte zero is data, not status."
+      ]
+    },
+    {
+      "table_index": 6,
+      "control": "module_restart",
+      "handler_va": "00409098",
+      "inferred_export_label": "dispatch_handler_6",
+      "table_entry_va": "00417a00",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00409098",
+          "lines": [
+            2901,
+            2930
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c160",
+          "lines": [
+            4536,
+            4546
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "module_restart"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c160",
+        "command_id": "0x11",
+        "outbound_payload": "none",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c160",
+            "lines": [
+              4536,
+              4546
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "No middleware initialized-flag reset shown after this command."
+      ]
+    },
+    {
+      "table_index": 7,
+      "control": "set_laser_open",
+      "handler_va": "00408ee4",
+      "inferred_export_label": "dispatch_handler_7",
+      "table_entry_va": "00417a08",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00408ee4",
+          "lines": [
+            2846,
+            2900
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c18c",
+          "lines": [
+            4547,
+            4564
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_laser_open"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c18c",
+        "command_id": "0x13",
+        "outbound_payload": "01",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c18c",
+            "lines": [
+              4547,
+              4564
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "table_index": 8,
+      "control": "set_laser_close",
+      "handler_va": "00408d30",
+      "inferred_export_label": "FUN_00408d30",
+      "table_entry_va": "00417a10",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00408d30",
+          "lines": [
+            2791,
+            2845
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c1cc",
+          "lines": [
+            4565,
+            4582
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_laser_close"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c1cc",
+        "command_id": "0x13",
+        "outbound_payload": "00",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c1cc",
+            "lines": [
+              4565,
+              4582
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "table_index": 9,
+      "control": "set_fill_light_open",
+      "handler_va": "00408c7c",
+      "inferred_export_label": "FUN_00408c7c",
+      "table_entry_va": "00417a18",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00408c7c",
+          "lines": [
+            2761,
+            2790
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c204",
+          "lines": [
+            4583,
+            4600
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_fill_light_open"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c204",
+        "command_id": "0x14",
+        "outbound_payload": "01",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c204",
+            "lines": [
+              4583,
+              4600
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "table_index": 10,
+      "control": "set_fill_light_close",
+      "handler_va": "00408bc8",
+      "inferred_export_label": "dispatch_handler_10",
+      "table_entry_va": "00417a20",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00408bc8",
+          "lines": [
+            2731,
+            2760
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c244",
+          "lines": [
+            4601,
+            4618
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_fill_light_close"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c244",
+        "command_id": "0x14",
+        "outbound_payload": "00",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c244",
+            "lines": [
+              4601,
+              4618
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "table_index": 11,
+      "control": "create_ir_image",
+      "handler_va": "00408a58",
+      "inferred_export_label": "dispatch_handler_11",
+      "table_entry_va": "00417a28",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00408a58",
+          "lines": [
+            2673,
+            2730
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c27c",
+          "lines": [
+            4619,
+            4642
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "create_ir_image"
+          },
+          "type": {
+            "type": "integer"
+          },
+          "resolution": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "control",
+          "type",
+          "resolution"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "file_size": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {
+        "file_size": "only code=0"
+      },
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c27c",
+        "command_id": "0x56",
+        "outbound_payload": "low8(type), low8(resolution)",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c27c",
+            "lines": [
+              4619,
+              4642
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "file_size on success only; unsigned LE24 from reply bytes 1..3 after status byte. No positive/minimum reply-length test visible.",
+        "Required field validation occurs after initialized gate; uninitialized code wins over type error.",
+        "Type/required-field failures produce integer code=0x67 (after the initialized gate)."
+      ]
+    },
+    {
+      "table_index": 12,
+      "control": "get_an_ir_image",
+      "handler_va": "00408574",
+      "inferred_export_label": "dispatch_handler_12",
+      "table_entry_va": "00417a30",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00408574",
+          "lines": [
+            2527,
+            2672
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c2c0",
+          "lines": [
+            4643,
+            4659
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_an_ir_image"
+          },
+          "file_path": {
+            "type": "string"
+          },
+          "file_size": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "control",
+          "file_path",
+          "file_size"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "image",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c2c0",
+        "command_id": "0x57",
+        "outbound_payload": "00 for each chunk",
+        "reply_capacity": "0x800",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c2c0",
+            "lines": [
+              4643,
+              4659
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "Initialized check precedes argument checks. open(path,0x302,0x1ff); writes reply bytes after status; subtracts whole chunk, may exceed requested file_size; no zero-progress guard. File errors 0x68. No returned image bytes or path field. Close tests fd!=0, not fd>=0."
+      ]
+    },
+    {
+      "table_index": 13,
+      "control": "get_flow_detection",
+      "handler_va": "004081d8",
+      "inferred_export_label": "dispatch_handler_13",
+      "table_entry_va": "00417a38",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "004081d8",
+          "lines": [
+            2420,
+            2526
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c054",
+          "lines": [
+            4461,
+            4471
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_flow_detection"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "point_cloud": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -32768,
+                "maximum": 32767
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {
+        "point_cloud": "only converted count>=0x65"
+      },
+      "outcome_profile": "flow",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c054",
+        "command_id": "0x04",
+        "outbound_payload": "none",
+        "reply_capacity": "0xf000",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c054",
+            "lines": [
+              4461,
+              4471
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "Failure/too-few data ultimately code=0x67, overwriting earlier code. Returned scalar count below 0x65 gives no point_cloud; otherwise groups signed 16-bit triples into point_cloud then code=0x66. No flow classifier call or detection result visible."
+      ]
+    },
+    {
+      "table_index": 14,
+      "control": "get_select_line",
+      "handler_va": "00407e34",
+      "inferred_export_label": "FUN_00407e34",
+      "table_entry_va": "00417a40",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00407e34",
+          "lines": [
+            2303,
+            2419
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_select_line"
+          },
+          "line1": {
+            "type": "array",
+            "minItems": 1
+          },
+          "line2": {
+            "type": "array",
+            "minItems": 1
+          },
+          "line3": {
+            "type": "array",
+            "minItems": 1
+          }
+        },
+        "required": [
+          "control",
+          "line1",
+          "line2",
+          "line3"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "constant103",
+      "middleware_initialized_gate": false,
+      "serial": null,
+      "notes": [
+        "Length calls precede type/null checks; lengths narrow to 16 bits. Only double-type elements copied to float storage, others remain zero. line3 allocation uses line3 length but copy loop uses line1 length. No selection algorithm/output visible.",
+        "Element schema intentionally unrestricted: only double-type elements copied; other entries silently retain zero."
+      ]
+    },
+    {
+      "table_index": 15,
+      "control": "set_laser_cali_step",
+      "handler_va": "00407b78",
+      "inferred_export_label": "dispatch_handler_15",
+      "table_entry_va": "00417a48",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00407b78",
+          "lines": [
+            2218,
+            2302
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c0bc",
+          "lines": [
+            4491,
+            4507
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_laser_cali_step"
+          },
+          "step": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          }
+        },
+        "required": [
+          "control",
+          "step"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "step",
+      "middleware_initialized_gate": false,
+      "serial": {
+        "wrapper_va": "0040c0bc",
+        "command_id": "0x05",
+        "outbound_payload": "low8(step)",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c0bc",
+            "lines": [
+              4491,
+              4507
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "No middleware initialized guard. Negative transaction maps directly to 0x66; otherwise status byte, including zero. Lower transaction still requires serial-port initialization."
+      ]
+    },
+    {
+      "table_index": 16,
+      "control": "set_laser_coor",
+      "handler_va": "00407a84",
+      "inferred_export_label": "FUN_00407a84",
+      "table_entry_va": "00417a50",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00407a84",
+          "lines": [
+            2179,
+            2217
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c588",
+          "lines": [
+            4796,
+            4809
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_laser_coor"
+          },
+          "coor": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "control",
+          "coor"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c588",
+        "command_id": "0x0e",
+        "outbound_payload": "low8(coor)",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c588",
+            "lines": [
+              4796,
+              4809
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "No range check before byte narrowing.",
+        "Required field validation occurs after initialized gate; uninitialized code wins over type error.",
+        "Type/required-field failures produce integer code=0x67 (after the initialized gate)."
+      ]
+    },
+    {
+      "table_index": 17,
+      "control": "get_laser_coor",
+      "handler_va": "004079bc",
+      "inferred_export_label": "dispatch_handler_17",
+      "table_entry_va": "00417a58",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "004079bc",
+          "lines": [
+            2148,
+            2178
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c5b8",
+          "lines": [
+            4810,
+            4820
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_laser_coor"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "coor": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "coor"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {
+        "coor": "always"
+      },
+      "outcome_profile": "getter_always",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c5b8",
+        "command_id": "0x0f",
+        "outbound_payload": "none",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c5b8",
+            "lines": [
+              4810,
+              4820
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "coor always emitted from zero-filled buffer byte zero, including failures."
+      ]
+    },
+    {
+      "table_index": 18,
+      "control": "get_first_floor_detect",
+      "handler_va": "004073e0",
+      "inferred_export_label": "dispatch_handler_18",
+      "table_entry_va": "00417a60",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "004073e0",
+          "lines": [
+            1974,
+            2147
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_first_floor_detect"
+          },
+          "layer1": {
+            "type": "array",
+            "minItems": 1
+          },
+          "layer2": {
+            "type": "array",
+            "minItems": 1
+          },
+          "layer3": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "control",
+          "layer1",
+          "layer2",
+          "layer3"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "constant103",
+      "middleware_initialized_gate": false,
+      "serial": null,
+      "notes": [
+        "layer3 is a path string, not an array. Loads json_object_from_file then calls array_length without explicit root validation. First three integer coordinates copied into zero-filled 32-bit triples. Full array lengths allocate storage but loops use a wrapping 16-bit index. No classifier call/result visible.",
+        "Nested arrays/three integer coordinates describe extraction, NOT strict schema validation: nonarrays or missing/noninteger coordinates leave zero slots; extra coordinates ignored."
+      ]
+    },
+    {
+      "table_index": 19,
+      "control": "get_laser_exposure",
+      "handler_va": "00407260",
+      "inferred_export_label": "dispatch_handler_19",
+      "table_entry_va": "00417a68",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00407260",
+          "lines": [
+            1922,
+            1973
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c650",
+          "lines": [
+            4850,
+            4860
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_laser_exposure"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "exposure": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "exposure"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {
+        "exposure": "always"
+      },
+      "outcome_profile": "getter_always",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c650",
+        "command_id": "0x16",
+        "outbound_payload": "none",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c650",
+            "lines": [
+              4850,
+              4860
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "Unsigned LE24 from reply bytes 0..2; exposure=0 on failure; no status-byte prefix and no minimum-length test."
+      ]
+    },
+    {
+      "table_index": 20,
+      "control": "set_laser_exposure",
+      "handler_va": "004070d0",
+      "inferred_export_label": "dispatch_handler_20",
+      "table_entry_va": "00417a70",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "004070d0",
+          "lines": [
+            1867,
+            1921
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c610",
+          "lines": [
+            4832,
+            4849
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_laser_exposure"
+          },
+          "exposure": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "control",
+          "exposure"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c610",
+        "command_id": "0x15",
+        "outbound_payload": "low24(exposure), little-endian",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c610",
+            "lines": [
+              4832,
+              4849
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "No numeric range check; three-byte narrowing.",
+        "Required field validation occurs after initialized gate; uninitialized code wins over type error.",
+        "Type/required-field failures produce integer code=0x67 (after the initialized gate)."
+      ]
+    },
+    {
+      "table_index": 21,
+      "control": "get_laser_gain",
+      "handler_va": "00406f50",
+      "inferred_export_label": "dispatch_handler_21",
+      "table_entry_va": "00417a78",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00406f50",
+          "lines": [
+            1815,
+            1866
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c6bc",
+          "lines": [
+            4879,
+            4889
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_laser_gain"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "gain": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "gain"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {
+        "gain": "always"
+      },
+      "outcome_profile": "getter_always",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c6bc",
+        "command_id": "0x18",
+        "outbound_payload": "none",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c6bc",
+            "lines": [
+              4879,
+              4889
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "Unsigned LE24 from reply bytes 0..2; gain=0 on failure; no status-byte prefix and no minimum-length test."
+      ]
+    },
+    {
+      "table_index": 22,
+      "control": "set_laser_gain",
+      "handler_va": "00406dc0",
+      "inferred_export_label": "dispatch_handler_22",
+      "table_entry_va": "00417a80",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00406dc0",
+          "lines": [
+            1760,
+            1814
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c67c",
+          "lines": [
+            4861,
+            4878
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_laser_gain"
+          },
+          "gain": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "control",
+          "gain"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c67c",
+        "command_id": "0x17",
+        "outbound_payload": "low24(gain), little-endian",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c67c",
+            "lines": [
+              4861,
+              4878
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "No numeric range check; three-byte narrowing.",
+        "Required field validation occurs after initialized gate; uninitialized code wins over type error.",
+        "Type/required-field failures produce integer code=0x67 (after the initialized gate)."
+      ]
+    },
+    {
+      "table_index": 23,
+      "control": "set_laser_point_cloud_mode",
+      "handler_va": "00406bb4",
+      "inferred_export_label": "dispatch_handler_23",
+      "table_entry_va": "00417a88",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00406bb4",
+          "lines": [
+            1697,
+            1759
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c52c",
+          "lines": [
+            4771,
+            4784
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_laser_point_cloud_mode"
+          },
+          "pcMode": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "control",
+          "pcMode"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c52c",
+        "command_id": "0x06",
+        "outbound_payload": "low8(pcMode)",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c52c",
+            "lines": [
+              4771,
+              4784
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "No enum/range check visible.",
+        "Required field validation occurs after initialized gate; uninitialized code wins over type error.",
+        "Type/required-field failures produce integer code=0x67 (after the initialized gate)."
+      ]
+    },
+    {
+      "table_index": 24,
+      "control": "set_laser_roi_area",
+      "handler_va": "0040695c",
+      "inferred_export_label": "dispatch_handler_24",
+      "table_entry_va": "00417a90",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040695c",
+          "lines": [
+            1626,
+            1696
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c460",
+          "lines": [
+            4722,
+            4745
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_laser_roi_area"
+          },
+          "x_min": {
+            "type": "integer"
+          },
+          "x_max": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "control",
+          "x_min",
+          "x_max"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c460",
+        "command_id": "0x0a",
+        "outbound_payload": "LE16(low16(x_min)), LE16(low16(x_max))",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c460",
+            "lines": [
+              4722,
+              4745
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "Handler narrows each argument to 16 bits BEFORE wrapper requires unsigned first<=second and each<0x641. This is not a strict check on original JSON integer range; wrapper rejects with -1 -> code=0x66.",
+        "Required field validation occurs after initialized gate; uninitialized code wins over type error.",
+        "Type/required-field failures produce integer code=0x67 (after the initialized gate)."
+      ]
+    },
+    {
+      "table_index": 25,
+      "control": "set_take_over_model",
+      "handler_va": "00406734",
+      "inferred_export_label": "dispatch_handler_25",
+      "table_entry_va": "00417a98",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00406734",
+          "lines": [
+            1558,
+            1625
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c4fc",
+          "lines": [
+            4757,
+            4770
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "set_take_over_model"
+          },
+          "takeOverModel": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "control",
+          "takeOverModel"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "status",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c4fc",
+        "command_id": "0x0c",
+        "outbound_payload": "low8(takeOverModel)",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c4fc",
+            "lines": [
+              4757,
+              4770
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "No enum/range check visible.",
+        "Required field validation occurs after initialized gate; uninitialized code wins over type error.",
+        "Type/required-field failures produce integer code=0x67 (after the initialized gate)."
+      ]
+    },
+    {
+      "table_index": 26,
+      "control": "get_laser_offset",
+      "handler_va": "00406070",
+      "inferred_export_label": "dispatch_handler_26",
+      "table_entry_va": "00417aa0",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00406070",
+          "lines": [
+            1364,
+            1557
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_laser_offset"
+          },
+          "scan_point": {
+            "type": "array",
+            "minItems": 1
+          },
+          "gcode_point": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "control",
+          "scan_point",
+          "gcode_point"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "typed_failure",
+      "middleware_initialized_gate": false,
+      "serial": null,
+      "notes": [
+        "gcode_point is JSON-file path. File root checked as array; count narrowed to 16 bits, empty/failed file yields zero count but still code=0x66. First three integer coordinates copied into zero-filled 32-bit triples; no offset computation/output visible.",
+        "Nested arrays/three integer coordinates describe extraction, NOT strict schema validation: nonarrays or missing/noninteger coordinates leave zero slots; extra coordinates ignored."
+      ]
+    },
+    {
+      "table_index": 27,
+      "control": "get_laser_offset_0.2mm",
+      "handler_va": "00405af8",
+      "inferred_export_label": "dispatch_handler_27",
+      "table_entry_va": "00417aa8",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00405af8",
+          "lines": [
+            1206,
+            1363
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_laser_offset_0.2mm"
+          },
+          "table_point": {
+            "type": "array",
+            "minItems": 1
+          },
+          "scan_point": {
+            "type": "array",
+            "minItems": 1
+          },
+          "local_cx": {
+            "type": "number",
+            "description": "Must have json-c double type (2); integer-typed JSON values fail this explicit type check."
+          },
+          "local_cy": {
+            "type": "number",
+            "description": "Must have json-c double type (2); integer-typed JSON values fail this explicit type check."
+          }
+        },
+        "required": [
+          "control",
+          "table_point",
+          "scan_point",
+          "local_cx",
+          "local_cy"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "typed_failure",
+      "middleware_initialized_gate": false,
+      "serial": null,
+      "notes": [
+        "Outer counts narrow to 16 bits; first three integer coordinates copied into zero-filled 32-bit triples. local_cx/local_cy explicitly require double type, are read but no correction algorithm/output visible.",
+        "Nested arrays/three integer coordinates describe extraction, NOT strict schema validation: nonarrays or missing/noninteger coordinates leave zero slots; extra coordinates ignored."
+      ]
+    },
+    {
+      "table_index": 28,
+      "control": "get_flow_detection_new",
+      "handler_va": "00405874",
+      "inferred_export_label": "dispatch_handler_28",
+      "table_entry_va": "00417ab0",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00405874",
+          "lines": [
+            1142,
+            1205
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_flow_detection_new"
+          },
+          "flow_table_path": {
+            "type": "string"
+          },
+          "flow_line_path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "control",
+          "flow_table_path",
+          "flow_line_path"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "typed_failure",
+      "middleware_initialized_gate": false,
+      "serial": null,
+      "notes": [
+        "Strings extracted/logged only; no existence check, file load or flow algorithm call visible."
+      ]
+    },
+    {
+      "table_index": 29,
+      "control": "get_first_floor_detect_new",
+      "handler_va": "004054a0",
+      "inferred_export_label": "dispatch_handler_29",
+      "table_entry_va": "00417ab8",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "004054a0",
+          "lines": [
+            1043,
+            1141
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040ad00",
+          "lines": [
+            3833,
+            3876
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040f548",
+          "lines": [
+            5855,
+            6220
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_first_floor_detect_new"
+          },
+          "scan1_path": {
+            "type": "string"
+          },
+          "scan2_path": {
+            "type": "string"
+          },
+          "gcode_path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "control",
+          "scan1_path",
+          "scan2_path",
+          "gcode_path"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "result": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {
+        "result": "only code=0"
+      },
+      "outcome_profile": "firstnew",
+      "middleware_initialized_gate": false,
+      "serial": null,
+      "notes": [
+        "All paths must pass access(F_OK); calls 0040ad00 -> 0040f548. Wrapper returns zero unconditionally after storing algorithm integer, so outer code=0 does NOT establish successful detection. Nested result may be -1 or 6/7/8 file-load failures as well as 0/1 decisions."
+      ]
+    },
+    {
+      "table_index": 30,
+      "control": "get_laser_auto_test_result",
+      "handler_va": "00405218",
+      "inferred_export_label": "dispatch_handler_30",
+      "table_entry_va": "00417ac0",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00405218",
+          "lines": [
+            979,
+            1042
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_laser_auto_test_result"
+          },
+          "scan1_path": {
+            "type": "string"
+          },
+          "scan2_path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "control",
+          "scan1_path",
+          "scan2_path"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "typed_failure",
+      "middleware_initialized_gate": false,
+      "serial": null,
+      "notes": [
+        "Strings extracted/logged only; no file access or auto-test algorithm call visible."
+      ]
+    },
+    {
+      "table_index": 31,
+      "control": "get_laser_version",
+      "handler_va": "00404ffc",
+      "inferred_export_label": "dispatch_handler_31",
+      "table_entry_va": "00417ac8",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00404ffc",
+          "lines": [
+            918,
+            978
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040c028",
+          "lines": [
+            4450,
+            4460
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_laser_version"
+          }
+        },
+        "required": [
+          "control"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {
+        "version": "only code=0"
+      },
+      "outcome_profile": "getter",
+      "middleware_initialized_gate": true,
+      "serial": {
+        "wrapper_va": "0040c028",
+        "command_id": "0x03",
+        "outbound_payload": "none",
+        "reply_capacity": "100 bytes",
+        "evidence": [
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040c028",
+            "lines": [
+              4450,
+              4460
+            ]
+          },
+          {
+            "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+            "function_va": "0040bd4c",
+            "lines": [
+              4343,
+              4427
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "version on nonnegative return only: decimal byte0_byte1_byte2; reply starts at data, not status; no minimum three-byte test."
+      ]
+    },
+    {
+      "table_index": 32,
+      "control": "get_laser_offset_two_point",
+      "handler_va": "00404b00",
+      "inferred_export_label": "FUN_00404b00",
+      "table_entry_va": "00417ad0",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00404b00",
+          "lines": [
+            771,
+            917
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_laser_offset_two_point"
+          },
+          "pcExp1000": {
+            "type": "array",
+            "minItems": 1
+          },
+          "pcExp2000": {
+            "type": "array",
+            "minItems": 1
+          }
+        },
+        "required": [
+          "control",
+          "pcExp1000",
+          "pcExp2000"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {},
+      "outcome_profile": "typed_failure",
+      "middleware_initialized_gate": false,
+      "serial": null,
+      "notes": [
+        "Lengths narrow to 16 bits; first three integer elements copied into zero-filled 32-bit records; bad/missing elements skipped. No exact triple validation or offset calculation/output visible.",
+        "Nested arrays/three integer coordinates describe extraction, NOT strict schema validation: nonarrays or missing/noninteger coordinates leave zero slots; extra coordinates ignored."
+      ]
+    },
+    {
+      "table_index": 33,
+      "control": "get_laser_offset_0.2mm_new",
+      "handler_va": "004047d0",
+      "inferred_export_label": "FUN_004047d0",
+      "table_entry_va": "00417ad8",
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "004047d0",
+          "lines": [
+            678,
+            770
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00403f84",
+          "lines": [
+            505,
+            616
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00403f08",
+          "lines": [
+            480,
+            504
+          ]
+        }
+      ],
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "const": "get_laser_offset_0.2mm_new"
+          },
+          "table_pc_path": {
+            "type": "string"
+          },
+          "scan_pc_path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "control",
+          "table_pc_path",
+          "scan_pc_path"
+        ],
+        "additionalProperties": true
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "x_offset": {
+            "type": "number"
+          },
+          "y_offset": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result_presence": {
+        "x_offset": "only code=0",
+        "y_offset": "only code=0"
+      },
+      "outcome_profile": "offset",
+      "middleware_initialized_gate": false,
+      "serial": null,
+      "notes": [
+        "Both paths access(F_OK); 00403f84 shell/stdout bridge. Success only if both parsed doubles nonzero; no finite/range check. Offset units and numerical correctness unresolved."
+      ]
+    }
+  ],
+  "threads": [
+    {
+      "va": "00403824",
+      "role": "ubus laser status/subscriber thread",
+      "observed_edges": [
+        "main 00402e80 -> pthread_create(start=00403824)",
+        "00403824 -> uloop_init, ubus_connect, lookup laser, invoke status(callback=00403bf8), register subscriber, subscribe, uloop_run, free/done"
+      ],
+      "remaining_unknowns": [
+        "Subscriber callback binding/event delivery not fully traced; callback bodies at 00403bf8 and adjacent labels are not standalone exports.",
+        "No runtime ubus service presence or successful initialization established."
+      ],
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00402e80",
+          "lines": [
+            17,
+            64
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00403824",
+          "lines": [
+            335,
+            406
+          ]
+        }
+      ],
+      "supplemental_raw_instruction_evidence": [
+        {
+          "caller_va": "00403bf8",
+          "call_site_va": "00403cac",
+          "instruction_word": "0x0c100cd8",
+          "decoded": "jal 00403360; delay-slot at 00403cb0 word 0x02202025 moves s1 to a0",
+          "status": "Static instruction edge; callback conversion and registration data not completely recovered."
+        },
+        {
+          "call_site_va": "00403bd0",
+          "instruction_word": "0x0c100cd8",
+          "decoded": "jal 00403360; delay-slot at 00403bd4 word 0x02202025 moves s1 to a0",
+          "status": "Adjacent callback code region; not an independently exported function."
+        }
+      ]
+    },
+    {
+      "va": "0040a924",
+      "role": "local socket thread wrapper",
+      "observed_edges": [
+        "00403ce0 -> 0040abd0 -> pthread_create(start=0040a924)",
+        "0040a924 -> 00409da0 -> pthread_self -> pthread_detach after server returns"
+      ],
+      "evidence": [
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00403ce0",
+          "lines": [
+            407,
+            479
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040abd0",
+          "lines": [
+            3788,
+            3816
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "0040a924",
+          "lines": [
+            3682,
+            3696
+          ]
+        },
+        {
+          "file": "evidence/native-enhanced-v3/cx_ai_middleware-decompiled.c",
+          "function_va": "00409da0",
+          "lines": [
+            3349,
+            3681
+          ]
+        }
+      ]
+    }
+  ],
+  "warnings": {
+    "log": "evidence/native-enhanced-v3/cx_ai_middleware-ghidra.log",
+    "lines": [
+      50,
+      51,
+      53,
+      55,
+      56,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128
+    ],
+    "description": "errors=[] is a filtered manifest field, not absence of warnings. Runtime-copy relocation failures and unresolved FP varnodes persist. Some recovered handlers contain removed-unreachable-block warnings and inferred void/int prototypes."
+  },
+  "resolved_data_labels": {
+    "00416920": "code",
+    "00417210": "gain",
+    "00417388": "coor",
+    "004173b0": "step",
+    "00417524": "type"
+  }
+}

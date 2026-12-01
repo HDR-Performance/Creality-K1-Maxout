@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-10-15",
+  "report": "ota-review.md",
+  "scope": "Offline static review only; not a complete audit or flash approval",
+  "constraints": {
+    "device_access": false,
+    "firmware_execution": false,
+    "shared_rea_session_changed": false,
+    "private_partition_contents_inspected": false,
+    "existing_files_modified": false
+  },
+  "path_aliases": {
+    "A": "dumps/active-1.3.3.46/rootfs",
+    "B": "dumps/rootfs-V1.3.5.19",
+    "O": "dumps/active-1.3.3.46/rootfs/etc/ota_bin"
+  },
+  "verified_checks": [
+    {"id": "V01", "result": "pass", "claim": "All ten active OTA shell scripts byte-identical to corresponding V1.3.5.19 extracted scripts", "method": "Python bytes comparison of both etc/ota_bin/*.sh sets"},
+    {"id": "V02", "result": "pass", "claim": "V1.3.5.19 container SHA-256 and three payload sizes/MD5 values match docs/OTA.md:56-61", "method": "Streaming hashlib over local artifacts"},
+    {"id": "V03", "result": "pass", "claim": "Extracted active rootfs SHA-256 matches builder BASE_HASH", "method": "Streaming hashlib; tools/build_maxout_image.sh:5,36-41"},
+    {"id": "V04", "result": "contradiction", "claim": "Existing Maxout output compression ID is 4 (XZ), while builder requests gzip; vendor roots have ID 1", "method": "Read uint16 LE at SquashFS offset 0x14; compare tools/build_maxout_image.sh:68", "artifact_sha256": "1181d660f54a346304133a4180c5658babf1e2ad961ea7383dcb0cea4307ec49"}
+  ],
+  "gaps": [
+    {
+      "id": "G01", "finding": "F05", "priority": "P0", "status": "open",
+      "question": "What authenticates archive contents, metadata and model binding before writes?",
+      "evidence": ["O/local_ota_update.sh:310-317", "O/local_ota_update.sh:201-248", "docs/OTA.md:50,82"],
+      "known": "Shell checks chunk-list MD5 and uses digest-suffixed names; no independent signature decision visible there.",
+      "next_offline_step": "Parent-owned static analysis of ota_file and upgrade-server call paths, excluding secret bytes from output.",
+      "acceptance": "Trace trust anchor, signed/hashed ranges, failure propagation and compatibility check to partition-write boundary, or explicitly bound remaining unknowns.",
+      "device_authorization_required": false
+    },
+    {
+      "id": "G02", "finding": "F02/F03", "priority": "P0", "status": "open",
+      "question": "How does the actual bootloader parse selector bytes and handle invalid values or failed boots?",
+      "evidence": ["O/ota_local_method.sh:116-134", "O/ota_utils.sh:246-283", "docs/OTA.md:83"],
+      "known": "Shell defaults all non-kernel2-prefix reads to slot B; selector-write failure is masked. This is not bootloader evidence.",
+      "next_offline_step": "Analyze a separately scoped known boot-critical bootloader artifact under parent ownership, not identity/calibration partitions.",
+      "acceptance": "Recover selector parser, fallback branches, image verification, root/RTOS mapping, bootcount/trial/promotion behavior with code locations.",
+      "device_authorization_required": false
+    },
+    {
+      "id": "G03", "finding": "F01/F02", "priority": "P0", "status": "static_issue_confirmed_runtime_unverified",
+      "question": "Can I/O failures produce success markers and success callbacks?",
+      "evidence": ["O/ota_img_data_provider.sh:135-147", "O/ota_update_rootfs_squashfs.sh:17-33", "O/local_ota_update.sh:526-533,597-601", "O/ota_local_method.sh:132-134"],
+      "known": "cat status unchecked; input length controls .ok; selector setter status discarded; no readback or explicit durable flush in these routines.",
+      "next_offline_step": "Create non-vendor host-side models/fixtures for failed writes, late writer failure and failed selector commit; do not invoke shipped scripts.",
+      "acceptance": "Document exact modeled failure interleavings separately from runtime claims; replacement design must require writer completion, durable write and verified readback.",
+      "device_authorization_required": false
+    },
+    {
+      "id": "G04", "finding": "F04", "priority": "P0", "status": "static_issue_confirmed_runtime_unverified",
+      "question": "Are opposite-slot kernel, rootfs and RTOS compatible for partial packages?",
+      "evidence": ["O/local_ota_update.sh:385-398,408-456,597-601"],
+      "known": "Any one selected stream causes a common selector toggle; untouched opposite-slot components are not validated by these routines.",
+      "next_offline_step": "Define a slot compatibility matrix and required manifest constraints without reading private identity data.",
+      "acceptance": "Every allowed partial package has a proven compatible full boot set; otherwise reject partial update.",
+      "device_authorization_required": false
+    },
+    {
+      "id": "G05", "finding": "F05", "priority": "P1", "status": "static_issue_confirmed_runtime_unverified",
+      "question": "Does version policy reliably order dotted releases and reject malformed metadata?",
+      "evidence": ["A/etc/ota_info:1", "B/etc/ota_info:1", "O/ota_local_method.sh:14-17", "O/local_ota_update.sh:97-184,334-355"],
+      "known": "Dotted local version is returned verbatim to integer -ge; parser checks a supplied ota_version but does not require its presence after parsing.",
+      "next_offline_step": "Specify strict version grammar and test host-side parser model with missing/duplicate fields, dotted values, paths and invalid lengths.",
+      "acceptance": "Explicit fail-closed ordering and all required fields enforced before writes; exact shipped BusyBox behavior remains separately labeled unknown.",
+      "device_authorization_required": false
+    },
+    {
+      "id": "G06", "finding": "F05", "priority": "P1", "status": "static_issue_confirmed_runtime_unverified",
+      "question": "Are length and destination checks exact and do writes remain bounded?",
+      "evidence": ["O/local_ota_update.sh:269-281", "O/ota_img_data_provider.sh:141-147", "O/ota_utils.sh:312-328"],
+      "known": "Termination uses >=; size-capacity comparison truncates to thousands; no final full-image digest or readback visible.",
+      "next_offline_step": "Model oversize final chunk, exact boundary, capacity rounding and malformed numeric cases.",
+      "acceptance": "Reject any mismatch in exact declared size, ensure exact capacity bounds, and verify final destination digest before commit.",
+      "device_authorization_required": false
+    },
+    {
+      "id": "G07", "finding": "F06", "priority": "P0", "status": "partially_answered",
+      "question": "Can rollback recover shared overlay/config state and external MCU firmware?",
+      "evidence": ["A/etc/mount_mmc_ext4_overlay.sh:8-21", "A/etc/init.d/rcS:9-11", "A/etc/init.d/S13mcu_update:93-101,127-142,247-249,339-342", "image-overlay/usr/share/maxout/provision.sh:13-46"],
+      "known": "Overlay and userdata are shared; startup can update matching MCU firmware on version mismatch. Rootfs slot switching alone does not restore these states.",
+      "next_offline_step": "Inventory non-private state mutations and compare startup firmware selection policy across roots; define migration and MCU compatibility policy.",
+      "acceptance": "Versioned rollback/recovery policy covers upper-layer overrides, configuration migrations and each peripheral MCU; no thermal-safety claim from static evidence.",
+      "device_authorization_required": false
+    },
+    {
+      "id": "G08", "finding": "F07", "priority": "P0", "status": "blocked_by_scope",
+      "question": "Is there a demonstrated USB/UART recovery path for the recorded GPT layout?",
+      "evidence": ["docs/RECOVERY.md:10-16", "docs/ARCHITECTURE.md:19-30,49-60", "../work/firmware_1.3.3.5/ingenic_extracted/configs/x2000/x2000_mmc0_lpddr3_linux.cfg:55-117"],
+      "known": "Available extracted config references absent U-Boot/kernel files and a different offset layout; backup claims do not prove restore capability.",
+      "next_offline_step": "Audit complete recovery tool/payload availability and map policies to a documented board/layout; stop before any hardware interaction.",
+      "acceptance": "Matching complete recovery kit plus later separately authorized unbrick demonstration, with identity-preserving and power-loss procedures.",
+      "device_authorization_required": true
+    },
+    {
+      "id": "G09", "finding": "F08", "priority": "P0", "status": "contradiction_confirmed",
+      "question": "What built the existing XZ Maxout image and can the target kernel mount it?",
+      "evidence": ["tools/build_maxout_image.sh:68", "output/maxout-0.1-dev-rootfs.squashfs:superblock@0x14"],
+      "known": "Output is XZ while checked-in builder requests gzip; output size/hash alone does not establish build provenance or decompressor support.",
+      "next_offline_step": "Locate retained build recipe/log/tool versions and statically determine target SquashFS decompressor configuration; inspect image metadata without executing firmware.",
+      "acceptance": "Recipe-linked image hash and supported compression; ownership, links, device nodes, capacity and required services validated.",
+      "device_authorization_required": false
+    },
+    {
+      "id": "G10", "finding": "F08", "priority": "P1", "status": "open",
+      "question": "Does developer-image validation cover the actual emitted image and OTA control path?",
+      "evidence": ["tools/build_maxout_image.sh:60-69", "tests/test_provision.sh:9-30", ".github/workflows/validate.yml:15-24", "docs/DEVELOPER_IMAGE.md:39-46"],
+      "known": "No verified hook match, image metadata validation, signed OTA packaging or failure-path tests in reviewed builder/CI.",
+      "next_offline_step": "Design offline acceptance fixtures and provenance manifests; do not run network-dependent build in this audit.",
+      "acceptance": "Test actual image and fail-closed install metadata separately from small provision fixture; retain flashing prohibition until recovery/thermal gates pass.",
+      "device_authorization_required": false
+    },
+    {
+      "id": "G11", "finding": "F01/F05", "priority": "P1", "status": "open",
+      "question": "Can simultaneous updaters or unusual payload names break the marker protocol?",
+      "evidence": ["O/local_ota_update.sh:306-324,201-222", "O/network_ota_update.sh:300-304", "O/ota_local_method.sh:35-134"],
+      "known": "Shared /tmp/ota workspace is cleared, numerous expansions are unquoted, and no lock is visible in reviewed entrypoints. Upstream caller serialization is unknown.",
+      "next_offline_step": "Trace upgrade-server caller serialization under parent ownership and model workspace collisions without executing firmware.",
+      "acceptance": "Demonstrate one updater owner, strict payload-path validation and isolated transaction workspace across every permitted entrypoint.",
+      "device_authorization_required": false
+    },
+    {
+      "id": "G12", "finding": "documentation", "priority": "P2", "status": "contradictions_confirmed",
+      "question": "Which existing claims need qualification in a later authorized documentation edit?",
+      "evidence": ["docs/OTA.md:47-50,84", "docs/ARCHITECTURE.md:32", "tools/ota_inventory.sh:3,14,46-49", "tools/firmware_inspect.py:38-59"],
+      "known": "Write-completion wording exceeds marker guarantees; active SquashFS capture is already present; inventory block probes contradict no-raw-reads wording; metadata inspector is not a boot/package validator.",
+      "next_offline_step": "Parent may propose scoped corrections; this audit intentionally leaves all existing files unchanged.",
+      "acceptance": "Documentation distinguishes observations, static failure inferences, artifact validation and outstanding hardware recovery gates.",
+      "device_authorization_required": false
+    }
+  ],
+  "limitations": [
+    "No bootloader or proprietary executable decompilation in this subtask; parent owns shared REA state.",
+    "No private raw backup verification and no current device-state claims.",
+    "No execution of vendor shell scripts, firmware binaries, updater, flasher or developer build.",
+    "No complete extracted-root content comparison or image link/device-node verification.",
+    "No automatic rollback, inactive-slot bootability, heater shutdown or watchdog tests.",
+    "No firmware authenticity conclusion beyond the inspected shell layer."
+  ]
+}
